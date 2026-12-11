@@ -137,7 +137,7 @@ g.userData={head:hd,armL:arms[0],armR:arms[1],legL:legs[0],legR:legs[1]};return 
 function useHero(k){pl.clear();const h=mkHero(k);h.userData.armL.visible=h.userData.armR.visible=false;pl.add(h);armM.color.set(HC[k])}
 useHero(save.hero);
 /* ---------- sniper tower map ---------- */
-const TWH=8,tw=new THREE.Group(),shp=new THREE.Group();let TW=false,HM=false,YB=0;scene.add(tw,shp);tw.position.set(14,0,-51.3);
+const TWH=8,tw=new THREE.Group(),shp=new THREE.Group();let TW=false,HM=false,HOSP=false,YB=0;scene.add(tw,shp);tw.position.set(14,0,-51.3);
 {const w=M(0x4a3a2a,1),wl=M(0x5b5f63,1),rf=M(0x2a2d31,.6,.4),gl=new THREE.MeshBasicMaterial({color:0xe0b050}),dr=M(0x15171a,.8);
 const st=M(0x8a2b22,.6,.4),wt=M(0xd8d4cc,.7,.2),rfm=M(0x7a2a22,.6,.3),H=TWH,bm=(a,b,t,m)=>{const o=new THREE.Mesh(BX,m);link(o,a,b);o.scale.x=o.scale.y=t;tw.add(o)},
 cr=(r,y)=>[[-r,y,6.3-r],[r,y,6.3-r],[r,y,6.3+r],[-r,y,6.3+r]].map(q=>V(q[0],q[1],q[2])),lv=[0,H/3,H*2/3,H].map(y=>cr(2.4-1.1*y/H,y));
@@ -187,6 +187,76 @@ for(const x of [-8,8]){const lamp=hc(M(0x29231d),.09,.7,.09,x,3.1,-3);const bulb
 function houseVis(){const r=bar.hp/bar.max;houseBoards.forEach((b,i)=>b.visible=r>i/houseBoards.length*.92)}
 function applyMap(){TW=save.map=='t';HM=save.map=='h';tw.visible=shp.visible=TW;house.visible=HM;streetEnv.forEach(o=>o.visible=!HM);barO.forEach(o=>o.visible=!TW&&!HM);barVis();houseVis();PIV.set(TW?14:0,1.55+(TW?TWH:0),TW?-45:.3);pl.position.set(TW?14:0,TW?TWH:0,.3);YB=TW?Math.PI/2:0;const D=TW,sky=HM?0x252326:D?0x9cc4e4:0x0a0e16;scene.background.setHex(sky);scene.fog.color.setHex(sky);scene.fog.density=HM?.012:D?.006:.021;hemi.color.setHex(D?0xd6e6ff:HM?0x8b7965:0x4a5a7a);hemi.groundColor.setHex(D?0x6a5a40:HM?0x30251c:0x1a1510);hemi.intensity=D?1.05:HM?.8:.6;moon.color.setHex(D?0xfff1d6:HM?0xffc080:0x8fa8d8);moon.intensity=D?1.7:HM?.45:.9;mn.material.color.setHex(D?0xfff6c8:0xdfe6f5);fm.emissiveIntensity=D?0:.6;scene.children.forEach(o=>{if(o.isPoints)o.visible=!D&&!HM});$('bt').textContent=TW?'МАГАЗИН':HM?'ДОМ':'БАРРИКАДА'}
 applyMap();
+
+/* ---------- hospital story level ---------- */
+const hospital=new THREE.Group();hospital.visible=false;scene.add(hospital);
+const hmWall=M(0x55514b,1),hmFloor=M(0x494541,1),hmTrim=M(0x292a29,.9),hmWood=M(0x4a3020,1),hmMetal=M(0x343b40,.65,.45),hmGlass=new THREE.MeshStandardMaterial({color:0x151d22,roughness:.5,emissive:0x3c2915,emissiveIntensity:.3}),hmLight=new THREE.MeshBasicMaterial({color:0xffc16a}),hmBlood=M(0x401716,1),hmBed=M(0x9b9b91,.95),hmSheet=M(0xc4c2b7,.95),hmGown=new THREE.MeshStandardMaterial({color:0xe4e0d1,roughness:1,flatShading:true});
+const hb=(mat,sx,sy,sz,x,y,z,par=hospital)=>{const o=new THREE.Mesh(BX,mat);o.scale.set(sx,sy,sz);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;par.add(o);return o};
+const hFloor=hb(hmFloor,18,.22,46,0,-.16,-12);
+const hCeil=hb(M(0x292c30),18,.2,46,0,4.3,-12);
+const hWall=(x,y,z,sx,sy,sz)=>hb(hmWall,sx,sy,sz,x,y,z);
+// Patient room: enclosed room behind the corridor door.
+hWall(-4,2,5, .25,4,10);hWall(4,2,5,.25,4,10);hWall(0,2,10,8,4,.25);
+hWall(-2.8,2,0.1,2.4,4,.25);hWall(2.8,2,.1,2.4,4,.25);hWall(0,3.65,.1,3.2,.7,.25);
+// Doorway frame and hinged exit door.
+const wardDoorPivot=new THREE.Group();wardDoorPivot.position.set(-.9,0,.18);hospital.add(wardDoorPivot);
+hb(hmWood,1.8,2.45,.14,.9,1.22,0,wardDoorPivot);
+hb(hmMetal,.08,.42,.08,1.58,1.15,-.1,wardDoorPivot);
+hWall(-4,2,-6.5,.25,4,13);hWall(4,2,-6.5,.25,4,13);
+// Corridor walls with a left-hand patient room opening.
+hWall(-2.2,2,-2.8,.22,4,5.8);
+hWall(-2.2,2,-18.0,.22,4,14);
+hWall(2.2,2,-12.5,.22,4,27);
+hWall(0,2,-26,4.4,4,.22);
+// Side room behind the ambush door.
+hWall(-6.5,2,-9.7,8.6,4,.22);hWall(-10.8,2,-12.2,.22,4,5.2);hWall(-6.5,2,-14.8,8.6,4,.22);
+const sideDoorPivot=new THREE.Group();sideDoorPivot.position.set(-2.1,0,-10.7);hospital.add(sideDoorPivot);
+hb(hmWood,.13,2.45,1.45,0,1.22,.72,sideDoorPivot);
+hb(hmMetal,.08,.35,.08,-.08,1.15,.25,sideDoorPivot);
+// Patient bed, pillow, blanket, bedside furniture and debris.
+hb(hmMetal,2.2,.18,3.5,0,.55,5.4);hb(hmBed,2.05,.28,3.25,0,.76,5.4);hb(hmSheet,1.95,.12,2.2,0,.94,5.95);hb(hmSheet,.9,.22,.55,0,1.0,4.35);
+for(const x of [-.9,.9])for(const z of [4,6.8])hb(hmMetal,.1,.6,.1,x,.3,z);
+hb(hmWood,.85,.85,.8,2.7,.45,7.3);hb(hmMetal,.9,.08,.85,2.7,.9,7.3);
+hb(hmTrim,.7,1.8,.65,-3.15,.9,7.3);hb(hmTrim,.75,.08,.7,-3.15,1.85,7.3);
+// Windows in the ward are fully boarded; narrow emissive slits leak light.
+hb(hmGlass,.16,2.1,2.7,3.86,2.35,5.8);
+for(let i=0;i<7;i++){const b=hb(hmWood,.18,.19,2.95,3.73,1.48+i*.27,5.8);b.rotation.z=(i%2?.025:-.02)}
+for(let i=0;i<4;i++){const slit=hb(hmLight,.035,.025,2.45,3.62,1.55+i*.43,5.8);slit.material=hmLight}
+const wardSun=new THREE.PointLight(0xffb76b,1.6,12);wardSun.position.set(3.1,2.4,5.8);hospital.add(wardSun);
+// Corridor windows on the right, likewise boarded with thin shafts of warm light.
+for(const z of [-4.5,-8,-14,-19]){hb(hmGlass,.16,2.1,2.3,2.05,2.45,z);for(let i=0;i<6;i++)hb(hmWood,.18,.17,2.5,1.94,1.55+i*.29,z);for(let i=0;i<3;i++)hb(hmLight,.035,.025,2.15,1.83,1.75+i*.62,z)}
+// Ceiling fixtures, scattered medical clutter, blood and directional dressing.
+for(const z of [2,-4,-11,-18,-24]){hb(hmMetal,.7,.08,.28,0,4.05,z);const bulb=hb(hmLight,.48,.035,.18,0,4,z);const l=new THREE.PointLight(0xffc27a,.45,8);l.position.set(0,3.8,z);hospital.add(l)}
+for(const [x,z,w] of [[-.8,-5,1.3],[-.6,-15,1.7],[.7,-22,1.1]]){const stain=hb(hmBlood,w,.012,.55,x,.0,z);stain.rotation.y=.3}
+for(let i=0;i<14;i++)hb(i%2?hmMetal:hmWood,R(.15,.55),R(.08,.25),R(.15,.5),R(-1.8,1.8),.08,R(-23,0));
+// Low-poly shotgun leaning against ward wall.
+const introGun=new THREE.Group();introGun.position.set(2.9,.12,4.0);introGun.rotation.z=-.22;hospital.add(introGun);
+hb(hmWood,.13,.13,1.0,0,.55,0,introGun);hb(hmMetal,.09,.09,.82,0,.62,-.72,introGun);hb(hmWood,.15,.22,.3,0,.48,.48,introGun);hb(hmMetal,.07,.07,.75,0,.62,-1.15,introGun);
+// Gown-clad heroine model, built from simple low-poly parts.
+function makeGownHero(){
+ const root=new THREE.Group(),skin=M(0xc99d80,.9),hair=M(0x302018,.95),gown=hmGown,blue=M(0x6d8790,1),shoe=M(0x333438,.9);
+ const piece=(geo,mat,sx,sy,sz,x,y,z,par=root)=>{const o=new THREE.Mesh(geo,mat);o.scale.set(sx,sy,sz);o.position.set(x,y,z);o.castShadow=true;par.add(o);return o};
+ const torso=new THREE.Group();root.add(torso);
+ piece(BX,gown,.58,.78,.34,0,.02,0,torso);
+ piece(BX,gown,.68,.22,.38,0,-.32,0,torso);
+ // Small blue printed dots on the hospital gown.
+ for(let i=0;i<15;i++)piece(SP,blue,.025,.025,.012,(i%3-.9)*.16,.22-Math.floor(i/3)*.13,.176,torso);
+ const head=new THREE.Group();head.position.set(0,.52,0);torso.add(head);
+ piece(SP,skin,.29,.34,.28,0,.12,0,head);
+ piece(SP,hair,.31,.16,.29,0,.28,-.015,head);
+ piece(BX,hair,.12,.34,.16,0,.03,-.15,head);
+ const pony=piece(SP,hair,.13,.25,.13,.12,.0,-.22,head);
+ piece(BX,skin,.07,.045,.02,-.105,.13,.135,head);piece(BX,skin,.07,.045,.02,.105,.13,.135,head);
+ const arms=[-1,1].map(side=>{const j=new THREE.Group();j.position.set(side*.34,.27,0);torso.add(j);piece(BX,gown,.16,.43,.17,0,-.2,0,j);piece(SP,skin,.12,.13,.12,0,-.43,.02,j);return j});
+ const legs=[-1,1].map(side=>{const j=new THREE.Group();j.position.set(side*.17,-.38,0);root.add(j);piece(BX,gown,.19,.54,.22,0,-.24,0,j);piece(BX,shoe,.2,.12,.32,0,-.53,.04,j);return j});
+ return {root,torso,head,arms,legs,pony};
+}
+const heroine=makeGownHero();heroine.root.position.set(0,1.18,5.3);heroine.root.rotation.x=-Math.PI/2;hospital.add(heroine.root);
+const hZombie=new THREE.Group(),hzSkin=M(0x777a68,.95),hzCloth=M(0x45413c,.95),hzBlood=M(0x4a1714,1);
+hb(hzCloth,.62,.78,.34,0,1.15,0,hZombie);hb(hzSkin,.36,.4,.34,0,1.72,.02,hZombie);
+for(const side of [-1,1]){hb(hzCloth,.18,.68,.18,side*.4,1.2,0,hZombie);hb(hzCloth,.22,.75,.22,side*.16,.42,0,hZombie)}
+hb(hzBlood,.2,.28,.02,.12,1.55,.19,hZombie);hZombie.position.set(-4.4,0,-10.5);hZombie.visible=false;hospital.add(hZombie);
+
 function link(m,a,b){m.position.copy(a).add(b).multiplyScalar(.5);m.scale.set(.1,.1,a.distanceTo(b));m.lookAt(b)}
 /* ---------- weapons ---------- */
 const wg=new THREE.Group();cam.add(wg);wg.scale.setScalar(1.4);
@@ -296,6 +366,62 @@ function limb(z,p,d,ob,pt){if(!ob||ob.userData.s===undefined||z.boss||z.hp<=0)re
 function hurt(z,part,dmg,pt,dir,ob){let m=part=='h'?3:part=='b'?1:.7;if(z.T.armor)m*=part=='h'?1.1:.3;z.hp-=dmg*m;z.fl=.08;limb(z,part,dmg*m,ob,pt);blood(pt,dir,part=='h'?9:4);const hm=$('hm');hm.style.color=part=='h'?'#f33':'#fff';hm.style.opacity=1;hmT=.15;tone(110,.08,.25,'sawtooth',-50);
 const rs=z.T.res?.3:1;z.stag=Math.max(z.stag,(part=='h'?.4:.18)*rs);z.g.position.x+=dir.x*.06*rs;z.g.position.z+=dir.z*.06*rs;if(z.hp<=0)kill(z,part=='h')}
 
+
+function installGownHero(){pl.clear();pl.add(makeGownHero().root);pl.position.set(0,0,.3);pl.visible=true}
+let cineTime=0,cineZombie=null;
+function startHospitalCinematic(){
+ ac();document.exitPointerLock&&document.exitPointerLock();st='cinematic';cineTime=0;HOSP=true;HM=false;TW=false;
+ streetEnv.forEach(o=>o.visible=false);barO.forEach(o=>o.visible=false);house.visible=false;tw.visible=shp.visible=false;hospital.visible=true;
+ scene.background.setHex(0x171613);scene.fog.color.setHex(0x171613);scene.fog.density=.018;
+ hemi.intensity=.42;hemi.color.setHex(0x777b83);hemi.groundColor.setHex(0x211d19);moon.intensity=.22;moon.color.setHex(0xffc17a);
+ save.hero='f';persist();installGownHero();heroine.root.visible=false;
+ pl.visible=false;ally.root.visible=false;wg.visible=false;armL.visible=armR.visible=false;
+ introGun.visible=true;wardDoorPivot.rotation.y=0;sideDoorPivot.rotation.y=0;hZombie.visible=false;
+ $('hud').style.display='none';$('ov').style.display='none';
+}
+function startHospitalGameplay(){
+ heroine.root.visible=false;hZombie.visible=false;HOSP=true;HM=false;hospital.visible=true;
+ pl.position.set(0,0,.3);pl.rotation.y=0;pl.visible=true;PIV.set(0,1.55,.3);YB=0;yw=0;py=0;
+ save.sg=true;persist();cur=1;guns.forEach((g,j)=>g.visible=j==cur);ws[1].ammo=6;ws[1].res=24;rl=null;aim=false;held=false;wg.visible=true;
+ $('hud').style.display='block';$('bt').textContent='ЗДОРОВЬЕ';bar.hp=bar.max=100;barVis();houseVis();
+ st='play';lockedOnce=false;try{rd.domElement.requestPointerLock()}catch(e){noLock=true}
+ startWave();const first=queue.shift()||'n';spawn(first,-1.35,-10.5);spT=1.1;
+}
+function cinematicShot(t){
+ const shots=[
+  {a:0,b:5,p:[0,2.35,4.05],q:[0,1.72,4.15],f:48},
+  {a:5,b:9,p:[0,.48,6.7],q:[0,1.55,4.8],f:54},
+  {a:9,b:15,p:[-1.65,2.05,5.7],q:[0,1.65,4.7],f:52},
+  {a:15,b:18,p:[2.15,1.25,3.45],q:[2.8,.8,4.0],f:42},
+  {a:24,b:28,p:[1.15,1.2,1.35],q:[0,1.05,.2],f:48},
+  {a:28,b:31,p:[.75,1.9,1.7],q:[0,1.65,.8],f:42},
+  {a:31,b:36,p:[0,.38,-1.4],q:[0,1.3,.35],f:52},
+  {a:36,b:46,p:[.7,2.15,1.75],q:[0,1.5,-8.5],f:58}
+ ];
+ let s=shots.find(x=>t>=x.a&&t<x.b)||shots[shots.length-1],u=Math.max(0,Math.min(1,(t-s.a)/(s.b-s.a)));u=u*u*(3-2*u);
+ let p=new THREE.Vector3(...s.p),q=new THREE.Vector3(...s.q);
+ if(t>=18&&t<24){const u2=Math.max(0,Math.min(1,(t-18)/6));const h=heroine.root.position;p.set(h.x+.65,h.y+1.1,h.z+1.55);q.set(h.x,h.y+.3,h.z-.5)}
+ else if(t>=24&&t<28){p.set(1.15,1.2,1.35);q.set(0,1.05,.2)}
+ else if(t>=36){p.set(.7,2.15,1.75);q.set(0,1.5,-8.5)}
+ cam.position.copy(p);cam.lookAt(q);cam.fov=s.f;cam.updateProjectionMatrix();
+}
+function updateCinematic(dt){
+ cineTime+=dt;const t=cineTime;
+ heroine.root.visible=t>=5;introGun.visible=t>=15;
+ // She wakes, sits up, notices the shotgun, stands and walks to the ward door.
+ if(t<5){heroine.root.position.set(0,1.18,5.3);heroine.root.rotation.x=-Math.PI/2}
+ else if(t<9){const u=(t-5)/4;heroine.root.position.set(0,1.18+u*.16,5.3);heroine.root.rotation.x=-Math.PI/2*(1-u)-.18*u}
+ else if(t<18){heroine.root.position.set(0,1.34,5.3);heroine.root.rotation.x=-.18;heroine.head.rotation.y=t>11?.22:0}
+ else if(t<24){const u=(t-18)/6;heroine.root.position.set(0,1.05,5.3-u*4.4);heroine.root.rotation.x=-.18*(1-u);heroine.legs[0].rotation.x=Math.sin(t*5)*.28;heroine.legs[1].rotation.x=-Math.sin(t*5)*.28}
+ else if(t<31){heroine.root.position.set(0,1.05,.9);heroine.arms[0].rotation.x=-.9;heroine.arms[1].rotation.x=-.9}
+ else if(t<36){const u=(t-31)/5;wardDoorPivot.rotation.y=-1.18*u;heroine.root.position.set(0,1.05,.9-u*2.0);heroine.arms[0].rotation.x=-.3;heroine.arms[1].rotation.x=-.3}
+ else{heroine.root.position.set(0,1.05,-1.1);heroine.root.rotation.y=0}
+ if(t>41&&t<44){if(!updateCinematic.bang){updateCinematic.bang=1;noise(.22,90,.5);tone(48,.22,.18,'sawtooth',-20)}}
+ if(t>=44){sideDoorPivot.rotation.y=-Math.min(1.25,(t-44)*2.2);hZombie.visible=true;hZombie.position.x=-4.4+Math.min(2.9,(t-44)*2.3);hZombie.position.z=-10.5;hZombie.rotation.y=Math.PI/2}
+ if(t>=46){updateCinematic.bang=0;startHospitalGameplay();return}
+ cinematicShot(t);
+}
+
 /* ---------- AI companion ---------- */
 const ally=(()=>{
  const root=new THREE.Group(),uniform=M(0x465746,.9),dark=M(0x24292a,.8),skin=M(0xb78f75,.85),helmet=M(0x343d35,.75),rifleMat=M(0x171b1e,.55,.55),strap=M(0x292c2b,.9);
@@ -387,7 +513,8 @@ function startWave(){wave++;queue=[];const n=Math.floor(5+wave*2.8)*(wave%5==0?.
 for(let i=0;i<n;i++){const t=[['n',10]];if(wave>=2)t.push(['f',3+wave/2]);if(wave>=3)t.push(['a',3+wave/3]);if(wave>=4)t.push(['x',2]);if(wave>=6)t.push(['h',1+wave/4]);let r=Math.random()*t.reduce((a,b)=>a+b[1],0);for(const [k,w] of t){if((r-=w)<=0){queue.push(k);break}}}
 if(wave%5==0)queue.unshift(wave%10==5?'B':'N');spT=1.5;ws.forEach((s,i)=>s.res=WP[i].cap);
 const a=$('ann');a.textContent=wave%5==0?`ВОЛНА ${wave} — БОСС`:`ВОЛНА ${wave}`;a.className='';void a.offsetWidth;a.className='go'}
-function begin(){ac();bar.hp=bar.max;barVis();houseVis();zs.forEach(z=>scene.remove(z.g));zs=[];orbs.forEach(o=>scene.remove(o.m));orbs=[];wave=0;runPts=0;kills=0;cur=TW?3:0;sw=null;guns.forEach((g,j)=>g.visible=j==cur);rl=null;rls.fill(null);cdS.fill(0);cd=0;heat=0;boltT=0;scA=0;aim=false;held=false;pumpT=0;pumpDone=1;ws.forEach((s,i)=>s.ammo=WP[i].mag());chSize();doResume(true)}
+function beginArena(){ac();bar.hp=bar.max;barVis();houseVis();zs.forEach(z=>scene.remove(z.g));zs=[];orbs.forEach(o=>scene.remove(o.m));orbs=[];wave=0;runPts=0;kills=0;cur=TW?3:0;sw=null;guns.forEach((g,j)=>g.visible=j==cur);rl=null;rls.fill(null);cdS.fill(0);cd=0;heat=0;boltT=0;scA=0;aim=false;held=false;pumpT=0;pumpDone=1;ws.forEach((s,i)=>s.ammo=WP[i].mag());chSize();doResume(true)}
+function begin(){startHospitalCinematic()}
 function doResume(fresh){$('ov').style.display='none';st='play';try{rd.domElement.requestPointerLock()}catch(e){noLock=true}if(fresh||!queue.length&&!zs.some(z=>!z.dead))startWave()}
 function over(){st='over';if(wave>save.best)save.best=wave;(save.board=save.board||[]).push({w:wave,k:kills,p:runPts});save.board.sort((a,b)=>b.w-a.w||b.p-a.p);save.board.length=Math.min(5,save.board.length);persist();document.exitPointerLock&&document.exitPointerLock();ov('over')}
 /* ---------- UI ---------- */
@@ -409,7 +536,7 @@ let lastMode='menu';
 const PRICE=[0,80,500,750];
 window.buy=k=>{const ix={sg:1,ak:2,sn:3}[k];if(ix){if(owned(ix)||save.pts<PRICE[ix])return;save.pts-=PRICE[ix];save[k]=true}else{const p='psar'.indexOf(k[0]);if(p<0||!(k in save.up)||!owned(p)||save.up[k]>=5)return;const c=WP[p].up*(save.up[k]+1);if(save.pts<c)return;save.pts-=c;save.up[k]++}persist();click();ov(lastMode)};
 window.rep=()=>{if(save.pts>=10){save.pts-=10;bar.hp=bar.max;barVis();houseVis();persist();ov('shop')}};
-window.next=()=>{doResume(true)};window.begin=begin;window.resume=()=>doResume(false);
+window.next=()=>{doResume(true)};window.begin=begin;window.beginArena=beginArena;window.resume=()=>doResume(false);
 function hud(){const w=WP[cur],s=ws[cur];$('tl').innerHTML=`Волна ${wave}<br>Убийства ${kills}<br>Очки ${save.pts}${streak>1?'<br>Серия '+streak:''}`;$('ammo').innerHTML=`${s.ammo}<small>/ ${s.res} · ${w.n}${rl?' · ПЕРЕЗАРЯДКА':''}</small>${rl&&rl.tot?`<i class=rb><b style="width:${Math.round(Math.max(0,Math.min(1,1-rl.t/rl.tot))*100)}%"></b></i>`:''}`;$('sca').textContent=`${w.n} · ${s.ammo} / ${s.res}${rl?' · ПЕРЕЗАРЯДКА':''}`;$('bar').firstChild.style.width=bar.hp/bar.max*100+'%';const b=zs.find(z=>z.boss&&!z.dead);if(b){$('boss').style.display='block';$('boss').firstChild.textContent=b.T.name;$('boss').lastChild.style.width=Math.max(0,b.hp/b.max)*100+'%'}}
 /* ---------- input ---------- */
 addEventListener('mousemove',e=>{if(st!='play')return;if(document.pointerLockElement){const sn=aim?.55-scA*.33:1;yw-=e.movementX*.0022*sn;py-=e.movementY*.0022*sn}else if(noLock){yw=-(e.clientX/innerWidth-.5)*1.8;py=-(e.clientY/innerHeight-.5)*.7}yw=THREE.MathUtils.clamp(yw,TW?-1.45:-.95,TW?1.45:.95);py=THREE.MathUtils.clamp(py,TW?-1.1:-.45,.5)});
@@ -431,7 +558,7 @@ if(rl){rl.t-=dt;if(cur!=1){if(rl.t<=0){const s=ws[cur],tk=Math.min(WP[cur].mag()
 if(cur!=1&&ws[cur].ammo<=0&&cd<=0&&!rl&&ws[cur].res>0)reload();
 if(pumpT>0){pumpT-=dt;if(!pumpDone&&pumpT<.3){pumpDone=1;eject();noise(.06,2500,.3,'bandpass')}}
 // waves
-if(queue.length){spT-=dt;if(spT<=0){const k=queue.shift();const z=spawn(k,k=='N'?0:R(-13,13),TW?-R(88,98):-R(62,70));spT=Math.max(.35,1.5-wave*.07);if(z.boss)$('boss').style.display='block'}}
+if(queue.length){spT-=dt;if(spT<=0){const k=queue.shift();const z=spawn(k,k=='N'?0:HOSP?R(-1.3,1.3):R(-13,13),HOSP?-R(12,24):TW?-R(88,98):-R(62,70));spT=Math.max(.35,1.5-wave*.07);if(z.boss)$('boss').style.display='block'}}
 else if(!zs.some(z=>!z.dead)&&!orbs.length){const b=5+wave*2;save.pts+=b;runPts+=b;if(wave>save.best)save.best=wave;persist();st='shop';held=false;aim=false;document.exitPointerLock&&document.exitPointerLock();setTimeout(()=>{if(st=='shop')ov('shop')},500)}
 // zombies
 for(let i=zs.length-1;i>=0;i--){const z=zs[i],g=z.g,T=z.T,pz=g.position;
@@ -452,11 +579,11 @@ for(let i=P.length-1;i>=0;i--){const p=P[i];p.l-=dt;p.v.y-=p.g*dt;p.o.position.a
 }
 const SCV=V(0,.1,.12);let last=performance.now();
 function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;
-if(st=='play')update(dt,t);else scA=0;
+if(st=='play')update(dt,t);else if(st=='cinematic'){scA=0;updateCinematic(dt)}else scA=0;
 fires.forEach((f,i)=>{f.l.intensity=2+Math.sin(t*13+i*5)*.5+Math.random()*.5;f.f.scale.y=.8+Math.random()*.5});
 hmT-=dt;if(hmT<=0)$('hm').style.opacity=0;const vg=$('vg');vg.style.opacity=Math.max(0,vg.style.opacity-dt*1.5);
 shake=Math.max(0,shake-dt);const sk=shake*shake*.35;
-const idle=st!='play'?Math.sin(t*.2)*.15:0;
+if(st!=='cinematic'){const idle=st!='play'?Math.sin(t*.2)*.15:0;
 cam.rotation.set(py+kk,yw+ky+idle+YB,0);camOff.set(.62-.2*aimA,.28-.1*aimA,2.5-1.25*aimA);if(scA>.001)camOff.lerp(SCV,scA);camOff.applyQuaternion(cam.quaternion);cam.position.copy(PIV).add(camOff);cam.position.x+=R(-sk,sk);cam.position.y=Math.max(.4,cam.position.y+R(-sk,sk));
 cam.fov+=((75-aimA*WP[cur].fa-scA*46)-cam.fov)*Math.min(1,dt*(cur==3?7:14));cam.updateProjectionMatrix();
 const w=WP[cur],g=wgun(),bob=Math.sin(t*1.6)*.004;
@@ -468,7 +595,7 @@ if(cur>1){const U=cur==2?AP:SP2;let o=0,v=1;if(rl&&rl.tot){const q=1-rl.t/rl.tot
 if(cur==2)AP.bolt.position.z=AP.bz+Math.min(1,wk/.38)*.04;else{const q=boltT>0?1-boltT/.95:0,e=x=>x*x*(3-2*x),c=x=>Math.max(0,Math.min(1,x));SP2.bolt.rotation.z=1.15*(e(c((q-.18)/.12))-e(c((q-.72)/.13)));SP2.bolt.position.z=.075*(e(c((q-.3)/.25))-e(c((q-.55)/.17)))}}
 {const so=st=='play'?Math.max(0,Math.min(1,(scA-.35)/.4)):0;$('sc').style.opacity=so;document.body.classList.toggle('scp',so>.05)}
 slide.position.z=-.1+Math.min(1,wk)*.07;if(cur==1){const pp=pumpT>0?Math.sin((1-pumpT/.65)*Math.PI)*.12:0;pump.position.z=-.3+pp}
-pl.rotation.y=yw+ky*.5+YB;pl.updateMatrixWorld(true);cam.updateMatrixWorld(true);{const gr=g.localToWorld(w.hr.clone()),fg=g.localToWorld(w.hl.clone());link(armR,pl.localToWorld(V(.2,1.22,0)),gr);link(armL,pl.localToWorld(V(-.2,1.22,0)),fg)}if(pvOn&&st!='play')renderPreview(t);if(hvOn&&st!='play')heroPrev(t);hud();rd.render(scene,cam)}
+pl.rotation.y=yw+ky*.5+YB;pl.updateMatrixWorld(true);cam.updateMatrixWorld(true);{const gr=g.localToWorld(w.hr.clone()),fg=g.localToWorld(w.hl.clone());link(armR,pl.localToWorld(V(.2,1.22,0)),gr);link(armL,pl.localToWorld(V(-.2,1.22,0)),fg)}if(pvOn&&st!='play')renderPreview(t);if(hvOn&&st!='play')heroPrev(t);hud();rd.render(scene,cam)}else{hud();rd.render(scene,cam)}}
 requestAnimationFrame(loop);
 /* ---------- weapon stand (shop) ---------- */
 const F=[{d:l=>24*(1+.22*l),m:l=>8+2*l,r:l=>1.15*.88**l},{d:l=>10*(1+.22*l),m:l=>5+l,r:l=>.5*.9**l},{d:l=>12*(1+.22*l),m:l=>30+4*l,r:l=>2.2*.9**l},{d:l=>100*(1+.22*l),m:l=>5+l,r:l=>2.8*.9**l}],UK=[['d','Урон'],['m','Магазин'],['r','Перезарядка']],lockMat=new THREE.MeshBasicMaterial({color:0x060606});
