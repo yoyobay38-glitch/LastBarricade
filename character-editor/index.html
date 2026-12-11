@@ -16,9 +16,11 @@
 <div class="row"><label>Смещение по Y</label><input id="gunY" type="range" min="-30" max="30" value="0"><output>0</output></div>
 <div class="row"><label>Смещение по Z</label><input id="gunZ" type="range" min="-30" max="30" value="0"><output>0</output></div>
 <div class="muted">Это первый веб-перенос редактора: модель загружается через кнопку выбора файла. Для автоматической загрузки модель нужно отдельно добавить в репозиторий.</div></aside>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script>window.addEventListener("error",e=>{const s=document.getElementById("status");if(s)s.textContent="Ошибка JavaScript: "+(e.message||"неизвестная ошибка")});window.addEventListener("unhandledrejection",e=>{const s=document.getElementById("status");if(s)s.textContent="Ошибка загрузки модуля: "+(e.reason?.message||e.reason||"неизвестная ошибка")});</script>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 const $=id=>document.getElementById(id),status=$('status'),host=$('view');
 let scene,camera,renderer,character=null,skeletonHelper=null,weapon=null,showBones=true,showWeapon=true,drag=null,theta=0,phi=1.25,radius=4,target=new THREE.Vector3(0,1,0),bones={};
 function init(){
