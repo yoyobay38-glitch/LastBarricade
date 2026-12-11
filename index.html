@@ -191,17 +191,17 @@ applyMap();
 /* ---------- hospital story level ---------- */
 const hospital=new THREE.Group();hospital.visible=false;scene.add(hospital);
 const hmWall=M(0x55514b,1),hmFloor=M(0x494541,1),hmTrim=M(0x292a29,.9),hmWood=M(0x4a3020,1),hmMetal=M(0x343b40,.65,.45),hmGlass=new THREE.MeshStandardMaterial({color:0x151d22,roughness:.5,emissive:0x3c2915,emissiveIntensity:.3}),hmLight=new THREE.MeshBasicMaterial({color:0xffc16a}),hmBlood=M(0x401716,1),hmBed=M(0x9b9b91,.95),hmSheet=M(0xc4c2b7,.95),hmGown=new THREE.MeshStandardMaterial({color:0xe4e0d1,roughness:1,flatShading:true});
-const hb=(mat,sx,sy,sz,x,y,z,par=hospital)=>{const o=new THREE.Mesh(BX,mat);o.scale.set(sx,sy,sz);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;par.add(o);return o};
-const hFloor=hb(hmFloor,18,.22,46,0,-.16,-12);
-const hCeil=hb(M(0x292c30),18,.2,46,0,4.3,-12);
-const hWall=(x,y,z,sx,sy,sz)=>hb(hmWall,sx,sy,sz,x,y,z);
+const hbox=(mat,sx,sy,sz,x,y,z,par=hospital)=>{const o=new THREE.Mesh(BX,mat);o.scale.set(sx,sy,sz);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;par.add(o);return o};
+const hFloor=hbox(hmFloor,18,.22,46,0,-.16,-12);
+const hCeil=hbox(M(0x292c30),18,.2,46,0,4.3,-12);
+const hWall=(x,y,z,sx,sy,sz)=>hbox(hmWall,sx,sy,sz,x,y,z);
 // Patient room: enclosed room behind the corridor door.
 hWall(-4,2,5, .25,4,10);hWall(4,2,5,.25,4,10);hWall(0,2,10,8,4,.25);
 hWall(-2.8,2,0.1,2.4,4,.25);hWall(2.8,2,.1,2.4,4,.25);hWall(0,3.65,.1,3.2,.7,.25);
 // Doorway frame and hinged exit door.
 const wardDoorPivot=new THREE.Group();wardDoorPivot.position.set(-.9,0,.18);hospital.add(wardDoorPivot);
-hb(hmWood,1.8,2.45,.14,.9,1.22,0,wardDoorPivot);
-hb(hmMetal,.08,.42,.08,1.58,1.15,-.1,wardDoorPivot);
+hbox(hmWood,1.8,2.45,.14,.9,1.22,0,wardDoorPivot);
+hbox(hmMetal,.08,.42,.08,1.58,1.15,-.1,wardDoorPivot);
 hWall(-4,2,-6.5,.25,4,13);hWall(4,2,-6.5,.25,4,13);
 // Corridor walls with a left-hand patient room opening.
 hWall(-2.2,2,-2.8,.22,4,5.8);
@@ -211,27 +211,27 @@ hWall(0,2,-26,4.4,4,.22);
 // Side room behind the ambush door.
 hWall(-6.5,2,-9.7,8.6,4,.22);hWall(-10.8,2,-12.2,.22,4,5.2);hWall(-6.5,2,-14.8,8.6,4,.22);
 const sideDoorPivot=new THREE.Group();sideDoorPivot.position.set(-2.1,0,-10.7);hospital.add(sideDoorPivot);
-hb(hmWood,.13,2.45,1.45,0,1.22,.72,sideDoorPivot);
-hb(hmMetal,.08,.35,.08,-.08,1.15,.25,sideDoorPivot);
+hbox(hmWood,.13,2.45,1.45,0,1.22,.72,sideDoorPivot);
+hbox(hmMetal,.08,.35,.08,-.08,1.15,.25,sideDoorPivot);
 // Patient bed, pillow, blanket, bedside furniture and debris.
-hb(hmMetal,2.2,.18,3.5,0,.55,5.4);hb(hmBed,2.05,.28,3.25,0,.76,5.4);hb(hmSheet,1.95,.12,2.2,0,.94,5.95);hb(hmSheet,.9,.22,.55,0,1.0,4.35);
-for(const x of [-.9,.9])for(const z of [4,6.8])hb(hmMetal,.1,.6,.1,x,.3,z);
-hb(hmWood,.85,.85,.8,2.7,.45,7.3);hb(hmMetal,.9,.08,.85,2.7,.9,7.3);
-hb(hmTrim,.7,1.8,.65,-3.15,.9,7.3);hb(hmTrim,.75,.08,.7,-3.15,1.85,7.3);
+hbox(hmMetal,2.2,.18,3.5,0,.55,5.4);hbox(hmBed,2.05,.28,3.25,0,.76,5.4);hbox(hmSheet,1.95,.12,2.2,0,.94,5.95);hbox(hmSheet,.9,.22,.55,0,1.0,4.35);
+for(const x of [-.9,.9])for(const z of [4,6.8])hbox(hmMetal,.1,.6,.1,x,.3,z);
+hbox(hmWood,.85,.85,.8,2.7,.45,7.3);hbox(hmMetal,.9,.08,.85,2.7,.9,7.3);
+hbox(hmTrim,.7,1.8,.65,-3.15,.9,7.3);hbox(hmTrim,.75,.08,.7,-3.15,1.85,7.3);
 // Windows in the ward are fully boarded; narrow emissive slits leak light.
-hb(hmGlass,.16,2.1,2.7,3.86,2.35,5.8);
-for(let i=0;i<7;i++){const b=hb(hmWood,.18,.19,2.95,3.73,1.48+i*.27,5.8);b.rotation.z=(i%2?.025:-.02)}
-for(let i=0;i<4;i++){const slit=hb(hmLight,.035,.025,2.45,3.62,1.55+i*.43,5.8);slit.material=hmLight}
+hbox(hmGlass,.16,2.1,2.7,3.86,2.35,5.8);
+for(let i=0;i<7;i++){const b=hbox(hmWood,.18,.19,2.95,3.73,1.48+i*.27,5.8);b.rotation.z=(i%2?.025:-.02)}
+for(let i=0;i<4;i++){const slit=hbox(hmLight,.035,.025,2.45,3.62,1.55+i*.43,5.8);slit.material=hmLight}
 const wardSun=new THREE.PointLight(0xffb76b,1.6,12);wardSun.position.set(3.1,2.4,5.8);hospital.add(wardSun);
 // Corridor windows on the right, likewise boarded with thin shafts of warm light.
-for(const z of [-4.5,-8,-14,-19]){hb(hmGlass,.16,2.1,2.3,2.05,2.45,z);for(let i=0;i<6;i++)hb(hmWood,.18,.17,2.5,1.94,1.55+i*.29,z);for(let i=0;i<3;i++)hb(hmLight,.035,.025,2.15,1.83,1.75+i*.62,z)}
+for(const z of [-4.5,-8,-14,-19]){hbox(hmGlass,.16,2.1,2.3,2.05,2.45,z);for(let i=0;i<6;i++)hbox(hmWood,.18,.17,2.5,1.94,1.55+i*.29,z);for(let i=0;i<3;i++)hbox(hmLight,.035,.025,2.15,1.83,1.75+i*.62,z)}
 // Ceiling fixtures, scattered medical clutter, blood and directional dressing.
-for(const z of [2,-4,-11,-18,-24]){hb(hmMetal,.7,.08,.28,0,4.05,z);const bulb=hb(hmLight,.48,.035,.18,0,4,z);const l=new THREE.PointLight(0xffc27a,.45,8);l.position.set(0,3.8,z);hospital.add(l)}
-for(const [x,z,w] of [[-.8,-5,1.3],[-.6,-15,1.7],[.7,-22,1.1]]){const stain=hb(hmBlood,w,.012,.55,x,.0,z);stain.rotation.y=.3}
-for(let i=0;i<14;i++)hb(i%2?hmMetal:hmWood,R(.15,.55),R(.08,.25),R(.15,.5),R(-1.8,1.8),.08,R(-23,0));
+for(const z of [2,-4,-11,-18,-24]){hbox(hmMetal,.7,.08,.28,0,4.05,z);const bulb=hbox(hmLight,.48,.035,.18,0,4,z);const l=new THREE.PointLight(0xffc27a,.45,8);l.position.set(0,3.8,z);hospital.add(l)}
+for(const [x,z,w] of [[-.8,-5,1.3],[-.6,-15,1.7],[.7,-22,1.1]]){const stain=hbox(hmBlood,w,.012,.55,x,.0,z);stain.rotation.y=.3}
+for(let i=0;i<14;i++)hbox(i%2?hmMetal:hmWood,R(.15,.55),R(.08,.25),R(.15,.5),R(-1.8,1.8),.08,R(-23,0));
 // Low-poly shotgun leaning against ward wall.
 const introGun=new THREE.Group();introGun.position.set(2.9,.12,4.0);introGun.rotation.z=-.22;hospital.add(introGun);
-hb(hmWood,.13,.13,1.0,0,.55,0,introGun);hb(hmMetal,.09,.09,.82,0,.62,-.72,introGun);hb(hmWood,.15,.22,.3,0,.48,.48,introGun);hb(hmMetal,.07,.07,.75,0,.62,-1.15,introGun);
+hbox(hmWood,.13,.13,1.0,0,.55,0,introGun);hbox(hmMetal,.09,.09,.82,0,.62,-.72,introGun);hbox(hmWood,.15,.22,.3,0,.48,.48,introGun);hbox(hmMetal,.07,.07,.75,0,.62,-1.15,introGun);
 // Gown-clad heroine model, built from simple low-poly parts.
 function makeGownHero(){
  const root=new THREE.Group(),skin=M(0xc99d80,.9),hair=M(0x302018,.95),gown=hmGown,blue=M(0x6d8790,1),shoe=M(0x333438,.9);
@@ -253,9 +253,9 @@ function makeGownHero(){
 }
 const heroine=makeGownHero();heroine.root.position.set(0,1.18,5.3);heroine.root.rotation.x=-Math.PI/2;hospital.add(heroine.root);
 const hZombie=new THREE.Group(),hzSkin=M(0x777a68,.95),hzCloth=M(0x45413c,.95),hzBlood=M(0x4a1714,1);
-hb(hzCloth,.62,.78,.34,0,1.15,0,hZombie);hb(hzSkin,.36,.4,.34,0,1.72,.02,hZombie);
-for(const side of [-1,1]){hb(hzCloth,.18,.68,.18,side*.4,1.2,0,hZombie);hb(hzCloth,.22,.75,.22,side*.16,.42,0,hZombie)}
-hb(hzBlood,.2,.28,.02,.12,1.55,.19,hZombie);hZombie.position.set(-4.4,0,-10.5);hZombie.visible=false;hospital.add(hZombie);
+hbox(hzCloth,.62,.78,.34,0,1.15,0,hZombie);hbox(hzSkin,.36,.4,.34,0,1.72,.02,hZombie);
+for(const side of [-1,1]){hbox(hzCloth,.18,.68,.18,side*.4,1.2,0,hZombie);hbox(hzCloth,.22,.75,.22,side*.16,.42,0,hZombie)}
+hbox(hzBlood,.2,.28,.02,.12,1.55,.19,hZombie);hZombie.position.set(-4.4,0,-10.5);hZombie.visible=false;hospital.add(hZombie);
 
 function link(m,a,b){m.position.copy(a).add(b).multiplyScalar(.5);m.scale.set(.1,.1,a.distanceTo(b));m.lookAt(b)}
 /* ---------- weapons ---------- */
