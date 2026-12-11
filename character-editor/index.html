@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Last Barricade — Character Editor</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101513;color:#e8e8e2;font:14px system-ui;overflow:hidden}#view{position:absolute;inset:0 330px 0 0}#panel{position:absolute;right:0;top:0;bottom:0;width:330px;overflow:auto;background:#1b2220;border-left:1px solid #59645d;padding:16px}h1{font-size:19px;color:#e1c18a;margin:0 0 8px}h2{font-size:13px;color:#d9bd82;margin:20px 0 9px;text-transform:uppercase;letter-spacing:1px}.muted{color:#9eaaa2;font-size:12px}button{background:#37423b;border:1px solid #68786b;color:#eee;padding:10px;cursor:pointer;border-radius:4px}button:hover{background:#4b594f}.primary{background:#9c7842;color:#15130f;border-color:#d6b574;font-weight:700;width:100%}.row{display:flex;align-items:center;gap:8px;margin:10px 0}.row label{flex:1}.row input{width:125px;accent-color:#c49a58}.row output{width:35px;text-align:right;color:#e2c58f}#status{padding:10px;background:#101513;border:1px solid #3b4840;color:#b9c5bc;font-size:12px;margin:12px 0;white-space:pre-wrap}#file{display:none}.buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}#hint{position:absolute;left:14px;top:14px;background:#101715d9;border:1px solid #536057;padding:10px 12px;border-radius:5px;pointer-events:none;color:#c5cec7;font-size:12px}@media(max-width:700px){#view{inset:0 0 48%}#panel{top:52%;width:100%;height:48%;border-left:0;border-top:1px solid #59645d}}
+</style></head><body>
+<div id="view"></div><div id="hint">LAST BARRICADE · CHARACTER EDITOR<br>ЛКМ — вращение · Колесо — масштаб · ПКМ — перемещение</div>
+<aside id="panel"><h1>Редактор персонажа</h1><div class="muted">Веб-версия на GitHub Pages · Preview 04</div>
+<div id="status">Инициализация 3D-сцены…</div><button class="primary" id="loadBtn">Загрузить персонажа (.glb)</button><input id="file" type="file" accept=".glb,.gltf">
+<div class="buttons"><button id="bonesBtn">Кости: ВКЛ</button><button id="weaponBtn">Пистолет: ВКЛ</button><button id="frontBtn">Вид спереди</button><button id="resetBtn">Сброс позы</button></div>
+<h2>Повороты рук (черновая настройка)</h2>
+<div class="row"><label>Левое плечо</label><input id="shoulderL" type="range" min="-90" max="90" value="0"><output>0°</output></div>
+<div class="row"><label>Правое плечо</label><input id="shoulderR" type="range" min="-90" max="90" value="0"><output>0°</output></div>
+<div class="row"><label>Левый локоть</label><input id="elbowL" type="range" min="-140" max="20" value="0"><output>0°</output></div>
+<div class="row"><label>Правый локоть</label><input id="elbowR" type="range" min="-140" max="20" value="0"><output>0°</output></div>
+<h2>Оружие</h2><div class="row"><label>Смещение по X</label><input id="gunX" type="range" min="-30" max="30" value="0"><output>0</output></div>
+<div class="row"><label>Смещение по Y</label><input id="gunY" type="range" min="-30" max="30" value="0"><output>0</output></div>
+<div class="row"><label>Смещение по Z</label><input id="gunZ" type="range" min="-30" max="30" value="0"><output>0</output></div>
+<div class="muted">Это первый веб-перенос редактора: модель загружается через кнопку выбора файла. Для автоматической загрузки модель нужно отдельно добавить в репозиторий.</div></aside>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
+const $=id=>document.getElementById(id),status=$('status'),host=$('view');
+let scene,camera,renderer,character=null,skeletonHelper=null,weapon=null,showBones=true,showWeapon=true,drag=null,theta=0,phi=1.25,radius=4,target=new THREE.Vector3(0,1,0),bones={};
+function init(){
+ scene=new THREE.Scene();scene.background=new THREE.Color(0x171d1b);
+ camera=new THREE.PerspectiveCamera(45,1,.01,100);renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));host.appendChild(renderer.domElement);
+ scene.add(new THREE.HemisphereLight(0xdde8ff,0x51483b,2));const key=new THREE.DirectionalLight(0xffe2b8,2.4);key.position.set(3,6,4);scene.add(key);
+ const floor=new THREE.GridHelper(10,20,0x68776d,0x303a34);scene.add(floor);
+ const axes=new THREE.AxesHelper(.6);scene.add(axes);
+ const pistol=new THREE.Group();pistol.name='WeaponGripPreview';const body=new THREE.Mesh(new THREE.BoxGeometry(.12,.07,.34),new THREE.MeshStandardMaterial({color:0x252a29,metalness:.7,roughness:.35}));pistol.add(body);const grip=new THREE.Mesh(new THREE.BoxGeometry(.075,.17,.1),new THREE.MeshStandardMaterial({color:0x181b1a}));grip.position.set(0,-.1,.07);pistol.add(grip);pistol.position.set(.2,1.35,.35);scene.add(pistol);weapon=pistol;
+ $('status').textContent='3D-сцена готова. Нажми «Загрузить персонажа (.glb)».';
+ resize();window.addEventListener('resize',resize);renderer.domElement.addEventListener('contextmenu',e=>e.preventDefault());
+ renderer.domElement.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,button:e.button};renderer.domElement.setPointerCapture(e.pointerId)});
+ renderer.domElement.addEventListener('pointerup',()=>drag=null);
+ renderer.domElement.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;if(drag.button===0){theta-=dx*.006;phi=Math.max(.15,Math.min(3,phi+dy*.006))}else if(drag.button===2){target.x-=dx*.003;target.y+=dy*.003}});
+ renderer.domElement.addEventListener('wheel',e=>{radius=Math.max(.5,Math.min(15,radius+e.deltaY*.004))},{passive:true});
+ animate();
+}
+function resize(){if(!renderer)return;const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}
+function animate(){requestAnimationFrame(animate);if(!renderer)return;camera.position.set(target.x+radius*Math.sin(phi)*Math.sin(theta),target.y+radius*Math.cos(phi),target.z+radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(target);renderer.render(scene,camera)}
+function indexBones(root){bones={};root.traverse(o=>{if(o.isBone)bones[o.name.toLowerCase()]=o});}
+function loadFile(file){status.textContent='Загружаю '+file.name+'…';new GLTFLoader().load(URL.createObjectURL(file),g=>{if(character)scene.remove(character);if(skeletonHelper)scene.remove(skeletonHelper);character=g.scene;scene.add(character);indexBones(character);const box=new THREE.Box3().setFromObject(character),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());character.position.x-=center.x;character.position.z-=center.z;character.position.y-=box.min.y;skeletonHelper=new THREE.SkeletonHelper(character);skeletonHelper.visible=showBones;scene.add(skeletonHelper);target.set(0,size.y*.5,0);radius=Math.max(2,size.y*2.2);status.textContent='Модель загружена: '+file.name+'\nКостей: '+Object.keys(bones).length+'\nАнимаций: '+g.animations.length+'\nПроверь скелет и пропорции.';},undefined,e=>{status.textContent='Ошибка загрузки: '+e.message})}
+$('loadBtn').onclick=()=>$('file').click();$('file').onchange=e=>{if(e.target.files[0])loadFile(e.target.files[0])};
+$('bonesBtn').onclick=()=>{showBones=!showBones;if(skeletonHelper)skeletonHelper.visible=showBones;$('bonesBtn').textContent='Кости: '+(showBones?'ВКЛ':'ВЫКЛ')};
+$('weaponBtn').onclick=()=>{showWeapon=!showWeapon;weapon.visible=showWeapon;$('weaponBtn').textContent='Пистолет: '+(showWeapon?'ВКЛ':'ВЫКЛ')};
+$('frontBtn').onclick=()=>{theta=0;phi=1.25;radius=4;target.set(0,1,0)};
+$('resetBtn').onclick=()=>{for(const id of ['shoulderL','shoulderR','elbowL','elbowR','gunX','gunY','gunZ']){$(id).value=0;$(id).dispatchEvent(new Event('input'))}};
+for(const id of ['shoulderL','shoulderR','elbowL','elbowR'])$(id).addEventListener('input',e=>{const v=THREE.MathUtils.degToRad(+e.target.value),out=e.target.parentElement.querySelector('output');out.textContent=e.target.value+'°';const side=id.endsWith('L')?'left':'right',part=id.startsWith('shoulder')?'upperarm':'forearm';const bone=Object.entries(bones).find(([n])=>n.includes(side)&&n.includes(part));if(bone)bone[1].rotation.z=v});
+for(const id of ['gunX','gunY','gunZ'])$(id).addEventListener('input',e=>{const out=e.target.parentElement.querySelector('output');out.textContent=e.target.value;weapon.position[id==='gunX'?'x':id==='gunY'?'y':'z']=(id==='gunX'?.2:id==='gunY'?1.35:.35)+(+e.target.value)*.01});
+try{init()}catch(e){status.textContent='Ошибка запуска Three.js: '+e.message}
+</script></body></html>
