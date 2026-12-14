@@ -1,0 +1,144 @@
+{
+  "build": "A.1.0",
+  "fps": 60,
+  "clips": [
+    {
+      "name": "Shotgun_Idle",
+      "duration": 5.0,
+      "loop": true,
+      "samples": 301,
+      "startFrame": 1,
+      "endFrame": 301,
+      "events": [],
+      "transitions": [
+        "Shotgun_Idle",
+        "Shotgun_Fire_Hip",
+        "Shotgun_Aim_Enter"
+      ]
+    },
+    {
+      "name": "Shotgun_Fire_Hip",
+      "duration": 0.6666666666666666,
+      "loop": false,
+      "samples": 41,
+      "startFrame": 301,
+      "endFrame": 341,
+      "events": [
+        {
+          "time": 0.05,
+          "frame": 3,
+          "name": "flash"
+        },
+        {
+          "time": 0.08333333333333333,
+          "frame": 5,
+          "name": "smoke"
+        },
+        {
+          "time": 0.6166666666666667,
+          "frame": 37,
+          "name": "settle"
+        }
+      ],
+      "transitions": [
+        "Shotgun_Idle",
+        "Shotgun_Aim_Enter",
+        "Shotgun_Fire_Hip"
+      ]
+    },
+    {
+      "name": "Shotgun_Aim_Enter",
+      "duration": 0.36666666666666664,
+      "loop": false,
+      "samples": 23,
+      "startFrame": 341,
+      "endFrame": 363,
+      "events": [
+        {
+          "time": 0,
+          "frame": 0,
+          "name": "camera_blend_start"
+        },
+        {
+          "time": 0.36666666666666664,
+          "frame": 22,
+          "name": "camera_blend_end"
+        }
+      ],
+      "transitions": [
+        "Shotgun_Aim_Idle",
+        "Shotgun_Fire_Aim",
+        "Shotgun_Aim_Exit"
+      ]
+    },
+    {
+      "name": "Shotgun_Aim_Idle",
+      "duration": 4.0,
+      "loop": true,
+      "samples": 241,
+      "startFrame": 363,
+      "endFrame": 603,
+      "events": [],
+      "transitions": [
+        "Shotgun_Aim_Idle",
+        "Shotgun_Fire_Aim",
+        "Shotgun_Aim_Exit"
+      ]
+    },
+    {
+      "name": "Shotgun_Fire_Aim",
+      "duration": 0.5666666666666667,
+      "loop": false,
+      "samples": 35,
+      "startFrame": 603,
+      "endFrame": 637,
+      "events": [
+        {
+          "time": 0.05,
+          "frame": 3,
+          "name": "flash"
+        },
+        {
+          "time": 0.08333333333333333,
+          "frame": 5,
+          "name": "smoke"
+        },
+        {
+          "time": 0.5166666666666667,
+          "frame": 31,
+          "name": "settle"
+        }
+      ],
+      "transitions": [
+        "Shotgun_Aim_Idle",
+        "Shotgun_Aim_Exit",
+        "Shotgun_Fire_Aim"
+      ]
+    },
+    {
+      "name": "Shotgun_Aim_Exit",
+      "duration": 0.38333333333333336,
+      "loop": false,
+      "samples": 24,
+      "startFrame": 637,
+      "endFrame": 660,
+      "events": [
+        {
+          "time": 0,
+          "frame": 0,
+          "name": "camera_blend_start"
+        },
+        {
+          "time": 0.38333333333333336,
+          "frame": 23,
+          "name": "camera_blend_end"
+        }
+      ],
+      "transitions": [
+        "Shotgun_Idle",
+        "Shotgun_Fire_Hip",
+        "Shotgun_Aim_Enter"
+      ]
+    }
+  ]
+}
