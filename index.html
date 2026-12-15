@@ -372,6 +372,22 @@ const rs=z.T.res?.3:1;z.stag=Math.max(z.stag,(part=='h'?.4:.18)*rs);z.g.position
 function installGownHero(){pl.clear();pl.add(makeGownHero().root);pl.position.set(0,0,.3);pl.visible=true}
 let cineTime=0,cineZombie=null;
 function startHospitalCinematic(){
+ const urls=Array.from({length:6},(_,i)=>'assets/intro/'+String(i+1).padStart(2,'0')+'.webp');
+ const images=urls.map(src=>{const im=new Image();im.src=src;return im});
+ const ready=images.map(im=>new Promise(resolve=>{if(im.complete)resolve(im.naturalWidth>0);else{im.onload=()=>resolve(true);im.onerror=()=>resolve(false)}}));
+ ac();st='introLoading'; 
+ Promise.all(ready).then(ok=>{if(!ok.every(Boolean)){startHospitalCinematic3D();return}
+ startHospitalCinematic3D();st='illustratedIntro';
+ const overlay=document.createElement('div');overlay.style.cssText='position:fixed;inset:0;background:#080808;z-index:9999;display:flex;align-items:center;justify-content:center;overflow:hidden';
+ const frame=document.createElement('img');frame.style.cssText='width:100%;height:100%;object-fit:contain;transition:opacity .35s ease;opacity:0';overlay.append(frame);
+ const skip=document.createElement('button');skip.textContent='Пропустить »';skip.style.cssText='position:absolute;right:20px;bottom:20px;z-index:2;background:#111c;color:white;padding:12px 20px;border:1px solid #777';overlay.append(skip);document.body.append(overlay);
+ let timer,fade,done=false;const durations=[3000,3000,4000,3000,4000,3000];
+ function finish(){if(done)return;done=true;clearTimeout(timer);clearTimeout(fade);overlay.remove();introGun.visible=false;wardDoorPivot.rotation.y=-1.18;sideDoorPivot.rotation.y=-1.25;startHospitalGameplay()}
+ function show(i){if(done)return;if(i===6){finish();return}frame.style.opacity=0;fade=setTimeout(()=>{if(done)return;frame.src=urls[i];frame.style.opacity=1;timer=setTimeout(()=>show(i+1),durations[i]-350)},350)}
+ skip.onclick=finish;show(0);
+ });
+}
+function startHospitalCinematic3D(){
  ac();document.exitPointerLock&&document.exitPointerLock();st='cinematic';cineTime=0;HOSP=true;HM=false;TW=false;
  streetEnv.forEach(o=>o.visible=false);barO.forEach(o=>o.visible=false);house.visible=false;tw.visible=shp.visible=false;hospital.visible=true;
  scene.background.setHex(0x171613);scene.fog.color.setHex(0x171613);scene.fog.density=.018;
