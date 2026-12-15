@@ -1,0 +1,36 @@
+{
+ "bytes": 82810520,
+ "vertices": 74774,
+ "glb": "03bdf3dd05d70f8964d8a8f6a70fb220387865e3967338cc7429788f98271199",
+ "original_bin_equal": true,
+ "protected_meshes_equal": true,
+ "bones": 79,
+ "morphs": 9,
+ "eye_hits": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "texture_bytes_equal": true,
+ "new_triangles": 83871,
+ "hair_triangles": 92151,
+ "total": 414977,
+ "materials": 14,
+ "used": 13,
+ "blend": "1a8e0cfd229ef21aaff8b2418d0d74799b50c7ac24397ade4941d4613cfd99e4",
+ "blend_check": "passed",
+ "glb_check": "passed",
+ "hair_materials": 7,
+ "protected_bin": 29243160,
+ "protected_bin_sha": "6aa448d6c07c18231b7fd2aa3072f14bfa62467181a14d7df13705823447a8ff",
+ "animation_count": 0,
+ "extensions": [
+  "KHR_materials_specular",
+  "KHR_materials_anisotropy"
+ ],
+ "validated": true
+}

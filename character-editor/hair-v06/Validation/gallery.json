@@ -1,0 +1,22 @@
+{
+  "counts": {
+    "scene": 20,
+    "plate": 32
+  },
+  "links": [
+    "#gallery",
+    "HAIR_PROTOTYPE_V06_REPORT.md",
+    "REPRODUCE.md",
+    "#movies",
+    "../../assets/heroine/Heroine_Hair_Prototype_v06_WavyShag.glb",
+    "../../assets/heroine/Heroine_Hair_Prototype_v06_WavyShag.blend",
+    "#gallery",
+    "Comparisons/comparison_bump.webp",
+    "Comparisons/comparison_bump.webp",
+    "Hair_v06_package.zip",
+    "Hair_v06_Textures_4K.zip",
+    "HAIR_V06_PROGRESS.md",
+    "THIRD_PARTY_LICENSES.md"
+  ],
+  "errors": []
+}

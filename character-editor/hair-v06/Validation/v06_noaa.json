@@ -1,0 +1,137 @@
+{
+  "status": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "rev": "180",
+    "samples": 0,
+    "hair": [
+      "Silk | Ground",
+      "Root shadow",
+      "Silk | Locks",
+      "Silk | Locks | Crown",
+      "Silk | Veil",
+      "Silk | Veil | Crown",
+      "Silk | Single fibres"
+    ],
+    "maps": [
+      {
+        "name": "Silk | Ground",
+        "normal": true,
+        "alpha": 0.34,
+        "depthWrite": true,
+        "double": true,
+        "spec": 0.32,
+        "aniso": 0.48,
+        "flow": true,
+        "linear": "srgb",
+        "rough": 0.915
+      },
+      {
+        "name": "Root shadow",
+        "normal": false,
+        "alpha": 0,
+        "depthWrite": false,
+        "double": true,
+        "spec": 0.27,
+        "aniso": 0,
+        "flow": false,
+        "linear": "srgb",
+        "rough": 0.69
+      },
+      {
+        "name": "Silk | Locks",
+        "normal": true,
+        "alpha": 0.314,
+        "depthWrite": true,
+        "double": true,
+        "spec": 0.31,
+        "aniso": 0.48,
+        "flow": true,
+        "linear": "srgb",
+        "rough": 0.915
+      },
+      {
+        "name": "Silk | Locks | Crown",
+        "normal": true,
+        "alpha": 0.314,
+        "depthWrite": true,
+        "double": false,
+        "spec": 0.31,
+        "aniso": 0.48,
+        "flow": true,
+        "linear": "srgb",
+        "rough": 0.915
+      },
+      {
+        "name": "Silk | Veil",
+        "normal": true,
+        "alpha": 0,
+        "depthWrite": false,
+        "double": true,
+        "spec": 0.31,
+        "aniso": 0.48,
+        "flow": true,
+        "linear": "srgb",
+        "rough": 0.915
+      },
+      {
+        "name": "Silk | Veil | Crown",
+        "normal": true,
+        "alpha": 0,
+        "depthWrite": false,
+        "double": false,
+        "spec": 0.31,
+        "aniso": 0.48,
+        "flow": true,
+        "linear": "srgb",
+        "rough": 0.915
+      },
+      {
+        "name": "Silk | Single fibres",
+        "normal": false,
+        "alpha": 0,
+        "depthWrite": true,
+        "double": true,
+        "spec": 0.24,
+        "aniso": 0,
+        "flow": false,
+        "rough": 0.63
+      }
+    ]
+  },
+  "sha256": "03bdf3dd05d70f8964d8a8f6a70fb220387865e3967338cc7429788f98271199",
+  "tests": {
+    "all": [
+      [
+        0,
+        0.10880009736107882,
+        0.19619074779121135,
+        132.7058823529412
+      ],
+      [
+        70,
+        0.13095519210648687,
+        0.23435456507207625,
+        176.58823529411765
+      ],
+      [
+        158,
+        0.19691232780167403,
+        0.32924120117414557,
+        214.47058823529412
+      ],
+      [
+        192,
+        0.19744590647523833,
+        0.3261264640490584,
+        204.47058823529412
+      ],
+      [
+        273,
+        0.12254644632062311,
+        0.22127167010578935,
+        188.47058823529412
+      ]
+    ]
+  }
+}

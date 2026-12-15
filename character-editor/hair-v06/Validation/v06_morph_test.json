@@ -1,0 +1,172 @@
+{
+ "Knee_L_133": [
+  {
+   "mesh": 0,
+   "hits": 0,
+   "bounds": []
+  },
+  {
+   "mesh": 2,
+   "hits": 0,
+   "bounds": []
+  },
+  {
+   "mesh": 3,
+   "hits": 0,
+   "bounds": []
+  }
+ ],
+ "Knee_R_133": [
+  {
+   "mesh": 0,
+   "hits": 0,
+   "bounds": []
+  },
+  {
+   "mesh": 2,
+   "hits": 0,
+   "bounds": []
+  },
+  {
+   "mesh": 3,
+   "hits": 0,
+   "bounds": []
+  }
+ ],
+ "Hip_L_105": [
+  {
+   "mesh": 0,
+   "hits": 0,
+   "bounds": []
+  },
+  {
+   "mesh": 2,
+   "hits": 0,
+   "bounds": []
+  },
+  {
+   "mesh": 3,
+   "hits": 0,
+   "bounds": []
+  }
+ ],
+ "Hip_R_105": [
+  {
+   "mesh": 0,
+   "hits": 0,
+   "bounds": []
+  },
+  {
+   "mesh": 2,
+   "hits": 0,
+   "bounds": []
+  },
+  {
+   "mesh": 3,
+   "hits": 0,
+   "bounds": []
+  }
+ ],
+ "Elbow_L_113": [
+  {
+   "mesh": 0,
+   "hits": 0,
+   "bounds": []
+  },
+  {
+   "mesh": 2,
+   "hits": 0,
+   "bounds": []
+  },
+  {
+   "mesh": 3,
+   "hits": 0,
+   "bounds": []
+  }
+ ],
+ "Elbow_R_113": [
+  {
+   "mesh": 0,
+   "hits": 0,
+   "bounds": []
+  },
+  {
+   "mesh": 2,
+   "hits": 0,
+   "bounds": []
+  },
+  {
+   "mesh": 3,
+   "hits": 0,
+   "bounds": []
+  }
+ ],
+ "Pair_B_105": [
+  {
+   "mesh": 0,
+   "hits": 0,
+   "bounds": []
+  },
+  {
+   "mesh": 2,
+   "hits": 0,
+   "bounds": []
+  },
+  {
+   "mesh": 3,
+   "hits": 0,
+   "bounds": []
+  }
+ ],
+ "Lower_L_68": [
+  {
+   "mesh": 0,
+   "hits": 0,
+   "bounds": []
+  },
+  {
+   "mesh": 2,
+   "hits": 0,
+   "bounds": []
+  },
+  {
+   "mesh": 3,
+   "hits": 0,
+   "bounds": []
+  }
+ ],
+ "Lower_R_68": [
+  {
+   "mesh": 0,
+   "hits": 0,
+   "bounds": []
+  },
+  {
+   "mesh": 2,
+   "hits": 0,
+   "bounds": []
+  },
+  {
+   "mesh": 3,
+   "hits": 0,
+   "bounds": []
+  }
+ ],
+ "relaxed_arms": [
+  {
+   "mesh": 0,
+   "hits": 0,
+   "bounds": []
+  },
+  {
+   "mesh": 2,
+   "hits": 0,
+   "bounds": []
+  },
+  {
+   "mesh": 3,
+   "hits": 0,
+   "bounds": []
+  }
+ ]
+}

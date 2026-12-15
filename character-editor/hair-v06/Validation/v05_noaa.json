@@ -1,0 +1,163 @@
+{
+  "status": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "rev": "180",
+    "samples": 0,
+    "hair": [
+      "Silk | Ground",
+      "Root shadow",
+      "Silk | Locks",
+      "Silk | Locks | Crown",
+      "Silk | Locks",
+      "Silk | Locks | Crown",
+      "Silk | Veil",
+      "Silk | Veil | Crown",
+      "Silk | Single fibres"
+    ],
+    "maps": [
+      {
+        "name": "Silk | Ground",
+        "normal": true,
+        "alpha": 0.34,
+        "depthWrite": true,
+        "double": true,
+        "spec": 0.32,
+        "aniso": 0.36,
+        "flow": true,
+        "linear": "srgb",
+        "rough": 1
+      },
+      {
+        "name": "Root shadow",
+        "normal": false,
+        "alpha": 0,
+        "depthWrite": false,
+        "double": true,
+        "spec": 0.27,
+        "aniso": 0,
+        "flow": false,
+        "linear": "srgb",
+        "rough": 0.69
+      },
+      {
+        "name": "Silk | Locks",
+        "normal": true,
+        "alpha": 0.314,
+        "depthWrite": true,
+        "double": true,
+        "spec": 0.44,
+        "aniso": 0.36,
+        "flow": true,
+        "linear": "srgb",
+        "rough": 1
+      },
+      {
+        "name": "Silk | Locks | Crown",
+        "normal": true,
+        "alpha": 0.314,
+        "depthWrite": true,
+        "double": false,
+        "spec": 0.44,
+        "aniso": 0.36,
+        "flow": true,
+        "linear": "srgb",
+        "rough": 1
+      },
+      {
+        "name": "Silk | Locks",
+        "normal": true,
+        "alpha": 0.314,
+        "depthWrite": true,
+        "double": true,
+        "spec": 0.44,
+        "aniso": 0.36,
+        "flow": true,
+        "linear": "srgb",
+        "rough": 1
+      },
+      {
+        "name": "Silk | Locks | Crown",
+        "normal": true,
+        "alpha": 0.314,
+        "depthWrite": true,
+        "double": false,
+        "spec": 0.44,
+        "aniso": 0.36,
+        "flow": true,
+        "linear": "srgb",
+        "rough": 1
+      },
+      {
+        "name": "Silk | Veil",
+        "normal": true,
+        "alpha": 0,
+        "depthWrite": false,
+        "double": true,
+        "spec": 0.44,
+        "aniso": 0.36,
+        "flow": true,
+        "linear": "srgb",
+        "rough": 1
+      },
+      {
+        "name": "Silk | Veil | Crown",
+        "normal": true,
+        "alpha": 0,
+        "depthWrite": false,
+        "double": false,
+        "spec": 0.44,
+        "aniso": 0.36,
+        "flow": true,
+        "linear": "srgb",
+        "rough": 1
+      },
+      {
+        "name": "Silk | Single fibres",
+        "normal": false,
+        "alpha": 0,
+        "depthWrite": true,
+        "double": true,
+        "spec": 0.24,
+        "aniso": 0,
+        "flow": false,
+        "rough": 0.53
+      }
+    ]
+  },
+  "sha256": "5c9aa534fe27c66f36041d714e49d91c0a3029e814e850f465e2ca1497a43288",
+  "tests": {
+    "all": [
+      [
+        0,
+        0.18343208701464775,
+        0.3392356973668914,
+        462.05882352941177
+      ],
+      [
+        70,
+        0.21116319242617995,
+        0.3923783168158568,
+        483.05882352941177
+      ],
+      [
+        158,
+        0.3125803773831667,
+        0.5378368584340851,
+        659
+      ],
+      [
+        192,
+        0.3204450999767496,
+        0.558178239798884,
+        696.4117647058823
+      ],
+      [
+        273,
+        0.18870793129504768,
+        0.3558147814461753,
+        451.94117647058823
+      ]
+    ]
+  }
+}

@@ -1,0 +1,138 @@
+{
+ "neutral": [
+  {
+   "mesh": 0,
+   "hits": 0,
+   "bounds": []
+  },
+  {
+   "mesh": 2,
+   "hits": 0,
+   "bounds": []
+  },
+  {
+   "mesh": 3,
+   "hits": 0,
+   "bounds": []
+  }
+ ],
+ "yaw_L": [
+  {
+   "mesh": 0,
+   "hits": 0,
+   "bounds": []
+  },
+  {
+   "mesh": 2,
+   "hits": 0,
+   "bounds": []
+  },
+  {
+   "mesh": 3,
+   "hits": 0,
+   "bounds": []
+  }
+ ],
+ "yaw_R": [
+  {
+   "mesh": 0,
+   "hits": 0,
+   "bounds": []
+  },
+  {
+   "mesh": 2,
+   "hits": 0,
+   "bounds": []
+  },
+  {
+   "mesh": 3,
+   "hits": 0,
+   "bounds": []
+  }
+ ],
+ "shrug": [
+  {
+   "mesh": 0,
+   "hits": 0,
+   "bounds": []
+  },
+  {
+   "mesh": 2,
+   "hits": 0,
+   "bounds": []
+  },
+  {
+   "mesh": 3,
+   "hits": 0,
+   "bounds": []
+  }
+ ],
+ "combined": [
+  {
+   "mesh": 0,
+   "hits": 0,
+   "bounds": []
+  },
+  {
+   "mesh": 2,
+   "hits": 0,
+   "bounds": []
+  },
+  {
+   "mesh": 3,
+   "hits": 0,
+   "bounds": []
+  }
+ ],
+ "pitch_up": [
+  {
+   "mesh": 0,
+   "hits": 0,
+   "bounds": []
+  },
+  {
+   "mesh": 2,
+   "hits": 0,
+   "bounds": []
+  },
+  {
+   "mesh": 3,
+   "hits": 0,
+   "bounds": []
+  }
+ ],
+ "pitch_down": [
+  {
+   "mesh": 0,
+   "hits": 0,
+   "bounds": []
+  },
+  {
+   "mesh": 2,
+   "hits": 0,
+   "bounds": []
+  },
+  {
+   "mesh": 3,
+   "hits": 0,
+   "bounds": []
+  }
+ ],
+ "lean": [
+  {
+   "mesh": 0,
+   "hits": 0,
+   "bounds": []
+  },
+  {
+   "mesh": 2,
+   "hits": 0,
+   "bounds": []
+  },
+  {
+   "mesh": 3,
+   "hits": 0,
+   "bounds": []
+  }
+ ]
+}

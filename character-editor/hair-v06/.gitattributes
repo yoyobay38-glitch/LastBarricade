@@ -1,0 +1,6 @@
+* text eol=lf
+*.npz binary
+*.header binary
+*.zip binary
+*.png binary
+*.webp binary
