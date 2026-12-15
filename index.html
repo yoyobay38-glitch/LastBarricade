@@ -372,7 +372,7 @@ const rs=z.T.res?.3:1;z.stag=Math.max(z.stag,(part=='h'?.4:.18)*rs);z.g.position
 function installGownHero(){pl.clear();pl.add(makeGownHero().root);pl.position.set(0,0,.3);pl.visible=true}
 let cineTime=0,cineZombie=null;
 function startHospitalCinematic(){
- const urls=Array.from({length:6},(_,i)=>'assets/intro/'+String(i+1).padStart(2,'0')+'.webp');
+ const urls=Array.from({length:6},(_,i)=>'./'+String(i+1).padStart(2,'0')+'.webp');
  const images=urls.map(src=>{const im=new Image();im.src=src;return im});
  const ready=images.map(im=>new Promise(resolve=>{if(im.complete)resolve(im.naturalWidth>0);else{im.onload=()=>resolve(true);im.onerror=()=>resolve(false)}}));
  ac();st='introLoading'; 
