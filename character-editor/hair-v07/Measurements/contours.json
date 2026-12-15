@@ -1,0 +1,50 @@
+{
+ "outline": {
+  "peak_row": 518,
+  "before": [
+   180,
+   214
+  ],
+  "after": [
+   188,
+   214
+  ],
+  "rows": 453,
+  "changed_rows": 9,
+  "p95": 0.0,
+  "maximum": 8,
+  "unique_rows": 0
+ },
+ "outlineRear": {
+  "peak_row": 500,
+  "before": [
+   153,
+   451
+  ],
+  "after": [
+   162,
+   451
+  ],
+  "rows": 475,
+  "changed_rows": 6,
+  "p95": 0.0,
+  "maximum": 9,
+  "unique_rows": 0
+ },
+ "outlineSide": {
+  "peak_row": 510,
+  "before": [
+   241,
+   544
+  ],
+  "after": [
+   241,
+   525
+  ],
+  "rows": 455,
+  "changed_rows": 51,
+  "p95": 1.0,
+  "maximum": 19,
+  "unique_rows": 0
+ }
+}
