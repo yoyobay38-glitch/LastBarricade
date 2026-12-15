@@ -1,0 +1,180 @@
+{
+ "height_cm": 169.9999882314759,
+ "prop_cm": 119.99997142722749,
+ "original_sha256": "e9e21d6b8233729cc5d5463e6001831cb1a98d2c8713981728e0e19e6d27c5b9",
+ "output_sha256": "929a2a9915051f70aab800ec3eea801fabdf913b8502e5932cbc7b7e0397a1fb",
+ "matrices_max_delta": {
+  "1": 0.0,
+  "318": 0.0,
+  "350": 0.0,
+  "363": 0.0,
+  "460": 0.0,
+  "604": 0.0,
+  "619": 0.0,
+  "670": 0.0,
+  "700": 0.0
+ },
+ "mesh_count": 9,
+ "data_identical": true,
+ "NLA": [
+  [
+   "Stage A • 60 fps",
+   [
+    [
+     "Shotgun_Idle",
+     1.0,
+     301.0,
+     "Shotgun_Idle"
+    ],
+    [
+     "Shotgun_Fire_Hip",
+     301.0,
+     341.0,
+     "Shotgun_Fire_Hip"
+    ],
+    [
+     "Shotgun_Aim_Enter",
+     341.0,
+     363.0,
+     "Shotgun_Aim_Enter"
+    ],
+    [
+     "Shotgun_Aim_Idle",
+     363.0,
+     603.0,
+     "Shotgun_Aim_Idle"
+    ],
+    [
+     "Shotgun_Fire_Aim",
+     604.0,
+     654.0,
+     "Shotgun_Fire_Aim"
+    ],
+    [
+     "Shotgun_Aim_Exit",
+     655.0,
+     678.0,
+     "Shotgun_Aim_Exit"
+    ]
+   ]
+  ],
+  [
+   "V4 • Static 700",
+   [
+    [
+     "Shotgun Aim Idle V4 | still",
+     700.0,
+     701.0,
+     "V4 • Shotgun Aim Idle • STILL"
+    ]
+   ]
+  ]
+ ],
+ "body": {
+  "vertices": "4056aa4f4a9017a050adda06548193a1fd87506eeff333620dd62bb35b5af74d",
+  "indices": "0d3d71f6c6a3226fc201cd584c4c30d902d69ab2bdca10e086923c4dc718e5d1",
+  "UV": "08ae4dd6e7d878b4f1e75c7feb1877e352c6cb0c1a3136d53b0f53f1b1135a38",
+  "weights": "5e514d25e9f8902c1a76d8acab8eeca4c2063f51a7cc3f1e079fb5bea89f5528",
+  "groups": [
+   "mixamorig:Hips",
+   "mixamorig:LeftUpLeg",
+   "mixamorig:LeftLeg",
+   "mixamorig:LeftFoot",
+   "mixamorig:LeftToeBase",
+   "mixamorig:LeftToe_End",
+   "mixamorig:RightUpLeg",
+   "mixamorig:RightLeg",
+   "mixamorig:RightFoot",
+   "mixamorig:RightToeBase",
+   "mixamorig:RightToe_End",
+   "mixamorig:Spine",
+   "mixamorig:Spine1",
+   "mixamorig:Spine2",
+   "mixamorig:LeftShoulder",
+   "mixamorig:LeftArm",
+   "mixamorig:LeftForeArm",
+   "mixamorig:LeftHand",
+   "mixamorig:LeftHandIndex1",
+   "mixamorig:LeftHandIndex2",
+   "mixamorig:LeftHandIndex3",
+   "mixamorig:LeftHandIndex4",
+   "mixamorig:LeftHandMiddle1",
+   "mixamorig:LeftHandMiddle2",
+   "mixamorig:LeftHandMiddle3",
+   "mixamorig:LeftHandMiddle4",
+   "mixamorig:LeftHandPinky1",
+   "mixamorig:LeftHandPinky2",
+   "mixamorig:LeftHandPinky3",
+   "mixamorig:LeftHandPinky4",
+   "mixamorig:LeftHandRing1",
+   "mixamorig:LeftHandRing2",
+   "mixamorig:LeftHandRing3",
+   "mixamorig:LeftHandRing4",
+   "mixamorig:LeftHandThumb1",
+   "mixamorig:LeftHandThumb2",
+   "mixamorig:LeftHandThumb3",
+   "mixamorig:LeftHandThumb4",
+   "mixamorig:Neck",
+   "mixamorig:Head",
+   "mixamorig:HeadTop_End",
+   "tripo::Root",
+   "bone_1",
+   "bone_2",
+   "bone_3",
+   "bone_4",
+   "bone_5",
+   "tripo::Head_0",
+   "mixamorig:RightShoulder",
+   "mixamorig:RightArm",
+   "mixamorig:RightForeArm",
+   "mixamorig:RightHand",
+   "mixamorig:RightHandIndex1",
+   "mixamorig:RightHandIndex2",
+   "mixamorig:RightHandIndex3",
+   "mixamorig:RightHandIndex4",
+   "mixamorig:RightHandMiddle1",
+   "mixamorig:RightHandMiddle2",
+   "mixamorig:RightHandMiddle3",
+   "mixamorig:RightHandMiddle4",
+   "mixamorig:RightHandPinky1",
+   "mixamorig:RightHandPinky2",
+   "mixamorig:RightHandPinky3",
+   "mixamorig:RightHandPinky4",
+   "mixamorig:RightHandRing1",
+   "mixamorig:RightHandRing2",
+   "mixamorig:RightHandRing3",
+   "mixamorig:RightHandRing4",
+   "mixamorig:RightHandThumb1",
+   "mixamorig:RightHandThumb2",
+   "mixamorig:RightHandThumb3",
+   "mixamorig:RightHandThumb4"
+  ],
+  "shapes": {
+   "Basis": "4056aa4f4a9017a050adda06548193a1fd87506eeff333620dd62bb35b5af74d",
+   "Left_elbow": "3831aaf30ceea2bd0f80056a504a716c3d2c5a1d1da651b46a95aabafa3650fa",
+   "Left_knee_half": "045d6a2a3e16cdbc63b1b2d98e5ee650f66eedf5563d960bea80447b343e8653",
+   "Left_knee": "8df044142272ecc8fcb879a2e6a9c78eb9b468aeb37d778a40260bf1ebacb727",
+   "Left_hip_flex_half": "e4a4f9aa45fadcc93b21c4dcce9c0fdb88a089d0017a14820d9bbdbc08d03df8",
+   "Left_hip_flex": "93e6317eae082633c1f0fb04c7f0da0739f4ec5e6985860d59cecfeecf29db04",
+   "Left_arm_up": "0c35bfda6363d67981f1dbdc6248d4b2b52a83a9cfab9e0750c64206d4504b65",
+   "Left_arm_down": "738a97956e325925a8b5f2ea7f3ab06698b346f1fca28116108eb4593f799c86",
+   "Left_arm_front": "fd0a973b3c60d6740980f452afa8d2997e6b75fac9f66d79f07641cb2d0db0fd",
+   "Left_wrist_twist_in": "69960738f7b4360c062aa5dd2e29ea39777eb296a375068ae50dd9a2beabc165",
+   "Left_wrist_twist_out": "e85d3a7eebc7193fe4fc61d32da968c96099f0cb8cca77d98473cc61c2535b75",
+   "Right_elbow_half": "bc7a76f28ee47e68d3e0fa73e0f980e6cced5b443cbd5678c7347690aacd8f39",
+   "Right_elbow": "711f8a654952fdb4dc2579e0f79190dfd4b44a659b717dff6e748fb3a9a1a9cf",
+   "Right_knee_half": "a67e434238701073d3310979073f85f7a2a2bff67b815a81eb8c0b3b1e193355",
+   "Right_knee": "a763d4384a569e1ce07a40a1c6544b9fe35741b08d0e392ff3ac770444023e10",
+   "Right_hip_flex_half": "40b1c4e746b15895d49dcc60160185547ea87745e55a104e8b698dd14dd6d541",
+   "Right_hip_flex": "5aa16d83c6affcabd75528c541874ec30549290de84332638be0d144671887ff",
+   "Right_arm_up": "dc6369e8a27faca3b2f0bff1d646735cf2663f3ea1c939f0ca876cf717bd5ac6",
+   "Right_arm_down": "f57c9669c65fab0b06eb1087b412615208bf2334b5f2e322a9b0e797296d5cd5",
+   "Right_arm_front": "252dc4d68d3d536109756a07324d9ab55e0df3528201ba4625961f6dbfd1d596",
+   "Right_wrist_twist_in": "41d749ed4c176a2ce03eb97aeea00f8bb5e8f67648b811936f8d0ddb3f01ccf1",
+   "Right_wrist_twist_out": "e89827b8e21177deae0cd60c7925aa09b7a632f85c440df127c3f7a41591e00d",
+   "spine_forward": "ef66f75c271d991dfac2fda74b911360294cd1bf7f65890964de7f2b361a1eaf"
+  }
+ },
+ "bones": 72,
+ "morphs": 22
+}

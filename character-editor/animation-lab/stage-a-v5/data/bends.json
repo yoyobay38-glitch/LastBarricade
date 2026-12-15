@@ -1,0 +1,512 @@
+{
+ "poses": {
+  "T": {
+   "length_cm": 5.066394757159514e-06,
+   "scale": 0.0,
+   "matrix_scale": 4.76837158203125e-07,
+   "morphs": {},
+   "total": 1,
+   "regional": {
+    "shoulders": 0,
+    "elbows": 0,
+    "hands": 0,
+    "knees": 0,
+    "pelvis": 1
+   },
+   "within": {
+    "L_elbow": 0,
+    "L_knee": 0,
+    "L_shoulder": 0,
+    "R_elbow": 0,
+    "R_knee": 0,
+    "R_shoulder": 0
+   },
+   "patch_volume": {
+    "L_elbow": 738.2002454008882,
+    "L_knee": 2714.8319112028894,
+    "R_elbow": 735.9020135029965,
+    "R_knee": 2724.406566728885
+   },
+   "median_radius": {
+    "LeftArm": 3.7996700413000513,
+    "LeftForeArm": 3.1731115348795127,
+    "LeftUpLeg": 8.157453495749449,
+    "LeftLeg": 6.762628788251276,
+    "RightArm": 3.7538210686457916,
+    "RightForeArm": 3.2398065054117775,
+    "RightUpLeg": 8.288124049428074,
+    "RightLeg": 6.777117410658064
+   },
+   "duplicates_error_cm": 0.0,
+   "shoulder_envelope": 41.812444224966995,
+   "elbows": [
+    7.362712552615611,
+    9.566368074161737
+   ],
+   "knees": [
+    4.1248327751539176,
+    4.1248327751539176
+   ]
+  },
+  "neutral": {
+   "length_cm": 5.066394757159514e-06,
+   "scale": 0.0,
+   "matrix_scale": 4.76837158203125e-07,
+   "morphs": {
+    "Left_arm_down": 1.0,
+    "Right_arm_down": 1.0
+   },
+   "total": 530,
+   "regional": {
+    "shoulders": 529,
+    "elbows": 0,
+    "hands": 0,
+    "knees": 0,
+    "pelvis": 1
+   },
+   "within": {
+    "L_elbow": 0,
+    "L_knee": 0,
+    "L_shoulder": 356,
+    "R_elbow": 0,
+    "R_knee": 0,
+    "R_shoulder": 173
+   },
+   "patch_volume": {
+    "L_elbow": 742.3211161791038,
+    "L_knee": 2714.8319112028894,
+    "R_elbow": 739.613686436781,
+    "R_knee": 2724.406566728885
+   },
+   "median_radius": {
+    "LeftArm": 3.786209263729623,
+    "LeftForeArm": 3.173101402089998,
+    "LeftUpLeg": 8.157453495749449,
+    "LeftLeg": 6.762628788251276,
+    "RightArm": 3.7385183399314634,
+    "RightForeArm": 3.2398201213476874,
+    "RightUpLeg": 8.288124049428074,
+    "RightLeg": 6.777117410658064
+   },
+   "duplicates_error_cm": 0.0,
+   "shoulder_envelope": 32.827228587907896,
+   "elbows": [
+    7.362712552615611,
+    9.566368074161737
+   ],
+   "knees": [
+    4.1248327751539176,
+    4.1248327751539176
+   ]
+  },
+  "e45": {
+   "length_cm": 5.066394757159514e-06,
+   "scale": 0.0,
+   "matrix_scale": 4.76837158203125e-07,
+   "morphs": {
+    "Left_elbow": 0.3462,
+    "Left_arm_down": 0.9446,
+    "Right_elbow_half": 0.6922,
+    "Right_arm_down": 0.9446
+   },
+   "total": 87,
+   "regional": {
+    "shoulders": 86,
+    "elbows": 0,
+    "hands": 0,
+    "knees": 0,
+    "pelvis": 1
+   },
+   "within": {
+    "L_elbow": 0,
+    "L_knee": 0,
+    "L_shoulder": 76,
+    "R_elbow": 0,
+    "R_knee": 0,
+    "R_shoulder": 10
+   },
+   "patch_volume": {
+    "L_elbow": 720.4454995961722,
+    "L_knee": 2714.8319112028894,
+    "R_elbow": 689.0144652119953,
+    "R_knee": 2724.406566728885
+   },
+   "median_radius": {
+    "LeftArm": 3.7837530122214176,
+    "LeftForeArm": 3.190389207600116,
+    "LeftUpLeg": 8.157453495749449,
+    "LeftLeg": 6.762628788251276,
+    "RightArm": 3.7380227831942787,
+    "RightForeArm": 3.268196365083193,
+    "RightUpLeg": 8.288124049428074,
+    "RightLeg": 6.777117410658064
+   },
+   "duplicates_error_cm": 0.0,
+   "shoulder_envelope": 34.07510948176745,
+   "elbows": [
+    50.49713557175128,
+    53.4569536523467
+   ],
+   "knees": [
+    4.1248327751539176,
+    4.1248327751539176
+   ]
+  },
+  "e90": {
+   "length_cm": 6.332993446449392e-06,
+   "scale": 0.0,
+   "matrix_scale": 4.76837158203125e-07,
+   "morphs": {
+    "Left_elbow": 0.6924,
+    "Left_arm_down": 0.9446,
+    "Right_elbow_half": 0.6155,
+    "Right_elbow": 0.3845,
+    "Right_arm_down": 0.9446
+   },
+   "total": 533,
+   "regional": {
+    "shoulders": 86,
+    "elbows": 446,
+    "hands": 0,
+    "knees": 0,
+    "pelvis": 1
+   },
+   "within": {
+    "L_elbow": 197,
+    "L_knee": 0,
+    "L_shoulder": 76,
+    "R_elbow": 249,
+    "R_knee": 0,
+    "R_shoulder": 10
+   },
+   "patch_volume": {
+    "L_elbow": 678.1217514818932,
+    "L_knee": 2714.8319112028894,
+    "R_elbow": 642.2618788840767,
+    "R_knee": 2724.406566728885
+   },
+   "median_radius": {
+    "LeftArm": 3.778661285490472,
+    "LeftForeArm": 3.2025108737062924,
+    "LeftUpLeg": 8.157453495749449,
+    "LeftLeg": 6.762628788251276,
+    "RightArm": 3.7380227831942787,
+    "RightForeArm": 3.2723441591409452,
+    "RightUpLeg": 8.288124049428074,
+    "RightLeg": 6.777117410658064
+   },
+   "duplicates_error_cm": 0.0,
+   "shoulder_envelope": 34.07510948176745,
+   "elbows": [
+    95.3398512277833,
+    98.32083947971118
+   ],
+   "knees": [
+    4.1248327751539176,
+    4.1248327751539176
+   ]
+  },
+  "step": {
+   "length_cm": 6.332993446449392e-06,
+   "scale": 0.0,
+   "matrix_scale": 5.960464477539062e-07,
+   "morphs": {
+    "Left_elbow": 0.1924,
+    "Left_knee_half": 0.9996,
+    "Left_hip_flex_half": 0.7997,
+    "Left_arm_down": 0.9307,
+    "Right_elbow_half": 0.3846,
+    "Right_arm_down": 0.9307
+   },
+   "total": 398,
+   "regional": {
+    "shoulders": 73,
+    "elbows": 0,
+    "hands": 0,
+    "knees": 11,
+    "pelvis": 314
+   },
+   "within": {
+    "L_elbow": 0,
+    "L_knee": 11,
+    "L_shoulder": 64,
+    "R_elbow": 0,
+    "R_knee": 0,
+    "R_shoulder": 9
+   },
+   "patch_volume": {
+    "L_elbow": 734.06761691137,
+    "L_knee": 2475.879470750641,
+    "R_elbow": 713.2071105406329,
+    "R_knee": 2724.406566728885
+   },
+   "median_radius": {
+    "LeftArm": 3.783248589293408,
+    "LeftForeArm": 3.186884529026851,
+    "LeftUpLeg": 8.158175457002345,
+    "LeftLeg": 6.762630688149311,
+    "RightArm": 3.739196286879906,
+    "RightForeArm": 3.252391113338889,
+    "RightUpLeg": 8.288124049428074,
+    "RightLeg": 6.777117410658064
+   },
+   "duplicates_error_cm": 0.0,
+   "shoulder_envelope": 34.340935615083474,
+   "elbows": [
+    30.681407827183207,
+    33.59928171608558
+   ],
+   "knees": [
+    68.33709449510975,
+    4.1248327751539176
+   ]
+  },
+  "armrest": {
+   "length_cm": 6.016343774126923e-06,
+   "scale": 0.0,
+   "matrix_scale": 5.364418029785156e-07,
+   "morphs": {
+    "Left_arm_down": 1.0,
+    "Right_arm_down": 1.0
+   },
+   "total": 2325,
+   "regional": {
+    "shoulders": 1084,
+    "elbows": 174,
+    "hands": 0,
+    "knees": 0,
+    "pelvis": 1
+   },
+   "within": {
+    "L_elbow": 0,
+    "L_knee": 0,
+    "L_shoulder": 275,
+    "R_elbow": 0,
+    "R_knee": 0,
+    "R_shoulder": 411
+   },
+   "patch_volume": {
+    "L_elbow": 742.6408145157473,
+    "L_knee": 2714.8319112028894,
+    "R_elbow": 739.6946782112318,
+    "R_knee": 2724.406566728885
+   },
+   "median_radius": {
+    "LeftArm": 3.784037363627163,
+    "LeftForeArm": 3.173099185542292,
+    "LeftUpLeg": 8.157453495749449,
+    "LeftLeg": 6.762628788251276,
+    "RightArm": 3.738526572822944,
+    "RightForeArm": 3.2398144216535854,
+    "RightUpLeg": 8.288124049428074,
+    "RightLeg": 6.777117410658064
+   },
+   "duplicates_error_cm": 0.0,
+   "shoulder_envelope": 30.700026753193118,
+   "elbows": [
+    7.362712552615611,
+    9.566368074161737
+   ],
+   "knees": [
+    4.1248327751539176,
+    4.1248327751539176
+   ]
+  },
+  "neutral_off": {
+   "length_cm": 5.066394757159514e-06,
+   "scale": 0.0,
+   "matrix_scale": 4.76837158203125e-07,
+   "morphs": {
+    "Left_arm_down": 1.0,
+    "Right_arm_down": 1.0
+   },
+   "total": 831,
+   "regional": {
+    "shoulders": 830,
+    "elbows": 0,
+    "hands": 0,
+    "knees": 0,
+    "pelvis": 1
+   },
+   "within": {
+    "L_elbow": 0,
+    "L_knee": 0,
+    "L_shoulder": 342,
+    "R_elbow": 0,
+    "R_knee": 0,
+    "R_shoulder": 432
+   },
+   "patch_volume": {
+    "L_elbow": 738.4082737796881,
+    "L_knee": 2714.8319112028894,
+    "R_elbow": 735.9887612535468,
+    "R_knee": 2724.406566728885
+   },
+   "median_radius": {
+    "LeftArm": 3.746342436684879,
+    "LeftForeArm": 3.173101402089998,
+    "LeftUpLeg": 8.157453495749449,
+    "LeftLeg": 6.762628788251276,
+    "RightArm": 3.71043689704089,
+    "RightForeArm": 3.2398201213476874,
+    "RightUpLeg": 8.288124049428074,
+    "RightLeg": 6.777117410658064
+   },
+   "duplicates_error_cm": 0.0,
+   "shoulder_envelope": 33.26228497209994,
+   "elbows": [
+    7.362712552615611,
+    9.566368074161737
+   ],
+   "knees": [
+    4.1248327751539176,
+    4.1248327751539176
+   ]
+  },
+  "e90_off": {
+   "length_cm": 6.332993446449392e-06,
+   "scale": 0.0,
+   "matrix_scale": 4.76837158203125e-07,
+   "morphs": {
+    "Left_elbow": 0.6924,
+    "Left_arm_down": 0.9446,
+    "Right_elbow_half": 0.6155,
+    "Right_elbow": 0.3845,
+    "Right_arm_down": 0.9446
+   },
+   "total": 581,
+   "regional": {
+    "shoulders": 224,
+    "elbows": 356,
+    "hands": 0,
+    "knees": 0,
+    "pelvis": 1
+   },
+   "within": {
+    "L_elbow": 182,
+    "L_knee": 0,
+    "L_shoulder": 155,
+    "R_elbow": 174,
+    "R_knee": 0,
+    "R_shoulder": 69
+   },
+   "patch_volume": {
+    "L_elbow": 672.5551111747745,
+    "L_knee": 2714.8319112028894,
+    "R_elbow": 629.7221948810085,
+    "R_knee": 2724.406566728885
+   },
+   "median_radius": {
+    "LeftArm": 3.74634117008619,
+    "LeftForeArm": 3.1731007687906536,
+    "LeftUpLeg": 8.157453495749449,
+    "LeftLeg": 6.762628788251276,
+    "RightArm": 3.7104520962251613,
+    "RightForeArm": 3.230143940660857,
+    "RightUpLeg": 8.288124049428074,
+    "RightLeg": 6.777117410658064
+   },
+   "duplicates_error_cm": 0.0,
+   "shoulder_envelope": 34.27690145174773,
+   "elbows": [
+    95.3398512277833,
+    98.32083947971118
+   ],
+   "knees": [
+    4.1248327751539176,
+    4.1248327751539176
+   ]
+  },
+  "step_off": {
+   "length_cm": 6.332993446449392e-06,
+   "scale": 0.0,
+   "matrix_scale": 5.960464477539062e-07,
+   "morphs": {
+    "Left_elbow": 0.1924,
+    "Left_knee_half": 0.9996,
+    "Left_hip_flex_half": 0.7997,
+    "Left_arm_down": 0.9307,
+    "Right_elbow_half": 0.3846,
+    "Right_arm_down": 0.9307
+   },
+   "total": 461,
+   "regional": {
+    "shoulders": 195,
+    "elbows": 0,
+    "hands": 0,
+    "knees": 95,
+    "pelvis": 171
+   },
+   "within": {
+    "L_elbow": 0,
+    "L_knee": 95,
+    "L_shoulder": 137,
+    "R_elbow": 0,
+    "R_knee": 0,
+    "R_shoulder": 58
+   },
+   "patch_volume": {
+    "L_elbow": 724.9559611106869,
+    "L_knee": 2468.252728691016,
+    "R_elbow": 706.845029934391,
+    "R_knee": 2724.406566728885
+   },
+   "median_radius": {
+    "LeftArm": 3.7466264714409525,
+    "LeftForeArm": 3.1731026686886876,
+    "LeftUpLeg": 8.155995640658077,
+    "LeftLeg": 6.762630688149311,
+    "RightArm": 3.7122573160070718,
+    "RightForeArm": 3.239800489068003,
+    "RightUpLeg": 8.288124049428074,
+    "RightLeg": 6.777117410658064
+   },
+   "duplicates_error_cm": 0.0,
+   "shoulder_envelope": 34.51173391513684,
+   "elbows": [
+    30.681407827183207,
+    33.59928171608558
+   ],
+   "knees": [
+    68.33709449510975,
+    4.1248327751539176
+   ]
+  }
+ },
+ "caps": {
+  "L_elbow": {
+   "faces": 5989,
+   "edges": 175,
+   "non_manifold": 0,
+   "edge_planes_error_cm": 0.7246714295754677,
+   "balanced": true
+  },
+  "L_knee": {
+   "faces": 10951,
+   "edges": 285,
+   "non_manifold": 0,
+   "edge_planes_error_cm": 0.6892485754927817,
+   "balanced": true
+  },
+  "R_elbow": {
+   "faces": 5771,
+   "edges": 169,
+   "non_manifold": 0,
+   "edge_planes_error_cm": 0.526806482968193,
+   "balanced": true
+  },
+  "R_knee": {
+   "faces": 11012,
+   "edges": 280,
+   "non_manifold": 0,
+   "edge_planes_error_cm": 0.6808143860159022,
+   "balanced": true
+  }
+ },
+ "body_edges": 0,
+ "body_nonmanifold": 0,
+ "mesh_vertices": 132484,
+ "triangles": 246202,
+ "max_groups": 4,
+ "weight_error": 4.470348358154297e-08
+}
