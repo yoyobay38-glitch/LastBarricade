@@ -1,0 +1,1371 @@
+{
+  "model": "ZombieMale_AAB_BodyParts",
+  "bones": 63,
+  "vertices": 12828,
+  "triangles": 21145,
+  "clips": [
+    {
+      "name": "IP_Idle_01",
+      "path": "Idle/IP_Idle_01.psa",
+      "category": "Idle",
+      "label": "Ожидание",
+      "purpose": "Ожидание",
+      "frames": 187,
+      "fps": 30.000001,
+      "duration": 6.1999998,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        1.496,
+        3.419
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Idle_02",
+      "path": "Idle/IP_Idle_02.psa",
+      "category": "Idle",
+      "label": "Ожидание",
+      "purpose": "Ожидание",
+      "frames": 98,
+      "fps": 30.0,
+      "duration": 3.2333333,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        2.102,
+        2.718
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Idle_03",
+      "path": "Idle/IP_Idle_03.psa",
+      "category": "Idle",
+      "label": "Ожидание",
+      "purpose": "Ожидание",
+      "frames": 52,
+      "fps": 29.999999,
+      "duration": 1.7000001,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        2.818,
+        3.236
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Idle_04",
+      "path": "Idle/IP_Idle_04.psa",
+      "category": "Idle",
+      "label": "Ожидание",
+      "purpose": "Ожидание",
+      "frames": 255,
+      "fps": 30.000002,
+      "duration": 8.466666,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        5.18,
+        5.917
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Idle_05",
+      "path": "Idle/IP_Idle_05.psa",
+      "category": "Idle",
+      "label": "Ожидание",
+      "purpose": "Ожидание",
+      "frames": 279,
+      "fps": 30.0,
+      "duration": 9.2666666,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        3.12,
+        5.24
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Idle_06",
+      "path": "Idle/IP_Idle_06.psa",
+      "category": "Idle",
+      "label": "Ожидание",
+      "purpose": "Ожидание",
+      "frames": 188,
+      "fps": 30.000001,
+      "duration": 6.2333331,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        2.786,
+        4.743
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Idle_07",
+      "path": "Idle/IP_Idle_07.psa",
+      "category": "Idle",
+      "label": "Ожидание",
+      "purpose": "Ожидание",
+      "frames": 204,
+      "fps": 29.999998,
+      "duration": 6.7666671,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        2.975,
+        4.11
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Idle_08",
+      "path": "Idle/IP_Idle_08.psa",
+      "category": "Idle",
+      "label": "Ожидание",
+      "purpose": "Ожидание",
+      "frames": 186,
+      "fps": 29.919137,
+      "duration": 6.1833334,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        2.694,
+        3.695
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Idle_09",
+      "path": "Idle/IP_Idle_09.psa",
+      "category": "Idle",
+      "label": "Ожидание",
+      "purpose": "Ожидание",
+      "frames": 96,
+      "fps": 29.842932,
+      "duration": 3.1833333,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        3.908,
+        5.305
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Walk_Front",
+      "path": "Locomotion/IP_Walk_Front.psa",
+      "category": "Walk",
+      "label": "Ходьба",
+      "purpose": "Ходьба · вперёд",
+      "frames": 133,
+      "fps": 29.999999,
+      "duration": 4.4000001,
+      "speed": 0.2577,
+      "medianSupportSlip": 0.0359,
+      "verticalCorrectionCm": [
+        1.132,
+        5.374
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Walk_Back",
+      "path": "Locomotion/IP_Walk_Back.psa",
+      "category": "Walk",
+      "label": "Ходьба",
+      "purpose": "Ходьба · назад",
+      "frames": 105,
+      "fps": 30.0,
+      "duration": 3.4666666,
+      "speed": 0.1917,
+      "medianSupportSlip": 0.0335,
+      "verticalCorrectionCm": [
+        1.023,
+        3.693
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Walk_Left",
+      "path": "Locomotion/IP_Walk_Left.psa",
+      "category": "Walk",
+      "label": "Ходьба",
+      "purpose": "Ходьба · влево",
+      "frames": 59,
+      "fps": 30.000001,
+      "duration": 1.9333333,
+      "speed": 0.2797,
+      "medianSupportSlip": 0.0264,
+      "verticalCorrectionCm": [
+        1.252,
+        6.427
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Walk_Right",
+      "path": "Locomotion/IP_Walk_Right.psa",
+      "category": "Walk",
+      "label": "Ходьба",
+      "purpose": "Ходьба · вправо",
+      "frames": 59,
+      "fps": 30.000001,
+      "duration": 1.9333333,
+      "speed": 0.2797,
+      "medianSupportSlip": 0.0264,
+      "verticalCorrectionCm": [
+        1.252,
+        6.427
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Run_Front",
+      "path": "Locomotion/IP_Run_Front.psa",
+      "category": "Run",
+      "label": "Бег",
+      "purpose": "Бег · вперёд",
+      "frames": 44,
+      "fps": 30.000001,
+      "duration": 1.4333333,
+      "speed": 1.6509,
+      "medianSupportSlip": 0.0713,
+      "verticalCorrectionCm": [
+        1.002,
+        7.412
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Run_Back",
+      "path": "Locomotion/IP_Run_Back.psa",
+      "category": "Run",
+      "label": "Бег",
+      "purpose": "Бег · назад",
+      "frames": 42,
+      "fps": 29.999999,
+      "duration": 1.3666667,
+      "speed": 1.1814,
+      "medianSupportSlip": 0.0563,
+      "verticalCorrectionCm": [
+        2.687,
+        7.352
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Run_Left",
+      "path": "Locomotion/IP_Run_Left.psa",
+      "category": "Run",
+      "label": "Бег",
+      "purpose": "Бег · влево",
+      "frames": 84,
+      "fps": 30.000001,
+      "duration": 2.7666666,
+      "speed": 1.782,
+      "medianSupportSlip": 0.0656,
+      "verticalCorrectionCm": [
+        0.783,
+        6.8
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Run_Right",
+      "path": "Locomotion/IP_Run_Right.psa",
+      "category": "Run",
+      "label": "Бег",
+      "purpose": "Бег · вправо",
+      "frames": 84,
+      "fps": 30.000001,
+      "duration": 2.7666666,
+      "speed": 1.782,
+      "medianSupportSlip": 0.0656,
+      "verticalCorrectionCm": [
+        0.783,
+        6.799
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Sprint_Front",
+      "path": "Locomotion/IP_Sprint_Front.psa",
+      "category": "Sprint",
+      "label": "Спринт",
+      "purpose": "Спринт · вперёд",
+      "frames": 29,
+      "fps": 30.0,
+      "duration": 0.9333333,
+      "speed": 4.6294,
+      "medianSupportSlip": 0.1515,
+      "verticalCorrectionCm": [
+        1.536,
+        9.048
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Sprint_Left",
+      "path": "Locomotion/IP_Sprint_Left.psa",
+      "category": "Sprint",
+      "label": "Спринт",
+      "purpose": "Спринт · влево",
+      "frames": 15,
+      "fps": 29.999999,
+      "duration": 0.4666667,
+      "speed": 3.368,
+      "medianSupportSlip": 0.1415,
+      "verticalCorrectionCm": [
+        0.826,
+        7.137
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Sprint_Right",
+      "path": "Locomotion/IP_Sprint_Right.psa",
+      "category": "Sprint",
+      "label": "Спринт",
+      "purpose": "Спринт · вправо",
+      "frames": 15,
+      "fps": 29.999999,
+      "duration": 0.4666667,
+      "speed": 3.368,
+      "medianSupportSlip": 0.1415,
+      "verticalCorrectionCm": [
+        0.826,
+        7.136
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Attack_Leg",
+      "path": "Attacks/IP_Attack_Leg.psa",
+      "category": "Attacks",
+      "label": "Атаки",
+      "purpose": "Атаки · нога",
+      "frames": 125,
+      "fps": 30.0,
+      "duration": 4.1333333,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        5.137,
+        7.949
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Attack_Neck",
+      "path": "Attacks/IP_Attack_Neck.psa",
+      "category": "Attacks",
+      "label": "Атаки",
+      "purpose": "Атаки · шея",
+      "frames": 150,
+      "fps": 29.999999,
+      "duration": 4.9666668,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        5.18,
+        6.963
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_LeftAttack_01",
+      "path": "Attacks/IP_LeftAttack_01.psa",
+      "category": "Attacks",
+      "label": "Атаки",
+      "purpose": "Атаки · левой рукой",
+      "frames": 91,
+      "fps": 30.000001,
+      "duration": 2.9999999,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        2.978,
+        5.794
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_LeftAttack_Charged_01",
+      "path": "Attacks/IP_LeftAttack_Charged_01.psa",
+      "category": "Attacks",
+      "label": "Атаки",
+      "purpose": "Атаки · усиленная левой рукой",
+      "frames": 82,
+      "fps": 29.999999,
+      "duration": 2.7000001,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        1.241,
+        8.784
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_LeftAttack_Charged_02",
+      "path": "Attacks/IP_LeftAttack_Charged_02.psa",
+      "category": "Attacks",
+      "label": "Атаки",
+      "purpose": "Атаки · усиленная левой рукой",
+      "frames": 54,
+      "fps": 30.0,
+      "duration": 1.7666666,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        -4.791,
+        9.348
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_LeftAttack_Charged_03",
+      "path": "Attacks/IP_LeftAttack_Charged_03.psa",
+      "category": "Attacks",
+      "label": "Атаки",
+      "purpose": "Атаки · усиленная левой рукой",
+      "frames": 88,
+      "fps": 29.999998,
+      "duration": 2.9000002,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        0.466,
+        10.197
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_LefttAttack_02",
+      "path": "Attacks/IP_LefttAttack_02.psa",
+      "category": "Attacks",
+      "label": "Атаки",
+      "purpose": "Атаки · левой рукой",
+      "frames": 108,
+      "fps": 30.000001,
+      "duration": 3.5666666,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        2.39,
+        4.842
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_LefttAttack_03",
+      "path": "Attacks/IP_LefttAttack_03.psa",
+      "category": "Attacks",
+      "label": "Атаки",
+      "purpose": "Атаки · левой рукой",
+      "frames": 105,
+      "fps": 30.0,
+      "duration": 3.4666666,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        2.404,
+        4.951
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_RightAttack_01",
+      "path": "Attacks/IP_RightAttack_01.psa",
+      "category": "Attacks",
+      "label": "Атаки",
+      "purpose": "Атаки · правой рукой",
+      "frames": 91,
+      "fps": 30.000001,
+      "duration": 2.9999999,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        2.977,
+        5.793
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_RightAttack_02",
+      "path": "Attacks/IP_RightAttack_02.psa",
+      "category": "Attacks",
+      "label": "Атаки",
+      "purpose": "Атаки · правой рукой",
+      "frames": 108,
+      "fps": 30.000001,
+      "duration": 3.5666666,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        2.39,
+        4.843
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_RightAttack_03",
+      "path": "Attacks/IP_RightAttack_03.psa",
+      "category": "Attacks",
+      "label": "Атаки",
+      "purpose": "Атаки · правой рукой",
+      "frames": 105,
+      "fps": 30.0,
+      "duration": 3.4666666,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        2.404,
+        4.952
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_RightAttack_Charged_01",
+      "path": "Attacks/IP_RightAttack_Charged_01.psa",
+      "category": "Attacks",
+      "label": "Атаки",
+      "purpose": "Атаки · усиленная правой рукой",
+      "frames": 82,
+      "fps": 29.999999,
+      "duration": 2.7000001,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        1.241,
+        8.784
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_RightAttack_Charged_02",
+      "path": "Attacks/IP_RightAttack_Charged_02.psa",
+      "category": "Attacks",
+      "label": "Атаки",
+      "purpose": "Атаки · усиленная правой рукой",
+      "frames": 54,
+      "fps": 30.0,
+      "duration": 1.7666666,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        -4.79,
+        9.352
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_RightAttack_Charged_03",
+      "path": "Attacks/IP_RightAttack_Charged_03.psa",
+      "category": "Attacks",
+      "label": "Атаки",
+      "purpose": "Атаки · усиленная правой рукой",
+      "frames": 88,
+      "fps": 29.999998,
+      "duration": 2.9000002,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        0.466,
+        10.195
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Hit_Head",
+      "path": "Hits/IP_Hit_Head.psa",
+      "category": "Hits",
+      "label": "Попадания",
+      "purpose": "Попадания · голова",
+      "frames": 52,
+      "fps": 29.999999,
+      "duration": 1.7000001,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        0.418,
+        4.953
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Hit_LeftLeg",
+      "path": "Hits/IP_Hit_LeftLeg.psa",
+      "category": "Hits",
+      "label": "Попадания",
+      "purpose": "Попадания · левая нога",
+      "frames": 55,
+      "fps": 30.000002,
+      "duration": 1.7999999,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        2.412,
+        6.295
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Hit_LeftShoulder",
+      "path": "Hits/IP_Hit_LeftShoulder.psa",
+      "category": "Hits",
+      "label": "Попадания",
+      "purpose": "Попадания · левое плечо",
+      "frames": 54,
+      "fps": 29.719627,
+      "duration": 1.7833333,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        2.507,
+        5.455
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Hit_RightLeg",
+      "path": "Hits/IP_Hit_RightLeg.psa",
+      "category": "Hits",
+      "label": "Попадания",
+      "purpose": "Попадания · правая нога",
+      "frames": 55,
+      "fps": 30.000002,
+      "duration": 1.7999999,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        2.412,
+        6.295
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Hit_RightShoulder",
+      "path": "Hits/IP_Hit_RightShoulder.psa",
+      "category": "Hits",
+      "label": "Попадания",
+      "purpose": "Попадания · правое плечо",
+      "frames": 54,
+      "fps": 29.719627,
+      "duration": 1.7833333,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        2.505,
+        5.463
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Hit_Spine",
+      "path": "Hits/IP_Hit_Spine.psa",
+      "category": "Hits",
+      "label": "Попадания",
+      "purpose": "Попадания · корпус",
+      "frames": 77,
+      "fps": 30.0,
+      "duration": 2.5333333,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        1.538,
+        7.293
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Fall_01",
+      "path": "Falls/IP_Fall_01.psa",
+      "category": "Falls",
+      "label": "Падения",
+      "purpose": "Падения",
+      "frames": 86,
+      "fps": 30.0,
+      "duration": 2.8333333,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        0.0,
+        15.343
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Fall_02",
+      "path": "Falls/IP_Fall_02.psa",
+      "category": "Falls",
+      "label": "Падения",
+      "purpose": "Падения",
+      "frames": 41,
+      "fps": 30.0,
+      "duration": 1.3333333,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        0.0,
+        11.644
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_GetUp_01",
+      "path": "Get_Up/IP_GetUp_01.psa",
+      "category": "Get_Up",
+      "label": "Подъём",
+      "purpose": "Подъём",
+      "frames": 148,
+      "fps": 29.999999,
+      "duration": 4.9000002,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        3.223,
+        9.98
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_GetUp_02",
+      "path": "Get_Up/IP_GetUp_02.psa",
+      "category": "Get_Up",
+      "label": "Подъём",
+      "purpose": "Подъём",
+      "frames": 70,
+      "fps": 30.000001,
+      "duration": 2.2999999,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        2.238,
+        9.531
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Dead_Position",
+      "path": "Dead/IP_Dead_Position.psa",
+      "category": "Dead",
+      "label": "Смерть",
+      "purpose": "Смерть",
+      "frames": 3,
+      "fps": 29.999997,
+      "duration": 0.0666667,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        9.564,
+        9.579
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Ground_01",
+      "path": "Idle_Ground/IP_Ground_01.psa",
+      "category": "Idle_Ground",
+      "label": "На земле",
+      "purpose": "На земле",
+      "frames": 92,
+      "fps": 30.0,
+      "duration": 3.0333334,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        3.896,
+        6.199
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Ground_02",
+      "path": "Idle_Ground/IP_Ground_02.psa",
+      "category": "Idle_Ground",
+      "label": "На земле",
+      "purpose": "На земле",
+      "frames": 126,
+      "fps": 30.000002,
+      "duration": 4.1666664,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        3.913,
+        8.132
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Ground_03",
+      "path": "Idle_Ground/IP_Ground_03.psa",
+      "category": "Idle_Ground",
+      "label": "На земле",
+      "purpose": "На земле",
+      "frames": 136,
+      "fps": 29.999999,
+      "duration": 4.5000001,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        2.926,
+        6.379
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_GetDown_01",
+      "path": "Get_Down/IP_GetDown_01.psa",
+      "category": "Get_Down",
+      "label": "Опускание",
+      "purpose": "Опускание",
+      "frames": 129,
+      "fps": 29.999998,
+      "duration": 4.2666669,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        3.652,
+        10.432
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_GetDown_02",
+      "path": "Get_Down/IP_GetDown_02.psa",
+      "category": "Get_Down",
+      "label": "Опускание",
+      "purpose": "Опускание",
+      "frames": 48,
+      "fps": 29.999998,
+      "duration": 1.5666668,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        5.234,
+        9.004
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Scream_01",
+      "path": "Scream/IP_Scream_01.psa",
+      "category": "Scream",
+      "label": "Крики",
+      "purpose": "Крики",
+      "frames": 148,
+      "fps": 29.999999,
+      "duration": 4.9000002,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        2.743,
+        6.359
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Scream_02",
+      "path": "Scream/IP_Scream_02.psa",
+      "category": "Scream",
+      "label": "Крики",
+      "purpose": "Крики",
+      "frames": 179,
+      "fps": 30.0,
+      "duration": 5.9333334,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        2.482,
+        7.241
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Scream_03",
+      "path": "Scream/IP_Scream_03.psa",
+      "category": "Scream",
+      "label": "Крики",
+      "purpose": "Крики",
+      "frames": 125,
+      "fps": 30.0,
+      "duration": 4.1333333,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        -1.028,
+        6.371
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Scream_04",
+      "path": "Scream/IP_Scream_04.psa",
+      "category": "Scream",
+      "label": "Крики",
+      "purpose": "Крики",
+      "frames": 233,
+      "fps": 30.0,
+      "duration": 7.7333333,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        3.464,
+        6.947
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Scream_05",
+      "path": "Scream/IP_Scream_05.psa",
+      "category": "Scream",
+      "label": "Крики",
+      "purpose": "Крики",
+      "frames": 142,
+      "fps": 30.000001,
+      "duration": 4.6999999,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        4.89,
+        8.646
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Scream_06",
+      "path": "Scream/IP_Scream_06.psa",
+      "category": "Scream",
+      "label": "Крики",
+      "purpose": "Крики",
+      "frames": 105,
+      "fps": 30.0,
+      "duration": 3.4666666,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        4.774,
+        6.314
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Scream_07",
+      "path": "Scream/IP_Scream_07.psa",
+      "category": "Scream",
+      "label": "Крики",
+      "purpose": "Крики",
+      "frames": 73,
+      "fps": 29.999999,
+      "duration": 2.4000001,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        0.297,
+        7.627
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Detection_01",
+      "path": "Detections/IP_Detection_01.psa",
+      "category": "Detections",
+      "label": "Обнаружение",
+      "purpose": "Обнаружение",
+      "frames": 80,
+      "fps": 29.999999,
+      "duration": 2.6333335,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        2.78,
+        4.245
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Detection_02",
+      "path": "Detections/IP_Detection_02.psa",
+      "category": "Detections",
+      "label": "Обнаружение",
+      "purpose": "Обнаружение",
+      "frames": 106,
+      "fps": 30.000001,
+      "duration": 3.4999999,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        1.313,
+        5.928
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Detection_03",
+      "path": "Detections/IP_Detection_03.psa",
+      "category": "Detections",
+      "label": "Обнаружение",
+      "purpose": "Обнаружение",
+      "frames": 54,
+      "fps": 30.0,
+      "duration": 1.7666666,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        6.693,
+        8.607
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Detection_04",
+      "path": "Detections/IP_Detection_04.psa",
+      "category": "Detections",
+      "label": "Обнаружение",
+      "purpose": "Обнаружение",
+      "frames": 144,
+      "fps": 29.999999,
+      "duration": 4.7666668,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        1.078,
+        3.586
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Detection_05",
+      "path": "Detections/IP_Detection_05.psa",
+      "category": "Detections",
+      "label": "Обнаружение",
+      "purpose": "Обнаружение",
+      "frames": 87,
+      "fps": 30.000002,
+      "duration": 2.8666665,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        2.009,
+        5.773
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_BiteLeg",
+      "path": "Bite/IP_BiteLeg.psa",
+      "category": "Bite",
+      "label": "Укусы",
+      "purpose": "Укусы · нога",
+      "frames": 161,
+      "fps": 30.0,
+      "duration": 5.3333333,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        4.399,
+        7.027
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_BiteNeck",
+      "path": "Bite/IP_BiteNeck.psa",
+      "category": "Bite",
+      "label": "Укусы",
+      "purpose": "Укусы · шея",
+      "frames": 129,
+      "fps": 29.999998,
+      "duration": 4.2666669,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        4.262,
+        7.564
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_EndJump_01",
+      "path": "Jumps/IP_EndJump_01.psa",
+      "category": "Jumps",
+      "label": "Прыжки",
+      "purpose": "Прыжки · приземление",
+      "frames": 23,
+      "fps": 30.0,
+      "duration": 0.7333333,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        0.0,
+        9.3
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_EndJump_02",
+      "path": "Jumps/IP_EndJump_02.psa",
+      "category": "Jumps",
+      "label": "Прыжки",
+      "purpose": "Прыжки · приземление",
+      "frames": 50,
+      "fps": 30.000001,
+      "duration": 1.6333333,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        0.0,
+        0.513
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_LoopJump_01",
+      "path": "Jumps/IP_LoopJump_01.psa",
+      "category": "Jumps",
+      "label": "Прыжки",
+      "purpose": "Прыжки · полёт",
+      "frames": 17,
+      "fps": 29.999998,
+      "duration": 0.5333334,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        0.0,
+        0.0
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_LoopJump_02",
+      "path": "Jumps/IP_LoopJump_02.psa",
+      "category": "Jumps",
+      "label": "Прыжки",
+      "purpose": "Прыжки · полёт",
+      "frames": 43,
+      "fps": 30.000001,
+      "duration": 1.4,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        0.0,
+        0.0
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_LoopJump_03",
+      "path": "Jumps/IP_LoopJump_03.psa",
+      "category": "Jumps",
+      "label": "Прыжки",
+      "purpose": "Прыжки · полёт",
+      "frames": 25,
+      "fps": 30.0,
+      "duration": 0.8,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        0.0,
+        0.0
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_StartJump_01",
+      "path": "Jumps/IP_StartJump_01.psa",
+      "category": "Jumps",
+      "label": "Прыжки",
+      "purpose": "Прыжки · отрыв",
+      "frames": 27,
+      "fps": 30.000001,
+      "duration": 0.8666667,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        0.0,
+        10.506
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "IP_Start_Jump_02",
+      "path": "Jumps/IP_Start_Jump_02.psa",
+      "category": "Jumps",
+      "label": "Прыжки",
+      "purpose": "Прыжки · отрыв",
+      "frames": 17,
+      "fps": 29.999998,
+      "duration": 0.5333334,
+      "speed": null,
+      "medianSupportSlip": null,
+      "verticalCorrectionCm": [
+        0.0,
+        7.638
+      ],
+      "status": "retargeted"
+    },
+    {
+      "name": "LB_Crawl_L_LR",
+      "category": "Crawl",
+      "label": "Ползание",
+      "purpose": "Без левой голени · две руки",
+      "frames": 55,
+      "fps": 30,
+      "duration": 1.8,
+      "speed": 0.289,
+      "status": "authored",
+      "loop": true
+    },
+    {
+      "name": "LB_Crawl_L_L",
+      "category": "Crawl",
+      "label": "Ползание",
+      "purpose": "Без левой голени · левая рука",
+      "frames": 61,
+      "fps": 30,
+      "duration": 2.0,
+      "speed": 0.154,
+      "status": "authored",
+      "loop": true
+    },
+    {
+      "name": "LB_Crawl_L_R",
+      "category": "Crawl",
+      "label": "Ползание",
+      "purpose": "Без левой голени · правая рука",
+      "frames": 61,
+      "fps": 30,
+      "duration": 2.0,
+      "speed": 0.154,
+      "status": "authored",
+      "loop": true
+    },
+    {
+      "name": "LB_Crawl_L_None",
+      "category": "Crawl",
+      "label": "Ползание",
+      "purpose": "Без левой голени · без рук",
+      "frames": 67,
+      "fps": 30,
+      "duration": 2.2,
+      "speed": 0.064,
+      "status": "authored",
+      "loop": true
+    },
+    {
+      "name": "LB_Crawl_R_LR",
+      "category": "Crawl",
+      "label": "Ползание",
+      "purpose": "Без правой голени · две руки",
+      "frames": 55,
+      "fps": 30,
+      "duration": 1.8,
+      "speed": 0.289,
+      "status": "authored",
+      "loop": true
+    },
+    {
+      "name": "LB_Crawl_R_L",
+      "category": "Crawl",
+      "label": "Ползание",
+      "purpose": "Без правой голени · левая рука",
+      "frames": 61,
+      "fps": 30,
+      "duration": 2.0,
+      "speed": 0.154,
+      "status": "authored",
+      "loop": true
+    },
+    {
+      "name": "LB_Crawl_R_R",
+      "category": "Crawl",
+      "label": "Ползание",
+      "purpose": "Без правой голени · правая рука",
+      "frames": 61,
+      "fps": 30,
+      "duration": 2.0,
+      "speed": 0.154,
+      "status": "authored",
+      "loop": true
+    },
+    {
+      "name": "LB_Crawl_R_None",
+      "category": "Crawl",
+      "label": "Ползание",
+      "purpose": "Без правой голени · без рук",
+      "frames": 67,
+      "fps": 30,
+      "duration": 2.2,
+      "speed": 0.064,
+      "status": "authored",
+      "loop": true
+    },
+    {
+      "name": "LB_Crawl_LR_LR",
+      "category": "Crawl",
+      "label": "Ползание",
+      "purpose": "Без обеих голеней · две руки",
+      "frames": 48,
+      "fps": 30,
+      "duration": 1.5666666666666667,
+      "speed": 0.342,
+      "status": "authored",
+      "loop": true
+    },
+    {
+      "name": "LB_Crawl_LR_L",
+      "category": "Crawl",
+      "label": "Ползание",
+      "purpose": "Без обеих голеней · левая рука",
+      "frames": 56,
+      "fps": 30,
+      "duration": 1.8333333333333333,
+      "speed": 0.187,
+      "status": "authored",
+      "loop": true
+    },
+    {
+      "name": "LB_Crawl_LR_R",
+      "category": "Crawl",
+      "label": "Ползание",
+      "purpose": "Без обеих голеней · правая рука",
+      "frames": 56,
+      "fps": 30,
+      "duration": 1.8333333333333333,
+      "speed": 0.187,
+      "status": "authored",
+      "loop": true
+    },
+    {
+      "name": "LB_Crawl_LR_None",
+      "category": "Crawl",
+      "label": "Ползание",
+      "purpose": "Без обеих голеней · без рук",
+      "frames": 61,
+      "fps": 30,
+      "duration": 2.0,
+      "speed": 0,
+      "status": "authored",
+      "loop": true
+    },
+    {
+      "name": "LB_Collapse",
+      "category": "Recovery",
+      "label": "Переходы",
+      "purpose": "Падение вперёд с опорой на руки",
+      "frames": 33,
+      "fps": 30,
+      "duration": 1.0666666666666667,
+      "speed": null,
+      "status": "authored",
+      "loop": false
+    }
+  ]
+}
