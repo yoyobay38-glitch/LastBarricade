@@ -1,13 +1,23 @@
 {
   "branch": "zombie-game-integration-v83",
   "base": "8c442f7e0e6068aaa189734470d0cb267ee8fb8c",
-  "stage": 5,
-  "next": 6,
+  "stage": 6,
+  "next": "5b: reproduce colored blocks on affected GPU, validate Windows and select gait",
   "gameTested": true,
   "release": false,
   "sources": {
     "V81/LastBarricade_V8_1_Local.zip": "db7cb0b0d892db8e66f64491c1d431ac76dcc21261fe72bbf51ead9d83f5b5ee",
     "V2/Zombie_Animated.glb": "7d7b3ec68408008c3f1ae4b20d8cdcb936ac05c746f93a260a6549a1b3153ebe"
   },
-  "colorArtifactReproduced": false
+  "colorArtifactReproduced": false,
+  "releaseCandidate": true,
+  "mergedToMain": false,
+  "defaultRun": "Run",
+  "defaultEV": 0,
+  "gameClips": 37,
+  "restoredClips": 84,
+  "verifiedResources": 42,
+  "combatKills": 40,
+  "gameGLB": "3105e303ab1f1a7d4448315750dcbe03da41fcfc1af8e3df70458414c7b03d98",
+  "restoredGLB": "22fb4a027aa7492dd25271a169feac8b6bcc8eb245f9ad9d9a7b09b9a2aed3ba"
 }
