@@ -1,12 +1,13 @@
 {
   "branch": "zombie-game-integration-v83",
   "base": "8c442f7e0e6068aaa189734470d0cb267ee8fb8c",
-  "stage": "5a",
-  "next": 5,
-  "gameTested": false,
+  "stage": 5,
+  "next": 6,
+  "gameTested": true,
   "release": false,
   "sources": {
     "V81/LastBarricade_V8_1_Local.zip": "db7cb0b0d892db8e66f64491c1d431ac76dcc21261fe72bbf51ead9d83f5b5ee",
     "V2/Zombie_Animated.glb": "7d7b3ec68408008c3f1ae4b20d8cdcb936ac05c746f93a260a6549a1b3153ebe"
-  }
+  },
+  "colorArtifactReproduced": false
 }

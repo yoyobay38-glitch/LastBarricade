@@ -1,0 +1,35 @@
+#ov{overflow-y:auto;justify-content:flex-start;padding:clamp(18px,4vh,54px) clamp(16px,6vw,110px);font:14px/1.4 Arial,sans-serif;scrollbar-color:#566560 #101719}
+#ov:before{position:fixed;pointer-events:none}
+#ov>*{flex-shrink:0;box-sizing:border-box}
+#ov #chapter{margin:0 0 8px;font:bold 12px/1.3 Arial;letter-spacing:.2em;color:#ffa285}
+#ov h1{margin:0 0 12px;font:400 clamp(28px,4.3vw,60px)/1 Georgia,serif;letter-spacing:.08em}
+#ov[data-test-menu=yes]>p:not(.help){display:none}
+#ov #v83curve,#ov #v83settings{width:min(564px,100%);background:#111b20ed!important;padding:14px 18px!important;border:1px solid #364849;border-radius:7px}
+#ov #v83curve{line-height:2.15!important;color:#d6dfdb!important}
+#ov #v83curve b{display:block;color:#a3c3b9;font:600 12px/1.4 Arial;letter-spacing:.045em;padding:0;margin:6px 0 4px;border:none}
+#ov #v83curve b:empty,#ov #v83curve br{display:none}
+#ov #v83curve label{display:block}
+#ov #v83curve select,#v83settings select{color:#eef4f3;background:#1f3036;border:1px solid #45585b;padding:5px;border-radius:4px;margin:2px 3px;max-width:95%;cursor:pointer}
+#ov input, #ov select{vertical-align:middle;accent-color:#a9dace}
+#ov #curvePreview{width:100%!important;height:62px;margin-top:6px;border-radius:4px}
+#ov #v83settings{justify-content:flex-start!important;padding:9px 14px!important;margin:4px 0 9px}
+#ov #v83settings div{margin-left:auto}
+#ov button{font:600 13px/1.2 Arial;letter-spacing:.04em;padding:11px 16px;border-radius:4px;border-color:#536869;background:#1e3034}
+#ov button:hover{background:#385556}
+#ov #btn{background:#addecf;border-color:#addecf;color:#112322;min-width:186px}
+#ov #btn:hover{background:#d5f5ed}
+#ov #btn:disabled{opacity:.65;cursor:wait}
+#ov #v83export{margin:8px 0 0!important;padding:8px 0!important;border:none;color:#a9c8c3;font-size:12px!important;background:transparent}
+#ov #v83export:hover{text-decoration:underline}
+#ov .help{margin:8px 0 0;font-size:12px}
+@media(max-height:680px){#ov{padding-top:15px;padding-bottom:10px}#ov h1{font-size:32px}#ov #v83curve{padding:8px 14px!important}#ov #curvePreview{height:44px}}
+#ov #v83curve{max-width:564px!important}
+#ov #v83curve .fields83{display:grid;grid-template-columns:1fr 1.22fr;gap:4px 14px}
+#ov #v83curve .fields83 label{display:flex;gap:4px;align-items:center;font-size:13px;color:#b7c8ca}
+#ov .fields83 select{flex:1;min-width:0}
+#ov .fields83 input{min-width:35px;flex:1;width:80px}
+#ov #v83settings{column-gap:12px!important}
+#ov #v83settings #v83Open{padding:9px 12px;font-size:12px;letter-spacing:0}
+#ov #v83settings input{width:94px!important}
+#ov #v83settings button{letter-spacing:0}
+@media(max-width:610px){#ov #v83curve .fields83{grid-template-columns:1fr}#ov #v83settings div{margin-left:0}}

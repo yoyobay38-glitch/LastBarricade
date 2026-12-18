@@ -5,7 +5,7 @@ const zones={head:'Голова',torso:'Корпус',arm_l:'Левое плеч
 const options=map=>Object.entries(map).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
 
 // Call only from an explicitly enabled debug session. No keyboard or input hooks.
-export function mountDebug({scene,world,actors,spawn,selectModel,report},parent=document.body){
+export function mountDebug({scene,world,actors,spawn,selectModel,report,initialModel='original',initialRun='Run',gain=()=>1},parent=document.body){
  const host=document.createElement('aside');parent.append(host);
  const dom=host.attachShadow({mode:'open'});
  dom.innerHTML=`<style>
@@ -27,7 +27,7 @@ export function mountDebug({scene,world,actors,spawn,selectModel,report},parent=
  let paused=false,frames=0,helper=null,selected=null,drawn=[],count=1,busy=false;
  let elapsed=0,ticks=0,fps=0;
  const layer=new T.Group();scene.add(layer);
- const mat=new T.MeshBasicMaterial({wireframe:true,color:0x62eacc,depthTest:false,transparent:true,opacity:.35});
+ const mat=new T.MeshBasicMaterial({wireframe:true,color:0x62eacc,depthTest:false,transparent:true,opacity:.23});
  function clear(){
    helper?.removeFromParent();helper?.dispose();helper=null;
    for(const m of drawn){m.removeFromParent();m.geometry.dispose();}
@@ -48,7 +48,7 @@ export function mountDebug({scene,world,actors,spawn,selectModel,report},parent=
    button.onclick=safely(async()=>{await spawn(n,$('run').value);count=n;refresh();});
    $('counts').append(button);
  }
- let current='original';
+ let current=initialModel;$('model').value=current;$('run').value=initialRun;
  $('model').onchange=safely(async()=>{
    try{const key=$('model').value;await selectModel(key,count,$('run').value);current=key;refresh();}
    catch(e){$('model').value=current;throw e;}
@@ -79,6 +79,7 @@ export function mountDebug({scene,world,actors,spawn,selectModel,report},parent=
      helper=new T.SkeletonHelper(a.model);helper.material.depthTest=false;helper.renderOrder=110;layer.add(helper);
    }
    if(helper)helper.visible=$('skeleton').checked;
+   mat.color.setHex(0x42fcd3).multiplyScalar(1/gain());
    const live=$('boxes').checked?a.boxes.live:[];
    for(let i=0;i<Math.max(live.length,drawn.length);i++){
      const c=live[i];let m=drawn[i];
@@ -86,7 +87,7 @@ export function mountDebug({scene,world,actors,spawn,selectModel,report},parent=
      const len=c.a.distanceTo(c.b);
      if(!m||m.userData.c!==c||Math.abs(m.userData.len-len)>1e-4){
        if(m){m.removeFromParent();m.geometry.dispose();}
-       drawn[i]=m=new T.Mesh(new T.CapsuleGeometry(c.radius,len,4,8),mat);
+       drawn[i]=m=new T.Mesh(new T.CapsuleGeometry(c.radius,len,2,6),mat);
        m.userData={c,len};layer.add(m);m.renderOrder=100;
      }
      m.visible=true;m.position.lerpVectors(c.a,c.b,.5);
