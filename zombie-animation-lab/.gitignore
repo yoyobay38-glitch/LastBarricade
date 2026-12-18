@@ -1,0 +1,16 @@
+node_modules/
+__pycache__/
+*.blend*
+*.glb
+*.fbx
+*.psa
+*.npz
+*.zip
+assets/
+Animations/
+release/
+basic/
+portable/
+maps/
+audit.json
+bench*.jpg

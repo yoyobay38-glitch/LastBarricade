@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>Zombie Animation Lab · LAST BARRICADE</title>
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 42 32" width="38" fill="currentColor"><path d="M1 28 12 4h7L8 28zm11 0L23 4h7L19 28zm11 0L34 4h7L30 28z"/></svg>LAST BARRICADE</div>
+ <span class="title">Лаборатория анимаций</span>
+ <div class="push"></div>
+ <span class="online"><i></i> WebGL 2</span>
+ <button id="export"><i data-lucide="download"></i> <span>Файлы</span></button>
+</header>
+<main>
+<aside id="library">
+ <div class="pad">
+ <h2><i data-lucide="library"></i> Анимации <b id="total">71</b></h2>
+ <label class="search"><i data-lucide="search"></i><input id="query" type="search" placeholder="Поиск анимации" aria-label="Поиск анимации"></label>
+ <div class="select"><select id="category" aria-label="Категория"><option value="">Все категории</option></select><i data-lucide="chevron-down"></i></div>
+ </div>
+ <div id="list"></div>
+</aside>
+<section id="center">
+ <div id="viewport">
+  <div id="loading">Загрузка модели…</div>
+  <div id="label"><small><i></i> ZOMBIE MALE · AAB</small><h1 id="current">IP_Run_Front</h1><div id="description"></div></div>
+  <div class="tools">
+   <button id="home" title="Сбросить камеру"><i data-lucide="scan"></i></button>
+   <button id="grid" class="selected" title="Сетка пола"><i data-lucide="grid-2x2"></i></button>
+   <button id="full" title="Во весь экран"><i data-lucide="maximize"></i></button>
+  </div>
+  <div id="message" hidden></div>
+  <div id="stats"><strong id="fps">—</strong> FPS <em></em><i data-lucide="triangle"></i><span id="poly">—</span> трис <em></em><span id="calls">—</span> выз.</div>
+  <div id="axis"><svg viewBox="0 0 62 62"><g id="axes"></g></svg></div>
+ </div>
+ <div id="transport">
+  <div id="scrub"><input id="time" type="range" min="0" max="1" step="any" value="0" aria-label="Позиция в клипе"></div>
+  <div class="row">
+   <button id="repeat" class="selected" title="Зацикливание"><i data-lucide="repeat-2"></i></button>
+   <span class="mono" id="stamp"></span>
+   <div class="controls">
+    <button id="prev" title="Предыдущий кадр (←)"><i data-lucide="step-back"></i></button>
+    <button id="pause" title="Пауза / запуск (пробел)"><i data-lucide="pause"></i></button>
+    <button id="next" title="Следующий кадр (→)"><i data-lucide="step-forward"></i></button>
+   </div>
+   <div class="push"></div><span class="mono" id="frame"></span>
+  </div>
+ </div>
+</section>
+<aside id="inspector">
+ <div class="pad">
+ <h2><i data-lucide="sliders-horizontal"></i> Инспектор <button id="reset" title="Сбросить настройки"><i data-lucide="rotate-ccw"></i></button></h2>
+ <div class="select"><select id="model" aria-label="Модель"><option value="0">ZombieMale AAB · BodyParts</option><option value="1">ZombieMale AAB · Цельная</option></select><i data-lucide="chevron-down"></i></div><div class="seg" id="mode" style="margin-top:12px"><button class="on"><i data-lucide="box"></i> На месте</button><button><i data-lucide="move-down"></i> К камере</button></div>
+ <label class="line">Скелет<input type="checkbox" id="skeleton"></label>
+ <label class="line">Каркас<input type="checkbox" id="wire"></label>
+ </div>
+ <div class="pad">
+ <h3>Воспроизведение</h3>
+ <label class="slider">Темп <output id="rateVal"></output><input type="range" id="rate" min=".1" max="2" step=".05" value="1"></label>
+ <label class="slider">Перемещение <output id="speedVal"></output><input type="range" id="speed" min="0" max="8" step=".01" value="1.61"></label>
+ <label class="slider">Переход <output id="fadeVal"></output><input type="range" id="fade" min="0" max=".8" step=".01" value=".18"></label>
+ </div>
+ <div class="pad">
+ <h3>Тест реакций</h3>
+ <div id="testMode" class="seg"><button class="on">Попадание</button><button>Отделение</button></div>
+ <div id="zones"></div>
+ <button id="strong" class="wide"><i data-lucide="activity"></i> Падение и подъём</button>
+ <button id="restore" class="wide" hidden><i data-lucide="rotate-ccw"></i> Вернуть части</button>
+ <details><summary>Сценарии</summary><div id="scenarios"></div></details>
+ </div>
+ <div class="pad">
+ <h3>Количество моделей</h3>
+ <div id="count" class="seg"><button class="on">1</button><button>10</button><button>20</button><button>40</button></div>
+ </div>
+</aside>
+</main>
+<nav><button data-pane="library">Анимации</button><button data-pane="center" class="on">Сцена</button><button data-pane="inspector">Инспектор</button></nav>
+<dialog id="files"><h2>Файлы лаборатории <button id="close"><i data-lucide="x"></i></button></h2>
+<p>Две модели ZombieMale AAB и 71 анимация. Для локального запуска распакуйте архив и откройте лабораторию через HTTP.</p>
+<div id="links"></div>
+<label class="wide" id="choose"><i data-lucide="folder-open"></i> Открыть Zombie_Animated.glb<input id="local" type="file" accept=".glb" hidden></label>
+</dialog>
+<script defer src="lab.js"></script>
+</body></html>
