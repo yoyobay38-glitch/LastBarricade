@@ -6,8 +6,9 @@ import assert from 'node:assert/strict';
 import {seams} from '../Seams.js';
 const catalog = JSON.parse(readFileSync(new URL('../Zombie_Animation_Catalog.json',import.meta.url)));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
-const clips = catalog.clips.map(c=>c.name).filter(n=>
-  /^IP_(Run_Front|Sprint_Front|Hit_.+|Ground_0[12]|GetUp_01|Idle_01|Leftt?Attack.*|RightAttack.*)$|^LB_(Collapse|Crawl_.+)$/.test(n));
+import {gameClips,select as compact} from './select.js';
+const clips=gameClips(catalog);
+export const select=(g,names)=>Buffer.from(compact(g,names));
 export function embedded(bytes) {
   const text=bytes.toString('latin1'), results=[];
   // Include data URLs and long raw string literals, also those split across lines.
@@ -45,43 +46,6 @@ const slice=(g,i)=>{
   const v=g.doc.bufferViews[i],p=v.byteOffset??0;
   return g.bin.subarray(p,p+v.byteLength);
 };
-// Keep all non-animation data in original order, including metadata and embedded images.
-export function select(g,names) {
-  const d=structuredClone(g.doc),a=new Set(),v=new Set();
-  assert(!d.extensionsUsed?.length && !d.accessors.some(x=>x.sparse),'Ожидается формат V2 без расширений и sparse');
-  const required=new Set(names);
-  d.animations=d.animations.filter(x=>required.delete(x.name));
-  assert.equal(required.size,0,'Нет клипов '+[...required].join(', '));
-  for(const m of d.meshes)for(const p of m.primitives){
-    assert(!p.targets); a.add(p.indices);Object.values(p.attributes).forEach(i=>a.add(i));
-  }
-  for(const s of d.skins)a.add(s.inverseBindMatrices);
-  for(const c of d.animations)for(const s of c.samplers){a.add(s.input);a.add(s.output);}
-  for(const i of a)v.add(d.accessors[i].bufferView);
-  for(const image of d.images){assert(!image.uri);v.add(image.bufferView);}
-  const compact=(items,used)=>{
-    const remap=new Map(),out=[];
-    items.forEach((x,i)=>{if(used.has(i)){remap.set(i,out.length);out.push(x);}});
-    return [out,i=>{assert(remap.has(i));return remap.get(i);}];
-  };
-  const [acc,ai]=compact(d.accessors,a),[views,vi]=compact(d.bufferViews,v);
-  const chunks=[];let offset=0;
-  d.bufferViews.forEach((view,i)=>{
-    if(!v.has(i))return;
-    const bytes=slice(g,i),pad=Buffer.alloc((-bytes.length)&3);
-    view.byteOffset=offset;chunks.push(bytes,pad);offset+=bytes.length+pad.length;
-  });
-  for(const x of acc)x.bufferView=vi(x.bufferView);
-  for(const x of d.images)x.bufferView=vi(x.bufferView);
-  for(const x of d.skins)x.inverseBindMatrices=ai(x.inverseBindMatrices);
-  for(const m of d.meshes)for(const p of m.primitives){
-    p.indices=ai(p.indices);
-    for(const k of Object.keys(p.attributes))p.attributes[k]=ai(p.attributes[k]);
-  }
-  for(const c of d.animations)for(const s of c.samplers){s.input=ai(s.input);s.output=ai(s.output);}
-  d.accessors=acc;d.bufferViews=views;d.buffers[0].byteLength=offset;
-  return encode(d,Buffer.concat(chunks));
-}
 export function manifest(g) {
   const d=g.doc,access=i=>{
     const {bufferView,...meta}=d.accessors[i],{byteOffset,...view}=d.bufferViews[bufferView];

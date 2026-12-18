@@ -217,12 +217,21 @@ export class Zombie {
     if(!clip) throw Error('Нет клипа '+name);
     let action=this.mixer.clipAction(clip);
     // Re-triggering the same hit must leave its outgoing pose available to the mixer.
-    if(fade&&this.active.has(action)&&name.startsWith('IP_Hit_')){
-      if(!this.hitCopies)this.hitCopies=new Map();
-      if(!this.hitCopies.has(name))this.hitCopies.set(name,this.mixer.clipAction(clip.clone()));
-      const copy=this.hitCopies.get(name);
-      if(!this.active.has(copy))action=copy;
-      else if(this.current===action)action=copy;
+    if(fade&&this.active.has(action)&&/^(IP_Hit_|IP_Ground_02)/.test(name)){
+      this.hitCopies??=new Map();
+      const copies=this.hitCopies.get(name)??[];
+      this.hitCopies.set(name,copies);
+      action=copies.find(a=>!this.active.has(a));
+      if(!action){
+        // A third hit can arrive before either of the previous poses has faded.
+        // Bound the pool under sustained fire by recycling the weakest outgoing action.
+        if(copies.length<3){
+          action=this.mixer.clipAction(clip.clone());copies.push(action);
+        }else{
+          action=[this.mixer.clipAction(clip),...copies].filter(a=>a!==this.current)
+            .sort((a,b)=>a.weight-b.weight)[0];
+        }
+      }
     }
     const previous=this.current;
     const phase=previous && locomotion.test(name) && locomotion.test(this.name)
@@ -354,7 +363,7 @@ export class Zombie {
     const f=x*x*(3-2*x);
     for(const [a,s] of this.active){
       const base=this.meta.get(a.getClip().name)?.speed;
-      a.timeScale=base && this.speed!=null ? this.speed/base : 1;
+      a.timeScale=base && this.speed!=null ? this.speed/base : (s.playback??1);
       a.setEffectiveWeight(s.from*(1-f)+(a===this.current?f:0));
       if(x===1 && a!==this.current){a.stop();this.active.delete(a);}
     }

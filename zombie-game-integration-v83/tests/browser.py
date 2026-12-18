@@ -5,7 +5,7 @@ from threading import Thread
 import subprocess,json,tempfile,shutil,functools
 root=Path(__file__).resolve().parents[1]
 with tempfile.TemporaryDirectory(dir=root) as tmp, sync_playwright() as p:
-    subprocess.run(['npx','--no-install','esbuild','tests/browser.mjs','--bundle','--format=esm','--external:node:*','--outfile='+tmp+'/test.js'],cwd=root,check=True)
+    subprocess.run(['npx','--no-install','esbuild','tests/browser.mjs','--bundle','--alias:three=three','--alias:jolt-physics=jolt-physics','--format=esm','--external:node:*','--outfile='+tmp+'/test.js'],cwd=root,check=True)
     Path(tmp,'index.html').write_text('<!doctype html><link rel="icon" href="data:,"><body></body>')
     server=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(SimpleHTTPRequestHandler,directory=tmp))
     Thread(target=server.serve_forever,daemon=True).start()

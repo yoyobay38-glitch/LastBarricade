@@ -1,7 +1,15 @@
 {
   "private": true,
   "type": "module",
-  "scripts": {"test":"node --test tests/*.test.mjs"},
-  "dependencies": {"three":"0.180.0","jolt-physics":"1.1.2"},
-  "devDependencies": {"esbuild":"0.28.2"}
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build": "node tools/build.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0",
+    "jolt-physics": "1.1.2"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
 }

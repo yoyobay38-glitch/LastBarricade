@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Last Barricade · V8.3 · Проверка модели</title><link rel="icon" href="data:,">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'self' blob: data:">
+<style>
+body{margin:0;background:#1c292e;color:white;font:14px/1.45 system-ui}canvas{display:block}main{max-height:88vh;overflow:auto;position:fixed;left:12px;top:12px;width:min(280px,38vw);background:#102024ed;border:1px solid #47635e;padding:16px;border-radius:12px}
+label{display:block;margin-top:12px}span{display:block;color:#aff3cb}input{width:95%;background:#203739;border:1px solid #4a6466;border-radius:5px;color:white;padding:6px}
+button{background:#aff3cb;border:0;border-radius:5px;padding:8px;margin-top:10px;cursor:pointer}p{overflow-wrap:anywhere;color:#bfcfda;margin-bottom:0}
+</style>
+<main><strong>LAST BARRICADE · V8.3</strong><br>Отдельный стенд · бег на месте
+<label><span>Оригинал V2</span><input id="original" type="file" accept=".glb"></label>
+<label><span>Игровая модель</span><input disabled id="game" type="file" accept=".glb"></label>
+<button id="export" disabled>Сохранить игровой GLB для проверки</button>
+<label>Темп для проверки, м/с<input id="pace" type="number" value="1.6509" min="0" max="10" step=".01"></label>
+<p id="comparison"></p><p id="info">Загрузка Three.js и Jolt…</p></main><script type="module" src="./diagnostic.js"></script></html>
