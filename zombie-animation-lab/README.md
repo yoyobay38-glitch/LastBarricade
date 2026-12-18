@@ -1,58 +1,97 @@
-# LAST BARRICADE · Лаборатория анимаций
+# LAST BARRICADE · Zombie Animation Lab 2
 
-Самостоятельная лаборатория на Three.js r180. Основная игра не импортирует этот каталог. Главный объект проверки — ZombieMale_AAB_BodyParts. Исходные ассеты и бинарные модели хранятся отдельно от публичного кода.
+Изолированный стенд на Three.js r180 и Jolt Physics 1.1.2. Основная модель ZombieMale_AAB_BodyParts. В каталоге 71 утверждённый клип, 12 вариантов ползания и падение LB_Collapse. Ветка не подключает лабораторию к игре. Код утверждённой версии сохранён в коммите `25fdf32`. Бинарные модели и исходные ассеты поставляются отдельно от публичного репозитория.
 
 ## Запуск
 
-В готовом архиве Zombie_Lab.zip распакуйте файлы в одну папку и откройте Zombie_Animation_Lab.html в браузере с WebGL 2. Модели встроены в этот HTML. Пункт «Файлы» позволяет сохранить основной GLB.
+В поставке откройте **Zombie_Animation_Lab.html** из распакованного архива в браузере с WebGL 2 и WebAssembly. Обе модели, физика и шрифты встроены. В веб-версии ссылка «Версия 1» открывает предыдущий стенд из подкаталога v1.
 
-Для запуска из ветки положите Zombie_Animated.glb и Zombie_BaseGeometry.glb рядом с HTML, выполните `python3 -m http.server 3000 --bind 127.0.0.1` из этой папки и откройте [лабораторию](http://127.0.0.1:3000/Zombie_Animation_Lab.html). Подключения к CDN нет. Сборка lab.js уже входит в ветку.
+Для разработки положите Zombie_Animated.glb версии 2 и Zombie_BaseGeometry.glb рядом с HTML из ветки. Выполните `python3 -m http.server 3000 --bind 127.0.0.1` в папке zombie-animation-lab и откройте [лабораторию](http://127.0.0.1:3000/Zombie_Animation_Lab.html). Сборка lab.js уже входит в ветку. Для меню загрузок нужны дополнительные файлы поставки.
 
-Клик по клипу сразу запускает его. Пробел переключает паузу, стрелки перемещают на один кадр. Мышь вращает камеру, колесо меняет дистанцию, правая кнопка сдвигает цель. После ручного управления кнопка с рамкой возвращает автоматический ракурс. «К камере» запускает прямой проход с возвратом в начало дорожки. В меню «Сценарии» доступны прерывания. Вторая модель использует материалы и клипы первой, отделение доступно на BodyParts в одиночном режиме.
+- Пробел переключает паузу, стрелки меняют кадр. Мышь управляет камерой, значок рамки возвращает автоматический ракурс.
+- Выберите клип и кадр, укажите направление и импульс, нажмите **K**. Повторное нажатие передаёт импульс грудной клетке. На паузе стрелка вправо продвигает физику на 1/30 с. Перемотка доступна только до смерти. Выключатель физики замораживает тела. **R** сбрасывает сцену.
+- В разделе потери ног выберите сторону или обе ноги. «Ползти к игроку» без предыдущего отделения запускает потерю обеих голеней. Для смены опоры используйте «Тест реакций» → «Отделение». На цельной модели доступен просмотр движений без отделения.
+- Выбор клипа из библиотеки начинает новый тест с соответствующим набором частей. В «Сценариях переходов» доступны попадания и падение. Счётчик группы создаёт 1, 10, 20 или 40 экземпляров. Все события применяются ко всей группе.
+- В Zombie_Retargeted.blend выберите действие арматуры root. Для настройки диапазона и видимости частей запустите встроенный текст **LB_Preview_Action.py** из Text Editor. Для восстановления всех частей выберите обычное действие и снова запустите текст. Физика работает в модуле JavaScript.
+
+## Пример интеграции
+
+Распакуйте Zombie_Integration.zip, выполните `npm ci` и импортируйте модуль через сборщик ES-модулей. Для запуска нужны загруженные через GLTFLoader данные Zombie_Animated.glb и JSON-каталог той же версии. Используйте один физический мир на сцену. Оси Y вверх, +Z вперёд. Единицы измерения — метры, секунды, килограммы и Н·с. Помещайте модель и фрагменты под корень сцены без дополнительного масштаба. Плоскость пола находится на Y=0.
+
+```js
+import * as THREE from 'three';
+import { Zombie, bodyParts, createPhysics } from './Zombie_Integration.js';
+
+const world = await createPhysics();
+const actor = new Zombie(gltf, catalog, {
+  parts: bodyParts, physics: world, index: 0,
+  cancelAttack: () => combat.cancelPendingAttack(),
+  onLegLoss: key => ai.onLegLoss(key)
+});
+scene.add(actor.model);
+const wall = world.addBox(new THREE.Vector3(0, .3, -1.2), new THREE.Vector3(3, .6, .35));
+
+function tick(dt) {
+  actor.update(dt);
+  if (actor.alive) {
+    actor.linearVelocity.set(0, 0, actor.velocity);
+    actor.model.position.addScaledVector(actor.linearVelocity, dt);
+  }
+  world.step(dt); // один раз после обновления всех персонажей
+}
+function detach(key) {
+  const part = actor.detach(key);
+  if (!part) return;
+  scene.add(part);
+  world.fragment(part, new THREE.Vector3(1, 3, 0), actor.linearVelocity);
+}
+```
+
+В примере combat и ai обозначают обработчики хоста. Все колбэки необязательны. Игра задаёт направление перемещения. Значение `actor.velocity` уже учитывает смешивание и индивидуальный темп. Для точной заданной скорости передавайте `actor.setSpeed(target / actor.rate)`, для возврата к каталогу используйте `actor.setSpeed(null)`. Для толпы задавайте уникальные index начиная с нуля.
+
+| Событие | Вызов |
+|---|---|
+| Атака с выбором доступной руки | `actor.attack()` |
+| Лёгкая и сильная реакции | `actor.hit('arm_l')` и `actor.hit('torso', {strong:true})` |
+| Потеря голени с переходом к ползанию | `detach('leg_l')` |
+| Смерть в текущем кадре | `actor.hit('torso', {lethal:true, impulse:new THREE.Vector3(0, 3, -30)})` |
+| Остановка перед смертью с паузы | `actor.stopMomentum()` |
+| Удаление препятствия | `world.removeBox(wall)` |
+
+Ключи отделения — head, arm_l, arm_r, forearm_l, forearm_r, leg_l, leg_r. Переход на физику происходит один раз. После него позициями управляет мир Jolt. Состояние покоя доступно в `actor.physicsState.sleeping`. При перезапуске вызовите `world.clear()`, затем `dispose()` у старых экземпляров. При закрытии сцены вызовите `world.dispose()` и освободите общие материалы, текстуры и геометрии. Для игровой интеграции потребуется согласовать версию Three.js и порядок обновления с основной игрой.
 
 ## Воспроизведение сборки
 
-Из каталога zombie-animation-lab. Проверенные версии включают Blender 4.3.2, Python 3 с numpy, scipy и Pillow, Node 24. В assets разместите два FBX и распакованные в одну папку Textures и Materials. В Animations/InPlace сохраните каталоги с PSA и props.txt. Скрипты рассчитаны на эту пару моделей и этот экспорт UModel.
+Проверено в Blender 4.3.2, Python 3 с NumPy, SciPy и Pillow, Node 24. Команды выполняются из папки zombie-animation-lab. Для полной пересборки положите два FBX и распакованные папки Textures и Materials в assets, сохраните исходное дерево PSA и props.txt в Animations/InPlace. Если есть утверждённая версия, можно начать со второго блока при наличии её файлов в release/v1, исходного motion.npz для проверки и копий Zombie_BaseGeometry.glb, Zombie_Original.blend и FBX_Audit.json в release.
 
 ```sh
-mkdir -p release
+npm ci
+mkdir -p release/v1
 python3 tools/maps.py
 blender -b -noaudio -P tools/setup.py
 python3 tools/build.py --basic
-npm install
 node tools/test.mjs basic
 python3 tools/build.py
 blender -b -noaudio -P tools/bake.py
+cp audit.json release/FBX_Audit.json
+cp release/Zombie* release/v1/
+```
+
+```sh
+python3 tools/crawl.py
+python3 tools/seams.py
+blender -b -noaudio -P tools/bake.py -- --append
+python3 tools/preserved.py
 blender -b -noaudio -P tools/reimport.py
 node tools/test.mjs release
 node tools/transitions.mjs release
+node tools/physics.mjs release
 cp release/Zombie_Animation_Catalog.json .
-cp audit.json release/FBX_Audit.json
 npm run build
-cp -r fonts lab.js lab.css licenses.txt Zombie_Animation_Lab.html Zombie_Integration.js Zombie_Technical_Report.md release/
+cp -r fonts lab.js lab.css licenses.txt Zombie_Integration.js Zombie_Physics.js Seams.js Zombie_Technical_Report.md release/
+cp Zombie_Animation_Lab.html release/index.html
 python3 tools/portable.py
+python3 tools/archive.py
 ```
 
-Тесты в Node проверяют матрицы скелета и скиннинг без декодирования изображений. Для отдельного теста WebGL запустите HTTP-сервер в release на 3000, скопировав HTML также как index.html. Скрипту tools/bench.cjs требуются Playwright и Chromium в /usr/bin/chromium. Замеры зависят от машины.
-
-## Контракт для будущей интеграции
-
-```js
-import { Zombie, bodyParts } from './Zombie_Integration.js';
-const actor = new Zombie(gltf, catalog, {
-  parts: bodyParts,
-  cancelAttack: () => combat.cancelPendingAttack(),
-  onRagdoll: ({model, bones, zone}) => physics.takePose(model, bones, zone),
-  onLegLoss: (zone, actor) => ai.onLegLoss(zone, actor),
-  selectLOD: (model, level, missing) => lod.select(model, level, missing)
-});
-scene.add(actor.model);
-actor.play('IP_Run_Front');
-actor.setSpeed(1.65);
-actor.update(deltaSeconds);
-actor.model.position.addScaledVector(direction, actor.velocity * deltaSeconds);
-```
-
-В примере combat, physics, ai и lod обозначают будущие адаптеры игры. Вызовы решения об уроне остаются снаружи. Варианты `actor.hit('head')`, `actor.hit('torso', {strong:true})`, `actor.hit('leg_l',{lethal:true})`. Метод `detach('forearm_l')` отдаёт статическую группу в мировых координатах для добавления в сцену. Владелец группы освобождает её геометрии, материалы общие. `registerCrawl(clip, speed)` принимает отдельный совместимый клип. В конце жизни экземпляра вызовите `actor.dispose()`. Исходные геометрии и материалы освобождаются при выгрузке общего набора.
-
-В репозитории игра подключает старую версию Three.js. Перед фактической интеграцией потребуется согласовать загрузчик, модули и версию движка. Код этой ветки не подключает второй движок в игру.
+Скрипты tools/offline.cjs, tools/bench.cjs и tools/crowd.cjs требуют Playwright и Chromium в /usr/bin/chromium. Первый загружает автономную сборку с отключённой сетью, второй измеряет стенд при запущенном HTTP-сервере на порту 3000 из release. Третий запускает в браузере одновременную смерть 40 экземпляров. Для ссылки «Версия 1» дополнительно сохраните в release/v1 предыдущую веб-сборку с index.html, стилями, шрифтами и lab.js из коммита 25fdf32.

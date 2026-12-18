@@ -1,4 +1,16 @@
 {
- "private":true,"type":"module","scripts":{"build":"esbuild src.js --bundle --minify --outfile=lab.js","test":"node tools/test.mjs ."},
- "dependencies":{"three":"0.180.0","lucide":"0.468.0"},"devDependencies":{"esbuild":"0.28.2"}
+ "private": true,
+ "type": "module",
+ "scripts": {
+  "build": "esbuild src.js --bundle --external:node:* --minify --outfile=lab.js",
+  "test": "node tools/test.mjs ."
+ },
+ "dependencies": {
+  "jolt-physics": "1.1.2",
+  "lucide": "0.468.0",
+  "three": "0.180.0"
+ },
+ "devDependencies": {
+  "esbuild": "0.28.2"
+ }
 }

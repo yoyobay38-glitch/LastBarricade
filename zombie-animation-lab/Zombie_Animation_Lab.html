@@ -9,13 +9,13 @@
  <div class="brand"><svg viewBox="0 0 42 32" width="38" fill="currentColor"><path d="M1 28 12 4h7L8 28zm11 0L23 4h7L19 28zm11 0L34 4h7L30 28z"/></svg>LAST BARRICADE</div>
  <span class="title">Лаборатория анимаций</span>
  <div class="push"></div>
- <span class="online"><i></i> WebGL 2</span>
+ <a class="previous" href="./v1/" title="Открыть утверждённую версию">Версия 1</a><span class="online"><i></i> WebGL 2</span>
  <button id="export"><i data-lucide="download"></i> <span>Файлы</span></button>
 </header>
 <main>
 <aside id="library">
  <div class="pad">
- <h2><i data-lucide="library"></i> Анимации <b id="total">71</b></h2>
+ <h2><i data-lucide="library"></i> Анимации <b id="total">84</b></h2>
  <label class="search"><i data-lucide="search"></i><input id="query" type="search" placeholder="Поиск анимации" aria-label="Поиск анимации"></label>
  <div class="select"><select id="category" aria-label="Категория"><option value="">Все категории</option></select><i data-lucide="chevron-down"></i></div>
  </div>
@@ -30,7 +30,7 @@
    <button id="grid" class="selected" title="Сетка пола"><i data-lucide="grid-2x2"></i></button>
    <button id="full" title="Во весь экран"><i data-lucide="maximize"></i></button>
   </div>
-  <div id="message" hidden></div>
+  <div id="state" hidden></div><div id="message" hidden></div>
   <div id="stats"><strong id="fps">—</strong> FPS <em></em><i data-lucide="triangle"></i><span id="poly">—</span> трис <em></em><span id="calls">—</span> выз.</div>
   <div id="axis"><svg viewBox="0 0 62 62"><g id="axes"></g></svg></div>
  </div>
@@ -50,10 +50,25 @@
 </section>
 <aside id="inspector">
  <div class="pad">
- <h2><i data-lucide="sliders-horizontal"></i> Инспектор <button id="reset" title="Сбросить настройки"><i data-lucide="rotate-ccw"></i></button></h2>
+ <h2><i data-lucide="sliders-horizontal"></i> Инспектор <button id="reset" title="Полный сброс (R)"><i data-lucide="rotate-ccw"></i> Сброс</button></h2>
  <div class="select"><select id="model" aria-label="Модель"><option value="0">ZombieMale AAB · BodyParts</option><option value="1">ZombieMale AAB · Цельная</option></select><i data-lucide="chevron-down"></i></div><div class="seg" id="mode" style="margin-top:12px"><button class="on"><i data-lucide="box"></i> На месте</button><button><i data-lucide="move-down"></i> К камере</button></div>
- <label class="line">Скелет<input type="checkbox" id="skeleton"></label>
+ <div class="viewopts"><label class="line">Скелет<input type="checkbox" id="skeleton"></label>
  <label class="line">Каркас<input type="checkbox" id="wire"></label>
+ </div>
+ <div id="count" title="Количество зомби" class="seg"><button class="on">1</button><button>10</button><button>20</button><button>40</button></div>
+ </div>
+ <div class="pad">
+ <h3 class="physTitle"><i data-lucide="orbit"></i> Физика <input type="checkbox" id="physics" aria-label="Физическая симуляция" checked></h3>
+ <button class="wide primary" id="kill" title="Передать текущий кадр в физику (K)"><i data-lucide="zap"></i> Смерть · Ragdoll <kbd>K</kbd></button>
+ <label class="slider">Импульс <output id="forceVal">30 Н·с</output><input type="range" min="0" max="120" value="30" step="1" id="force"></label>
+ <div class="select"><select id="direction" aria-label="Направление импульса"><option value="back">Назад от игрока</option><option value="front">Вперёд к игроку</option><option value="left">Влево по экрану</option><option value="right">Вправо по экрану</option><option value="up">Вверх</option><option value="view">Вдоль взгляда камеры</option></select><i data-lucide="chevron-down"></i></div>
+ <label class="line">Препятствие<input type="checkbox" id="obstacle"></label>
+ </div>
+ <div class="pad">
+ <h3>Потеря ног и ползание</h3>
+ <div class="trio"><button id="loseL">Левая</button><button id="loseR">Правая</button><button id="loseBoth">Обе ноги</button></div>
+ <button class="wide" id="crawl"><i data-lucide="move-down"></i> Ползти к игроку</button>
+ <button class="wide" id="attack"><i data-lucide="shuffle"></i> Случайная атака</button>
  </div>
  <div class="pad">
  <h3>Воспроизведение</h3>
@@ -67,17 +82,13 @@
  <div id="zones"></div>
  <button id="strong" class="wide"><i data-lucide="activity"></i> Падение и подъём</button>
  <button id="restore" class="wide" hidden><i data-lucide="rotate-ccw"></i> Вернуть части</button>
- <details><summary>Сценарии</summary><div id="scenarios"></div></details>
- </div>
- <div class="pad">
- <h3>Количество моделей</h3>
- <div id="count" class="seg"><button class="on">1</button><button>10</button><button>20</button><button>40</button></div>
+ <details><summary>Сценарии переходов</summary><div id="scenarios"></div></details>
  </div>
 </aside>
 </main>
 <nav><button data-pane="library">Анимации</button><button data-pane="center" class="on">Сцена</button><button data-pane="inspector">Инспектор</button></nav>
 <dialog id="files"><h2>Файлы лаборатории <button id="close"><i data-lucide="x"></i></button></h2>
-<p>Две модели ZombieMale AAB и 71 анимация. Для локального запуска распакуйте архив и откройте лабораторию через HTTP.</p>
+<p>Две модели ZombieMale AAB, 71 исходное движение и 13 новых клипов. Для автономного запуска распакуйте ZIP и откройте HTML в браузере.</p>
 <div id="links"></div>
 <label class="wide" id="choose"><i data-lucide="folder-open"></i> Открыть Zombie_Animated.glb<input id="local" type="file" accept=".glb" hidden></label>
 </dialog>

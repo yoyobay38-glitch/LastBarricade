@@ -15,9 +15,9 @@ const a=make(),b=make();
 const body=z=>z.model.getObjectByName('Z_Body');
 assert.equal(body(a).geometry,body(b).geometry);assert.equal(body(a).material,body(b).material);
 assert.equal(a.current.getClip(),b.current.getClip());assert.notEqual(body(a).skeleton,body(b).skeleton);
-const count=obj=>{let n=0;obj.traverseVisible(o=>{if(o.isMesh)n+=o.geometry.index.count/3;});return n;};
+const count=obj=>{let n=0;obj.traverseVisible(o=>{if(o.isMesh&&!o.userData.cap)n+=o.geometry.index.count/3;});return n;};
 for(const key of ['head','arm_l','arm_r','leg_l','leg_r','forearm_l','forearm_r']){
- a.update(.15);const obj=a.detach(key);
+ a.update(.15);const obj=a.detach(key,{fall:false});
  assert(obj&&count(obj)>0);assert.equal(count(a.model)+count(obj),21145);
  a.update(.1);assert.equal(count(b.model),21145);
  a.parts.reset();assert.equal(count(a.model),21145);console.log(key,count(obj));
@@ -52,3 +52,37 @@ a.setSpeed(2);a.update(.1);assert.equal(a.velocity,2);
 a.hit('head',{lethal:true});assert.equal(rag,63);assert.equal(a.alive,false);assert.equal(b.alive,true);
 assert.equal(b.current.time,0);
 console.log('PASS');
+const mover=make();
+mover.hit('torso');mover.update(.28);
+const before=mover.pelvis.getWorldPosition(new T.Vector3());
+mover.hit('torso');assert(before.distanceTo(mover.pelvis.getWorldPosition(vec))<1e-5);
+mover.detach('arm_l');
+for(let i=0;i<8;i++)assert(mover.attack().includes('Right'));
+mover.detach('forearm_r');assert.equal(mover.attack(),false);
+let lowest=Infinity,highest=-Infinity,checks=0;
+for(const c of catalog.clips.filter(c=>c.name.startsWith('LB_Crawl_'))){
+ const [,,legs,arms]=c.name.split('_'),a=make();
+ a.update(.45);
+ for(const side of ['L','R'])if(!arms.includes(side))a.detach('arm_'+side.toLowerCase());
+ for(const side of legs)a.detach('leg_'+side.toLowerCase());
+ assert.equal(a.name,'LB_Collapse');
+ for(let i=0;i<125;i++)a.update(1/60);
+ assert.equal(a.name,c.name);assert.equal(a.velocity,c.speed);
+ for(let i=0;i<20;i++){
+  a.update(c.duration/20);a.model.updateMatrixWorld(true);
+  let min=Infinity;
+  a.model.traverseVisible(o=>{
+   if(!o.isSkinnedMesh)return;
+   for(const k of new Set(o.geometry.index.array)){
+    min=Math.min(min,o.getVertexPosition(k,vec).applyMatrix4(o.matrixWorld).y);
+   }
+  });
+  lowest=Math.min(lowest,min);highest=Math.max(highest,min);checks++;
+ }
+ a.hit('torso');for(let i=0;i<90;i++)a.update(1/60);
+ assert.equal(a.name,c.name);
+ a.dispose();
+}
+console.log('Ground contact, visible meshes only',checks,lowest,highest);
+assert(lowest>=0&&highest<.015);
+console.log('PASS crawl');

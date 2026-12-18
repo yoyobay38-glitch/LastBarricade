@@ -1210,6 +1210,162 @@
         7.638
       ],
       "status": "retargeted"
+    },
+    {
+      "name": "LB_Crawl_L_LR",
+      "category": "Crawl",
+      "label": "Ползание",
+      "purpose": "Без левой голени · две руки",
+      "frames": 55,
+      "fps": 30,
+      "duration": 1.8,
+      "speed": 0.289,
+      "status": "authored",
+      "loop": true
+    },
+    {
+      "name": "LB_Crawl_L_L",
+      "category": "Crawl",
+      "label": "Ползание",
+      "purpose": "Без левой голени · левая рука",
+      "frames": 61,
+      "fps": 30,
+      "duration": 2.0,
+      "speed": 0.154,
+      "status": "authored",
+      "loop": true
+    },
+    {
+      "name": "LB_Crawl_L_R",
+      "category": "Crawl",
+      "label": "Ползание",
+      "purpose": "Без левой голени · правая рука",
+      "frames": 61,
+      "fps": 30,
+      "duration": 2.0,
+      "speed": 0.154,
+      "status": "authored",
+      "loop": true
+    },
+    {
+      "name": "LB_Crawl_L_None",
+      "category": "Crawl",
+      "label": "Ползание",
+      "purpose": "Без левой голени · без рук",
+      "frames": 67,
+      "fps": 30,
+      "duration": 2.2,
+      "speed": 0.064,
+      "status": "authored",
+      "loop": true
+    },
+    {
+      "name": "LB_Crawl_R_LR",
+      "category": "Crawl",
+      "label": "Ползание",
+      "purpose": "Без правой голени · две руки",
+      "frames": 55,
+      "fps": 30,
+      "duration": 1.8,
+      "speed": 0.289,
+      "status": "authored",
+      "loop": true
+    },
+    {
+      "name": "LB_Crawl_R_L",
+      "category": "Crawl",
+      "label": "Ползание",
+      "purpose": "Без правой голени · левая рука",
+      "frames": 61,
+      "fps": 30,
+      "duration": 2.0,
+      "speed": 0.154,
+      "status": "authored",
+      "loop": true
+    },
+    {
+      "name": "LB_Crawl_R_R",
+      "category": "Crawl",
+      "label": "Ползание",
+      "purpose": "Без правой голени · правая рука",
+      "frames": 61,
+      "fps": 30,
+      "duration": 2.0,
+      "speed": 0.154,
+      "status": "authored",
+      "loop": true
+    },
+    {
+      "name": "LB_Crawl_R_None",
+      "category": "Crawl",
+      "label": "Ползание",
+      "purpose": "Без правой голени · без рук",
+      "frames": 67,
+      "fps": 30,
+      "duration": 2.2,
+      "speed": 0.064,
+      "status": "authored",
+      "loop": true
+    },
+    {
+      "name": "LB_Crawl_LR_LR",
+      "category": "Crawl",
+      "label": "Ползание",
+      "purpose": "Без обеих голеней · две руки",
+      "frames": 48,
+      "fps": 30,
+      "duration": 1.5666666666666667,
+      "speed": 0.342,
+      "status": "authored",
+      "loop": true
+    },
+    {
+      "name": "LB_Crawl_LR_L",
+      "category": "Crawl",
+      "label": "Ползание",
+      "purpose": "Без обеих голеней · левая рука",
+      "frames": 56,
+      "fps": 30,
+      "duration": 1.8333333333333333,
+      "speed": 0.187,
+      "status": "authored",
+      "loop": true
+    },
+    {
+      "name": "LB_Crawl_LR_R",
+      "category": "Crawl",
+      "label": "Ползание",
+      "purpose": "Без обеих голеней · правая рука",
+      "frames": 56,
+      "fps": 30,
+      "duration": 1.8333333333333333,
+      "speed": 0.187,
+      "status": "authored",
+      "loop": true
+    },
+    {
+      "name": "LB_Crawl_LR_None",
+      "category": "Crawl",
+      "label": "Ползание",
+      "purpose": "Без обеих голеней · без рук",
+      "frames": 61,
+      "fps": 30,
+      "duration": 2.0,
+      "speed": 0,
+      "status": "authored",
+      "loop": true
+    },
+    {
+      "name": "LB_Collapse",
+      "category": "Recovery",
+      "label": "Переходы",
+      "purpose": "Падение вперёд с опорой на руки",
+      "frames": 33,
+      "fps": 30,
+      "duration": 1.0666666666666667,
+      "speed": null,
+      "status": "authored",
+      "loop": false
     }
   ]
 }

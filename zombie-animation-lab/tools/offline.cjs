@@ -1,0 +1,41 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+(async()=>{
+const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--disable-dev-shm-usage','--enable-unsafe-swiftshader','--use-angle=swiftshader']});
+try {
+ const p=await browser.newPage({viewport:{width:1250,height:840}});
+ const errors=[];p.on('pageerror',err=>errors.push(err));p.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,200));});
+ await p.context().setOffline(true);
+ await p.setContent(require('node:fs').readFileSync('portable/Zombie_Animation_Lab.html','utf8'),{timeout:60000});
+ await p.waitForSelector('#loading[hidden]',{state:'attached',timeout:60000});
+ const click=async selector=>p.evaluate(s=>document.querySelector(s).click(),selector);
+ assert.equal(await p.locator('.clip').count(),84);
+ assert.equal(await p.evaluate(()=>Array.from(document.querySelectorAll('#links a')).filter(a=>!a.hidden&&!a.href.startsWith('blob:')).length),0);
+ await click('#pause');
+ await click('#next');
+ await p.waitForTimeout(500);
+ console.log('next',await p.locator('#frame').innerText());
+ await click('#prev');await p.waitForTimeout(500);
+ console.log('prev',await p.locator('#frame').innerText());
+ await p.evaluate(()=>{document.querySelector('[data-clip=IP_Fall_02]').click();const r=document.getElementById('time');r.value=.93;r.dispatchEvent(new Event('input'));});
+ await p.waitForTimeout(1000);
+ await p.selectOption('#model','1');await p.waitForTimeout(1500);
+ assert(await p.locator('#testMode button:last-child').isDisabled());
+ await p.selectOption('#model','0');await click('#reset');
+ await click('#physics');assert(await p.locator('#kill').isDisabled());
+ await click('#physics');await click('#loseBoth');
+ await p.waitForFunction(()=>document.querySelector('#current').textContent==='LB_Crawl_LR_LR');
+ await p.selectOption('#direction','right');
+ await p.evaluate(()=>{const r=document.getElementById('force');r.value=62;r.dispatchEvent(new Event('input'));});
+ await click('#pause');await p.keyboard.press('k');
+ await p.waitForFunction(()=>document.querySelector('#state').textContent.includes('суставов'));
+ console.log('airborne',await p.locator('#state').textContent());
+ await click('#physics');await p.waitForFunction(()=>document.querySelector('#state').textContent==='Физика выключена');
+ await click('#physics');await p.waitForFunction(()=>document.querySelector('#state').textContent==='Тело в покое');
+ console.log('asleep',await p.locator('#state').textContent());
+ await click('#reset');
+ await p.evaluate(()=>{const q=document.getElementById('query');q.value='плечо';q.dispatchEvent(new Event('input'));});
+ assert.equal(await p.locator('.clip').count(),2);
+ console.log('errors',errors);assert.equal(errors.length,0);
+} finally {await browser.close();}
+})().catch(err=>{console.error(err);process.exitCode=1;});
