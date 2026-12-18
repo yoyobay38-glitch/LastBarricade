@@ -1,0 +1,10 @@
+*.glb
+*.zip
+*.mp4
+*.png
+*.jpg
+*.wasm
+__pycache__/
+node_modules/
+local/
+dist/
