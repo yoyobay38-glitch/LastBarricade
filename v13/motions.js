@@ -7,7 +7,8 @@ function motionBank13(gl){
  const ink=new T.MeshStandardMaterial({color:0x26292a,roughness:.65})
  const pump=new T.Mesh(new T.BoxGeometry(.067,.059,.16),ink);gun.add(pump);pump.visible=false
  const clips=new Map, native=new Map, rigs={}, controls=[],used=new Map
- const defs={};let bank,liveGun
+ const defs={};let bank,liveGun,customGun,size=1,diagnostic=6
+ function install(item){if(customGun)pistol.remove(customGun.mount);customGun=item;pistol.add(item.mount);for(let o of pistol.children)o.visible=o===item.mount}
  function add(id,src,w,name,end,cat,info={}){clips.set(id,{id,src,w,name,end,cat,...info})}
  function category(name,id){
   let s=name.toLowerCase()
@@ -52,6 +53,7 @@ function motionBank13(gl){
   for(let f of ['Thumb','Index','Middle','Ring','Pinky'])for(let j=1;j<=3;j++)maps.push([side+'Hand'+f+j,a+'Hand_'+f+'F_'+j,a+f+(f==='Thumb'?'':'F')+j,side+'Hand'+f+(j+1)])
  }
  for(let [n] of maps){let o=bone(n);if(o)controls.push([o,o.position.clone(),o.quaternion.clone()])}
+ const anatomy=anatomy13(root,controls,bone)
  function clear(){
   for(let [o,p,q] of controls){o.position.copy(p);o.quaternion.copy(q)}
   for(let [d,x] of used)put(d,x)
@@ -71,7 +73,7 @@ function motionBank13(gl){
   bank={db,packed,shot};cache.clear()
   rigs[1]=rig(geo.bones.map(([name,parent])=>({name,parent})))
   rigs[0]=rig(shot.body.bones)
-  pistol.clear();parts.R_Wep=pistol
+  if(!customGun){pistol.clear();parts.R_Wep=pistol
   for(const [n,parent] of geo.bones)if(n.startsWith('wp_')){parts[n]=new T.Group();parts[parent].add(parts[n])}
   for(const [n,o] of Object.entries(parts)){
    if(!Object.hasOwn(geo.geometry,n))continue
@@ -81,6 +83,7 @@ function motionBank13(gl){
    for(let [a,b,c,i] of tris)for(let j of [a,b,c])colors.set(geo.colors[i],j*3)
    buf.setAttribute('color',new T.BufferAttribute(colors,3))
    o.add(new T.Mesh(buf,new T.MeshStandardMaterial({vertexColors:true,roughness:.42,metalness:.14})))
+  }
   }
   for(let [id,r] of clips)if(r.src!=='LB')clips.delete(id)
   for(let [id,r] of Object.entries(db)){
@@ -128,7 +131,8 @@ function motionBank13(gl){
    for(let b of bones){
     let o=obj[b.name],h=(delta?clips.get('0160'):r).data.tracks[b.name]||{},t=delta?0:f
     o.position.copy(curve(h.T,t)||V().fromArray(b.t));o.quaternion.copy(curve(h.R,t,true)||Q().fromArray(b.q).normalize())
-    if(delta){let a=r.data.tracks[b.name]||{};if(a.T)o.position.add(curve(a.T,f));if(a.R)o.quaternion.multiply(curve(a.R,f,true))}
+    if(delta){let a=r.data.tracks[b.name]||{},abs=b.name==='R_Wep'&&r.id==='0510'
+     if(a.T)o.position[abs?'copy':'add'](curve(a.T,f));if(a.R)o.quaternion[abs?'copy':'multiply'](curve(a.R,f,true))}
    }
   }
   all[0].updateMatrixWorld(true)
@@ -160,25 +164,37 @@ function motionBank13(gl){
   f=r.fixed??Math.max(0,Math.min(r.end,f))
   if(r.src==='LB'){base(r.base||r.id,(f+(r.offset||0))/60);return}
   base(up,.25)
-  let w=r.w,src=source(r,f),ref=defs[w],world=rot(root)
+  let w=r.w,src=source(r,f),ref=defs[w],world=rot(root),goals=anatomy.solve(src,w)
   for(let [o,s,c] of ref.list){
    if(s===src.Hip){
     let d=pos(src.Hip).sub(pos(src.root)).sub(ref.hip0).multiplyScalar(.926)
     o.position.copy(o.parent.worldToLocal(root.localToWorld(d.add(ref.hip))))
    }
-   o.quaternion.copy(rot(o.parent).invert().multiply(world).multiply(rot(s)).multiply(c));o.updateWorldMatrix(false,false)
+   let digit=o.name.match(/Hand(Thumb|Index|Middle|Ring|Pinky)([123])$/)
+   if(digit){
+    const rest=anatomy.rest.get(o),child=o.children.find(j=>j.name===o.name.slice(0,-1)+(+digit[2]+1))
+    const next=s.children[0]
+    if(next&&child){
+     const local=pos(next).sub(pos(s)).applyQuaternion(rot(o.parent).invert()).normalize()
+     const delta=Q().setFromUnitVectors(child.position.clone().normalize().applyQuaternion(rest),local)
+     o.quaternion.identity().slerp(delta,Math.min(1,1.52/Math.max(.001,Q().angleTo(delta)))).multiply(rest)
+    }else o.quaternion.copy(rest).premultiply(Q().setFromAxisAngle(V(1,0,0),0))
+   }else o.quaternion.copy(rot(o.parent).invert().multiply(goals.get(o)||world.clone().multiply(rot(s)).multiply(c)).normalize())
+   if(/(Right|Left)Arm$/.test(o.name))anatomy.preserveRoll(o,.06)
+   o.updateWorldMatrix(false,false)
   }
   root.updateMatrixWorld(true)
   let floor=Math.min(...['RightFoot','LeftFoot','RightToeBase','LeftToeBase'].map(n=>root.worldToLocal(pos(bone(n))).y))
-  let hips=bone('Hips'),location=root.worldToLocal(pos(hips));location.y+=.014-floor
+  let hips=bone('Hips'),location=root.worldToLocal(pos(hips));location.y+=.007-floor
   hips.position.copy(hips.parent.worldToLocal(root.localToWorld(location)));hips.updateMatrixWorld(true)
   let q=world.clone().multiply(rot(src.R_Wep)).multiply(ref.mount),p=pos(hand)
   if(w){
    let offset=pos(src.R_Wep).sub(pos(src.R_Arm_Hand)).applyQuaternion(world)
    if(offset.length()>.14)offset.setLength(.075)
-   p.add(offset)
+   if(customGun)p.add(V(.038+.016*(size-1),.031+.021*(size-1),.086+.016*(size-1)).applyQuaternion(q));else p.add(offset)
    place(pistol,p,q)
-   for(let [n,o] of Object.entries(parts))if(n!=='R_Wep'){o.position.copy(src[n].position);o.quaternion.copy(src[n].quaternion)}
+   if(customGun){customGun.mount.scale.setScalar(size);customGun.move(src);if(diagnostic>=2)grasp13(root,pistol,src,r,size,f)}
+   for(let [n,o] of Object.entries(parts))if(!customGun&&n!=='R_Wep'){o.position.copy(src[n].position);o.quaternion.copy(src[n].quaternion)}
    pistol.updateMatrixWorld(true)
    liveGun=pistol;gun.visible=false;pistol.visible=true
   }else{
@@ -191,8 +207,103 @@ function motionBank13(gl){
    pump.visible=true;pump.position.set(0,-.01,.28+shift-.425)
    liveGun=gun
   }
+  if(diagnostic===0)pistol.visible=gun.visible=false
+  anatomy.helpersUpdate();root.updateMatrixWorld(true)
  }
- function muzzle(){return liveGun?liveGun.localToWorld(V(0,0,liveGun===pistol?.17:.73)):muz.getWorldPosition(V())}
- return {read,clips,clear,run,muzzle,controls,gun,pistol,used,hand}
+ function muzzle(){if(customGun&&liveGun===pistol)return pos(customGun.muzzle);return liveGun?liveGun.localToWorld(V(0,0,liveGun===pistol?.17:.73)):muz.getWorldPosition(V())}
+ return {install,anatomy,set stage(x){diagnostic=x},set size(x){size=x},get size(){return size},get customGun(){return customGun},read,clips,clear,run,muzzle,controls,gun,pistol,used,hand}
 }
 
+// Bind axes from inverse bind matrices, separate from the authored standing pose.
+function anatomy13(root,controls,bone){
+ const V=(...x)=>new T.Vector3(...x),Q=()=>new T.Quaternion(),P=o=>o.getWorldPosition(V()),W=o=>o.getWorldQuaternion(Q())
+ let skin;root.traverse(o=>{if(o.isSkinnedMesh&&o.skeleton.bones.some(b=>b.name==='mixamorigHips'))skin=o.skeleton})
+ const bind=new Map(),rest=new Map(),helpers=[]
+ const basis=(axis,normal)=>{let y=axis.clone().normalize(),x=y.clone().cross(normal).normalize(),z=x.clone().cross(y);return Q().setFromRotationMatrix(new T.Matrix4().makeBasis(x,y,z)).normalize()}
+ const cv=Q().setFromRotationMatrix(new T.Matrix4().makeBasis(V(0,0,1),V(1,0,0),V(0,1,0)))
+ skin.bones.forEach((o,i)=>{
+  let m=skin.boneInverses[i].clone().invert(),p=V(),q=Q()
+  m.decompose(p,q,V());bind.set(o,{p:p.applyQuaternion(cv),q:cv.clone().multiply(q.normalize())})
+ })
+ for(let [o,v] of bind){
+  const b=bind.get(o.parent);if(b)rest.set(o,b.q.clone().invert().multiply(v.q))
+  const match=o.name.match(/^LB_(.*)_(half50|roll0|roll50|twist25|twist50|twist75|twist100|carpal50)$/)
+  if(match&&bone(match[1])){helpers.push([o,bone(match[1]),match[2]]);controls.push([o,o.position.clone(),o.quaternion.clone()])}
+ }
+ const limb={},neutral=new Map(controls.map(([o,p,q])=>[o,q]))
+ function preserveRoll(o,weight){
+  const axis=V(0,1,0),q=o.quaternion.clone(),n=neutral.get(o)
+  const target=Q().setFromUnitVectors(axis.clone().applyQuaternion(n),axis.applyQuaternion(q)).multiply(n)
+  o.quaternion.copy(target).slerp(q,weight).normalize()
+ }
+ for(let side of ['Left','Right'])for(let arm of [true,false]){
+  const [a,b,c]=(arm?['Arm','ForeArm','Hand']:['UpLeg','Leg','Foot']).map(n=>bone(side+n))
+  let d=P(b).sub(P(a)),e=P(c).sub(P(b)),axis=d.clone().cross(e).normalize()
+  // The non-collinear native limb supplies the elbow / knee hinge sign.
+  limb[side+arm]=[[a,d],[b,e]].map(([o,v])=>basis(v,axis).invert().multiply(W(o)))
+ }
+ const turn=Q().setFromAxisAngle(V(0,0,1),-Math.PI/2)
+ function solve(src,w){
+  let world=W(root),map=new Map(),sideSign
+  function local(n){let o=bone(n);return bind.get(o).q}
+  function orient(n,q){map.set(bone(n),world.clone().multiply(q))}
+  for(let [n,s] of [['Hips','Hip'],['Spine','Spine_0'],['Spine1','Spine_1'],['Spine2','Spine_2'],['Neck','Neck_0'],['Head',w?'Head_0':'Head']]){
+   let q=W(src[s]);if(w)q.multiply(turn)
+   if(n==='Neck')q.slerp(map.get(bone('Spine2')).clone().premultiply(world.clone().invert()).multiply(local('Spine2').clone().invert()),.38)
+   orient(n,q.multiply(local(n)))
+  }
+  for(let side of ['Left','Right']){
+   let left=side==='Left',prefix=left?'L_':'R_',s=n=>src[prefix+n]
+   for(let arm of [true,false]){
+    let [a,b,c]=(arm?w?['Arm_Upper','Arm_Lower','Arm_Hand']:['UpperArm','Forearm','Hand']:w?['Leg_Upper','Leg_Lower','Leg_Ankle']:['Thigh','Shin','Foot']).map(s)
+    let axis=(arm?V(0,w||left?-1:1,0):w?V(0,1,0):V(1,0,0)).applyQuaternion(W(a))
+    let pair=limb[side+arm]
+    orient(side+(arm?'Arm':'UpLeg'),basis(P(b).sub(P(a)),axis).multiply(pair[0]))
+    orient(side+(arm?'ForeArm':'Leg'),basis(P(c).sub(P(b)),axis).multiply(pair[1]))
+    if(arm){
+     let clav=s(w?'Arm_Clavicle':'Shoulder'),shoulder=bone(side+'Shoulder')
+     let q=map.get(bone('Spine2')).clone().multiply(rest.get(shoulder))
+     let current=a&&bone(side+'Arm').position.clone().applyQuaternion(q).normalize()
+     map.set(shoulder,q.premultiply(Q().setFromUnitVectors(current,P(a).sub(P(clav)).applyQuaternion(world).normalize())))
+    }
+   }
+   let palm=s(w?'Arm_Hand':'Hand'),digit=n=>s(w?'Hand_'+n+'F_1':n+'F1')
+   let dh=bone(side+'Hand'),bp=n=>bind.get(bone(side+'Hand'+n+'1')).p.clone()
+   const frame=(origin,center,i,p)=>basis(center.sub(origin),i.sub(p))
+   let palmRef=frame(bind.get(dh).p,bp('Middle'),bp('Index'),bp('Pinky'))
+   let palmPose=frame(P(palm),P(digit('Middle')),P(digit('Index')),P(digit('Pinky')))
+   orient(side+'Hand',palmPose.multiply(palmRef.invert()).multiply(local(side+'Hand')))
+   let foot=W(s(w?'Leg_Foot':'Foot'))
+   let norm=w?V(0,0,left?1:-1):V(0,1,0),fwd=w?V(left?1:-1,0,0):V(0,0,1)
+   let q=basis(norm.applyQuaternion(foot),fwd.applyQuaternion(foot))
+   orient(side+'Foot',q.clone().multiply(local(side+'Foot')))
+   let toe=s(w?'Leg_Toes':'Toe'),rel=W(s(w?'Leg_Foot':'Foot')).invert().multiply(W(toe))
+   let bend=2*Math.atan2(w?rel.y:rel.x,rel.w);bend=Math.atan2(Math.sin(bend),Math.cos(bend))
+   orient(side+'ToeBase',q.multiply(Q().setFromAxisAngle(V(1,0,0),T.MathUtils.clamp(bend,-.65,.6))).multiply(local(side+'ToeBase')))
+  }
+  return map
+ }
+ function helpersUpdate(){
+  for(let side of ['Right','Left']){
+   let o=bone(side+'Hand'),b=rest.get(o),d=o.quaternion.clone().multiply(b.clone().invert())
+   let t=Q().set(0,d.y,0,d.w).normalize(),s=d.clone().multiply(t.clone().invert())
+   let angle=Q().angleTo(s)
+   if(angle>1.17)o.quaternion.identity().slerp(s,1.17/angle).multiply(t).multiply(b)
+  }
+  const twist=q=>Q().set(0,q.y,0,q.w).normalize()
+  for(let [o,main,role] of helpers){
+   let delta=main.quaternion.clone().multiply(rest.get(main).clone().invert()).normalize()
+   let t=twist(delta),s=delta.clone().multiply(t.clone().invert())
+   if(role==='half50')o.quaternion.identity().slerp(delta,.5)
+   else if(role==='roll0')o.quaternion.copy(s)
+   else if(role==='roll50')o.quaternion.copy(s).multiply(Q().slerp(t,.5))
+   else if(role==='carpal50')o.quaternion.identity().slerp(s,.5).multiply(t)
+   else{
+    let fore=main.parent,ft=twist(fore.quaternion.clone().multiply(rest.get(fore).clone().invert()))
+    o.quaternion.copy(ft.clone().invert()).slerp(t,parseInt(role.slice(5))/100)
+   }
+   if(rest.has(o))o.quaternion.multiply(rest.get(o))
+  }
+ }
+ return {solve,helpersUpdate,rest,bind,preserveRoll}
+}
