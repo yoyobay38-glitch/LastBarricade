@@ -1,0 +1,80 @@
+{
+  "capacity": 6,
+  "reserve": 36,
+  "buffer": 0.35,
+  "up": 0.25,
+  "down": 0.3,
+  "fire": 0.35,
+  "recovery": 0.0833333333,
+  "cycle": 0.683,
+  "pumpStart": 0.35,
+  "start": 1.4666666666666666,
+  "end": 1.7666666666666666,
+  "tail": 3.95,
+  "duration": 4.6,
+  "seam": 0.08333333333333333,
+  "poseBlend": 0.0666666667,
+  "clips": {
+    "up": "Shotgun_Idle_To_ADS",
+    "down": "Shotgun_ADS_To_Idle",
+    "fire": "Shotgun_ADS_Fire_A",
+    "reload": "Shotgun_Reload_D"
+  },
+  "cycleInGame": "max(fire, lab.cycle * pace), captured on FIRE",
+  "defaultTimeScale": 1,
+  "states": {
+    "reserved": [
+      "WEAPON_HOLSTER",
+      "WEAPON_EQUIP",
+      "WEAPON_SWITCH"
+    ]
+  },
+  "timeUnit": "s",
+  "events": {
+    "ADS_READY": {
+      "up": 0.25
+    },
+    "FIRE_COMMIT": {
+      "fire": 0
+    },
+    "FIRE_RECOVERY": {
+      "fire": 0.0833333333
+    },
+    "PUMP_START": {
+      "fire": 0.35
+    },
+    "PUMP_COMPLETE": {
+      "weaponCycle": 0.683
+    },
+    "WEAPON_READY": {
+      "weaponCycle": 0.683,
+      "up": 0.25
+    },
+    "RELOAD_START_COMPLETE": {
+      "reload": 1.4666666666666666
+    },
+    "SHELL_INSERTED": {
+      "reload": 1.7666666666666666
+    },
+    "RELOAD_INTERRUPT_WINDOW": {
+      "reload": 1.7666666666666666
+    },
+    "RELOAD_INSERT_COMPLETE": {
+      "reload": 1.7666666666666666
+    },
+    "RELOAD_END_COMPLETE": {
+      "reload": 4.6
+    },
+    "IDLE_READY": {
+      "down": 0.3,
+      "reload": 4.6
+    }
+  },
+  "loop": {
+    "from": 1.4666666666666666,
+    "to": 1.7666666666666666,
+    "repeat": "per shell",
+    "seamStart": 1.6833333333333333,
+    "tail": 3.95
+  }
+}

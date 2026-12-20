@@ -1,0 +1,338 @@
+function install13(){
+const c=player,key='lastbarricade.motion.13', el=id=>document.getElementById('l13'+id)
+let bank,open=false,show=false,playing=false,tick=0,selected,prv,view='side',yaw=-1.2,tilt=.08,dist=2.55,drag,desired,ready=false
+let cfg={v:13,map:{},params:{}}, saved,fade,active,last,slot,queue=[],pending,serial=0,combat=0,libReady=false
+const cat={idle:'Idle · ожидание',combat:'Combat Idle',up:'Вход в ADS',ads:'Удержание ADS',down:'Выход из ADS',fire:'Выстрел',dry:'Холостой выстрел',pump:'Движение цевья',reload:'Перезарядка',empty:'Полная перезарядка',start:'Перезарядка · начало',insert:'Перезарядка · патрон',end:'Перезарядка · конец',draw:'Достать оружие',away:'Убрать оружие',parts:'Механизмы',extra:'Прочие и слои'}
+const panel=document.createElement('aside')
+panel.id='lb13';panel.hidden=true;document.body.append(panel)
+panel.innerHTML=`<style>
+#lb13,#lb13 *{box-sizing:border-box;font:13px/1.35 "Segoe UI",sans-serif;letter-spacing:0;text-transform:none;cursor:auto;text-align:left}
+#lb13{position:fixed;right:12px;top:12px;width:min(370px,96vw);max-height:calc(100dvh - 24px);overflow:auto;scrollbar-width:thin;border:1px solid #45504f;background:#10191efa;color:#edf2f0;padding:15px;border-radius:13px;z-index:1100;box-shadow:0 8px 38px #0007;user-select:none}
+#lb13[hidden],#lb13 [hidden]{display:none!important}
+#lb13 h2{font-size:20px;font-weight:650;margin:0}
+#lb13 h3,#lb13 small{display:block;color:#a9bdbd;font-size:12px;margin:5px 0}
+#lb13 h3{color:#84dac0;font-weight:600;margin-top:11px}
+#lb13 label{color:#bccbce;font-size:12px}
+#lb13 button,#lb13 select,#lb13 input:not([type=checkbox]){background:#202f36;border:1px solid #41535c;padding:6px 8px;color:#f2f6f6;border-radius:6px;min-width:0;width:100%;margin:2px 0;cursor:pointer}
+#lb13 input{accent-color:#71dfc0}
+#lb13 button{text-align:center;font-weight:550}
+#lb13 button:hover{background:#37494c}
+#lb13 button.go{background:#8be7c5;color:#0e2526;border-color:#8be7c5}
+#lb13 .row{display:flex;align-items:center;gap:6px}
+#lb13 .row>*{flex:1;min-width:0}
+#lb13 #l13msg{color:#ebc480;overflow-wrap:anywhere}
+#lb13 #l13name{overflow-wrap:anywhere;color:#c8ddd9;font:12px/1.35 Consolas,monospace}
+#lb13 details{margin:8px 0;border-top:1px solid #354047;padding-top:8px}
+#lb13 summary{cursor:pointer;color:#a1ddcb;font-weight:bold}
+#lb13 input[type=range]{padding:0}
+#lab13entry{position:fixed;bottom:16px;right:16px;z-index:2001;color:#8be7c5;background:#142121;padding:11px 19px;border:1px solid #609383;border-radius:7px;cursor:pointer}
+</style>
+<div class="row"><h2>Анимации</h2><button id="l13settings">Настройки LAB</button></div>
+<small>V13.0　 /　 LAB　 ·　 60 кадров/с</small>
+<div class="row"><button id="l13load">Подключить HTML</button><button id="l13save">Сохранить</button></div>
+<input hidden type=file accept=".html" id="private13"><small id="l13lib">Библиотека остаётся в браузере</small>
+<div class="row"><select id="l13weapon"><option value="0">Дробовик</option><option value="1">Пистолет</option></select><select id="l13source"><option value="">Все источники</option><option value="LB">Last Barricade</option><option>RE4</option><option>RE9</option></select></div>
+<select id="l13cat"></select>
+<input id="l13find" placeholder="Поиск по ID или имени">
+<select id="l13clip"></select><div id="l13name"></div>
+<div class="row"><button id="l13assign">Назначить</button><button id="l13unset">Снять назначение</button></div><small id="l13bound"></small>
+<h3 id="l13clock">Просмотр</h3>
+<input type=range min=0 step=1 value=0 id="l13time">
+<div class="row"><button id="l13play">Пуск</button><button id="l13prev">−1</button><button id="l13next">+1</button><button id="l13again">Повтор</button><label><input id="l13loop" type=checkbox>Цикл</label></div>
+<div id="l13params"></div>
+<div class="row"><button id="l13default">Сброс клипа</button><select id="l13cam"><option value="game">Игровая</option><option value="ads">За плечом · ADS</option><option value="front">Спереди</option><option value="back">Сзади</option><option value="left">Слева</option><option value="side" selected>Справа</option><option value="free">Свободная</option><option value="hand">Кисти и оружие</option></select></div>
+<div class="row"><label><input type=checkbox checked id="l13physics">Физика волос</label><label><input type=checkbox checked id="l13hair">Волосы</label><label><input type=checkbox checked id="l13cloth">Одежда</label></div>
+<small id="l13msg"></small>
+<button class="go" id="l13resume">Проверить в игре　 →</button>
+<small>ПКМ — ADS · ЛКМ — выстрел · R — зарядить<br>1 / 2 — оружие · V или Esc — вернуться в LAB</small>
+<details><summary>Наборы и настройки</summary>
+<button id="l13preset">Применить набор выбранного оружия</button>
+<button id="l13clear">Вернуть исходные настройки</button>
+<div class="row"><button id="l13export">Экспорт JSON</button><button id="l13import">Импорт JSON</button></div>
+<input id="l13json" type=file accept=".json" hidden>
+<button id="l13forget">Отключить локальную библиотеку</button>
+<div id="l13list"></div></details>`
+const entry=document.createElement('button');entry.id='lab13entry';entry.textContent='Анимации · V';entry.hidden=true;document.body.append(entry)
+const fields={rate:['Скорость ×',.05,5,.05],a:['Старт',0,1e5,1],b:['Конец',0,1e5,1],in:['Вход, с',0,5,.01],out:['Выход, с',0,5,.01],event:['Событие',0,1e5,1]}
+for(let x of [['rate','a','b'],['in','out','event']])el('params').insertAdjacentHTML('beforeend','<div class="row">'+x.map(k=>{let [s,min,max,step]=fields[k];return '<label>'+s+'<input type=number id="l13'+k+'" min="'+min+'" max="'+max+'" step="'+step+'"></label>'}).join('')+'</div>')
+function msg(x){el('msg').textContent=x}
+function okCat(r,k){return k===r.cat||k==='empty'&&r.cat==='reload'||k==='combat'&&r.cat==='idle'||k==='idle'&&r.cat==='combat'||k==='end'&&r.cat==='end'}
+const w=()=>+el('weapon').value,clip=id=>bank?.clips.get(id)
+function get(k,i=WP){let r=clip(cfg.map[i+':'+k]);return r&&r.w===i&&okCat(r,k)?r:null}
+function tune(r){
+ let u=cfg.params[r.id]||{},x={rate:1,a:0,b:r.end,in:.06,out:.06,loop:['idle','combat','ads'].includes(r.cat),event:['reload','empty'].includes(r.cat)?Math.round(.5*r.end):r.cat==='insert'?r.end:0}
+ for(let [k,[,min,max]] of Object.entries(fields))if(Number.isFinite(u[k]))x[k]=Math.min(max,Math.max(min,u[k]))
+ x.b=Math.min(r.end,Math.round(x.b));x.a=Math.min(Math.round(x.a),x.b);x.event=Math.min(x.b,Math.max(x.a,Math.round(x.event)));if(typeof u.loop==='boolean')x.loop=u.loop
+ return x
+}
+function persist(){try{localStorage.setItem(key,JSON.stringify(cfg));return true}catch{msg('Локальное хранилище недоступно. Экспортируйте JSON.');return false}}
+function restore(o){if(o?.v!==13||!o.map||!o.params||typeof o.map!=='object'||typeof o.params!=='object'||Array.isArray(o.map)||Array.isArray(o.params))throw Error('Ожидается конфигурация V13');cfg={v:13,map:{...o.map},params:{...o.params}}}
+try{restore(JSON.parse(localStorage.getItem(key)))}catch{}
+function dbfile(mode,file){return new Promise((resolve,reject)=>{
+ const op=indexedDB.open('LB13.library',1);op.onupgradeneeded=()=>op.result.createObjectStore('local');op.onerror=()=>reject(op.error)
+ op.onsuccess=()=>{let db=op.result,t=db.transaction('local',mode==='get'?'readonly':'readwrite'),st=t.objectStore('local'),q=mode==='get'?st.get('file'):mode==='del'?st.delete('file'):st.put(file,'file')
+ t.oncomplete=()=>{db.close();resolve(q.result)};t.onabort=()=>reject(t.error)}
+})}
+async function load(f,save){
+ if(!f)return
+ el('lib').textContent='Чтение локального HTML…'
+ try{
+  if(f.size>150000000)throw Error('Ожидается HTML-библиотека оружия')
+  bank.read(await f.text());libReady=true
+  el('lib').textContent='Локально · RE9 + RE4 · '+(bank.clips.size-14)+' записей'
+  refresh();if(save){try{await dbfile('put',f);msg('Библиотека сохранена только в этом браузере.')}catch{msg('Работает до закрытия страницы. Не удалось сохранить файл.')}} 
+ }catch(e){el('lib').textContent='Ошибка чтения · '+e.message;console.error(e)}
+}
+function options(){
+ let k=el('cat').value;el('cat').replaceChildren(new Option('Все категории','all'))
+ for(let [id,label] of Object.entries(cat))if(!w()||!['pump','start','insert','end'].includes(id))el('cat').add(new Option(label,id))
+ el('cat').value=[...el('cat').options].some(o=>o.value===k)?k:'all'
+}
+function list(){
+ let k=el('cat').value,i=w(),s=el('source').value,q=el('find').value.toLowerCase()
+ const pref=i?['004-0000','346-0000','219-0140','219-0160','219-0161','219-1100','219-1120','219-1200','219-1201']:['LB-idle','LB-ads','Shotgun_Idle_To_ADS','Shotgun_ADS_Fire_A','Shotgun_Reload_D']
+ let arr=[...bank.clips.values()].filter(r=>r.w===i&&(!s||r.src===s)&&(k==='all'||okCat(r,k))&&[r.name,r.id,...(r.aliases||[])].join(' ').toLowerCase().includes(q))
+ let rank=r=>pref.includes(r.id)?pref.indexOf(r.id):99
+ arr.sort((a,b)=>rank(a)-rank(b))
+ let box=el('clip');box.replaceChildren()
+ for(let r of arr)box.add(new Option(r.src+' · '+r.id+' · '+cat[r.cat],r.id))
+ let id=get(k,i)?.id
+ if(arr.some(r=>r.id===id))box.value=id
+ choose()
+}
+function refresh(){options();list()}
+function binding(){
+ if(!selected)return
+ let k=slotKey(),r=get(k,w())
+ el('bound').textContent=cat[k]+' · '+(r?r.src+' '+r.id:'штатный режим')
+ el('list').replaceChildren()
+ for(let [id,s] of Object.entries(cat)){let r=get(id,w());if(r)el('list').append(Object.assign(document.createElement('small'),{textContent:s+' • '+r.src+' '+r.id}))}
+}
+function slotKey(){return el('cat').value==='all'?selected.cat:el('cat').value}
+function sync(){
+ if(!selected)return
+ let x=tune(selected);for(let k in fields)el(k).value=x[k]
+ el('loop').checked=x.loop;el('time').max=selected.end
+ binding()
+}
+function choose(){
+ selected=clip(el('clip').value);playing=false;prv=null
+ el('assign').disabled=!selected||['extra','parts'].includes(selected.cat)
+ el('name').textContent=selected?selected.name+(selected.aliases?.length>1?' · '+selected.aliases.join('/'):''):'Нет клипов. Проверьте фильтр или подключите HTML.'
+ el('bound').textContent='';el('list').replaceChildren()
+ if(!selected){el('clock').textContent='—';return}
+ tick=tune(selected).a;sync()
+ msg(selected.cat==='parts'?'Детали wp0111 · поза рук статична':selected.kind==='experiment'?'Экспериментальный слой, возможны искажения':selected.w&&!get('idle',1)?'Набор пистолета внизу → «Наборы и настройки».':'')
+}
+for(let k in fields)el(k).onchange=update
+el('loop').onchange=update
+function update(){if(!selected)return
+ let x={loop:el('loop').checked};for(let k in fields)x[k]=+el(k).value
+ cfg.params[selected.id]=x;sync();let u=tune(selected);tick=Math.min(u.b,Math.max(u.a,tick));persist()
+}
+el('weapon').onchange=()=>{el('source').value='';el('find').value='';el('cat').value='all';refresh()}
+el('source').onchange=el('cat').onchange=list;el('find').oninput=list;el('clip').onchange=choose
+el('assign').onclick=()=>{if(!selected)return;cfg.map[w()+':'+slotKey()]=selected.id;persist();binding();msg('Назначено · '+cat[slotKey()])}
+el('unset').onclick=()=>{if(!selected)return;delete cfg.map[w()+':'+slotKey()];binding();persist()}
+el('save').onclick=()=>{if(persist())msg('Настройки сохранены на этом устройстве')}
+el('clear').onclick=()=>{cfg={v:13,map:{},params:{}};persist();el('weapon').value=0;el('weapon').onchange();msg('Восстановлены исходные движения')}
+el('default').onclick=()=>{if(selected){delete cfg.params[selected.id];persist();choose()}}
+el('preset').onclick=()=>{
+ if(!libReady)return msg('Сначала подключите библиотеку HTML')
+ let defaults=w()?{idle:'004-0000',combat:'346-0000',up:'219-0140',ads:'219-0160',down:'219-0161',fire:'219-1100',dry:'219-1120',reload:'219-1200',empty:'219-1201',draw:'219-1301',away:'219-1311'}:{idle:'0158-idle',up:'0140',ads:'0160',down:'0158',fire:'0500',dry:'0520',pump:'0510',start:'0805',insert:'0810',end:'0815',draw:'0541',away:'0551'}
+ for(let k in cat)delete cfg.map[w()+':'+k]
+ for(let [k,id] of Object.entries(defaults))cfg.map[w()+':'+k]=id
+ persist();binding();msg('Набор применён. Назначения можно менять отдельно.')
+}
+el('export').onclick=()=>{let a=document.createElement('a');a.download='LB-V13-motion.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(cfg,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+el('import').onclick=()=>el('json').click()
+el('json').onchange=async e=>{try{restore(JSON.parse(await e.target.files[0].text()));persist();refresh();msg('Настройки импортированы')}catch(err){msg(err.message)}e.target.value=''}
+el('load').onclick=()=>$('private13').click()
+$('private13').onchange=e=>{load(e.target.files[0],true);e.target.value=''}
+el('forget').onclick=async()=>{await dbfile('del');location.reload()}
+el('play').onclick=()=>{if(selected){if(!playing&&tick>=tune(selected).b)tick=tune(selected).a;playing=!playing}}
+el('again').onclick=()=>{if(selected){tick=tune(selected).a;playing=true}}
+function seek(v){if(selected){playing=false;tick=Math.max(0,Math.min(selected.end,v))}}
+el('time').oninput=e=>seek(+e.target.value);el('prev').onclick=()=>seek(Math.floor(tick)-1);el('next').onclick=()=>seek(Math.floor(tick)+1)
+const V=(...a)=>new T.Vector3(...a)
+function visible(){
+ let root=gownTest.root
+ for(let [n,k] of [['Wavy_Shag','hair'],['Hospital_Gown','cloth']]){let o=root.getObjectByName(n);if(o)o.visible=el(k).checked}
+}
+el('physics').onchange=()=>{let v=gownTest.view;if(v){v.hair=el('physics').checked?saved:null;v.hair?.reset()}}
+el('cloth').onchange=el('hair').onchange=visible
+el('cam').onchange=()=>view=el('cam').value
+function camera(){
+ if(!open||view==='game')return
+ let p=P.position.clone(),a={front:Math.PI,back:0,side:Math.PI/2,left:-Math.PI/2,hand:1.9,ads:.18}[view]??yaw
+ let target=view==='hand'?bank.hand.getWorldPosition(V()):p.add(V(0,view==='ads'?1.34:.87,0))
+ let radius=view==='hand'?.86:view==='ads'?.9:view==='free'?dist:2.58
+ let t=view==='free'?tilt:.10
+ cam.fov=view==='ads'?40:48;cam.updateProjectionMatrix()
+ let vector=V(Math.sin(a)*Math.cos(t),Math.sin(t),Math.cos(a)*Math.cos(t)).multiplyScalar(radius)
+ let right=V(Math.cos(a),0,-Math.sin(a)).multiplyScalar(radius*Math.min(.48,184/innerWidth*cam.aspect*.89))
+ cam.position.copy(target).add(vector).add(right);cam.lookAt(target.add(right));cam.updateMatrixWorld(true)
+}
+ren.domElement.addEventListener('pointerdown',e=>{if(open){drag=[e.clientX,e.clientY];ren.domElement.setPointerCapture(e.pointerId)}})
+ren.domElement.addEventListener('pointermove',e=>{if(open&&drag){view=el('cam').value='free';yaw-=(e.clientX-drag[0])*.012;tilt=Math.max(-1.45,Math.min(1.45,tilt+(e.clientY-drag[1])*.009));drag=[e.clientX,e.clientY]}})
+ren.domElement.addEventListener('pointerup',()=>drag=null)
+ren.domElement.addEventListener('wheel',e=>{if(open){view=el('cam').value='free';dist=Math.min(5,Math.max(.35,dist*Math.exp(e.deltaY*.001)))}})
+function preview(dt){
+ if(!selected)return
+ let x=tune(selected)
+ if(playing){tick+=dt*60*x.rate;if(tick>x.b){if(x.loop)tick=x.a+(tick-x.a)%(x.b-x.a+1);else{tick=x.b;playing=false}}}
+ el('time').value=Math.floor(tick);el('clock').textContent='Кадр '+Math.floor(tick)+' / '+selected.end+'　·　'+(tick/60).toFixed(2)+' с　·　'+(selected.src==='LB'?'Last Barricade':selected.src)
+ el('play').textContent=playing?'Пауза':'Пуск'
+ let v=gownTest.view
+ if(prv!==selected){v.hair?.reset();prv=selected}
+ bank.clear();bank.run(selected,tick);v.gownPSD.update(dt,true);v.dirty=true;v.cloth();gownTest.root.updateMatrixWorld(true);v.hair?.update(dt)
+}
+function setup(gl){
+ bank=motionBank13(gl);saved=gownTest.view.hair;ready=true
+ refresh();dbfile('get').then(f=>f&&load(f,false)).catch(()=>msg('Браузер ограничил сохранение библиотеки'))
+}
+function start(){if(new URLSearchParams(location.search).has('lab')){setStage(explicitStage=6);beginPlay()}}
+function reset(){
+ active=null;last=null;fade=null;pending=null;combat=0;queue=[];desired=null;c.custom13=false;c.cfg.capacity=6;c.weapon.id='shotgun'
+ wpAmmo=[[6,36],[12,48]]
+ show=stage===6&&!debugMode
+ if(ready){bank.clear();pg.visible=false;el('weapon').value=0;el('weapon').onchange()}
+}
+function menu(paused){
+ open=!!(paused&&show&&stage===6&&ready&&!debugMode)
+ panel.hidden=!open;entry.hidden=!(paused&&!show&&stage===6&&ready&&!debugMode)
+ if(open){pauseHint.style.display='none';document.body.style.cursor='auto'}
+}
+entry.onclick=()=>{show=true}
+el('settings').onclick=()=>{show=false;bank.clear();gownUpdate(0)}
+addEventListener('keydown',e=>{
+ if(open&&e.target.closest?.('#lb13')){e.stopImmediatePropagation();return}
+ if(stage===6&&state==='play'&&!debugMode&&(e.code==='KeyV'||e.code==='Escape')){show=true;if(document.pointerLockElement)document.exitPointerLock()}
+},true)
+panel.addEventListener('mousedown',e=>e.stopPropagation())
+panel.addEventListener('click',e=>e.stopPropagation())
+el('resume').onclick=()=>{
+ if(w()&&!libReady)return msg('Подключите HTML с пистолетными движениями')
+ playing=false;show=false;open=false;panel.hidden=true;bank.clear();last=null;fade=null
+ if(WP!==w())equip(w(),true)
+ else if(c.custom13||custom()){queue=[];active=null;c.input.clear();c.reload.clear();c.enter('IDLE');c.lift=0;c.custom13=custom()}
+ aud();if(AC?.state==='suspended')AC.resume();captureMouse()
+}
+let wpAmmo=[[6,36],[12,48]]
+const old={};for(let k of ['trigger','aim','advance','pose'])old[k]=c[k].bind(c)
+const oldReload=c.reload.begin.bind(c.reload)
+function custom(){return !debugMode&&(WP===1||Object.keys(cat).some(k=>get(k)))}
+const lb={idle:'LB-idle',ads:'LB-ads',up:'Shotgun_Idle_To_ADS',down:'Shotgun_ADS_To_Idle',fire:'Shotgun_ADS_Fire_A',start:'LB-start',insert:'LB-insert',end:'LB-end'}
+const pistol={idle:'004-0000',up:'219-0140',ads:'219-0160',down:'219-0161',fire:'219-1100',dry:'219-1120',reload:'219-1200',empty:'219-1201',draw:'219-1301',away:'219-1311'}
+function resolve(k){return get(k)||clip((WP?pistol:lb)[k])}
+function switchNow(n){
+ wpAmmo[WP]=[c.weapon.ammo,c.weapon.reserve];AM[WP]=c.weapon.ammo
+ WP=n;c.cfg.capacity=MAG[n];c.weapon.id=n?'pistol':'shotgun';c.weapon.load(...wpAmmo[n]);c.buffer.clear()
+ c.reload.clear();c.input.clear();c.custom13=custom();c.lift=0;combat=0;active=null;queue=[];pending=null
+ c.enter('IDLE');mirror(c);applyW();pg.visible=false;hudAmmo()
+ if(resolve('draw'))schedule(['draw'])
+}
+function equip(n,force=false){
+ if(!ready||n===WP||n===2||n===1&&!libReady||!force&&(c.firing||c.reload.active||pending!==null&&pending!==undefined))return
+ if(!force&&resolve('away')){pending=n;schedule(['away'])}else switchNow(n)
+}
+const states={fire:'FIRE',pump:'PUMP',up:'IDLE_TO_ADS',down:'ADS_TO_IDLE',dry:'EMPTY_CLICK',reload:'RELOAD_START',empty:'RELOAD_START',start:'RELOAD_START',insert:'RELOAD_INSERT',end:'RELOAD_END',draw:'WEAPON_EQUIP',away:'WEAPON_HOLSTER'}
+function schedule(a){queue=a.slice();next()}
+function next(){
+ if(!queue.length){
+  if(pending!=null){switchNow(pending);return}
+  if(c.reload.active){c.reload.clear();c.emit('RELOAD_END_COMPLETE')}
+  if(c.input.right&&c.lift<1){schedule(['up']);return}
+  if(!c.input.right&&c.lift>0){schedule(['down']);return}
+  active=null;c.enter(c.input.right?'ADS':'IDLE')
+  if(c.input.right&&c.buffer.consume(c.clock))c.trigger()
+  return
+ }
+ let k=queue.shift(),r=resolve(k)
+ if(!r)return next()
+ let x=tune(r),duration=(x.b-x.a+1)/(60*x.rate)
+ active={k,r,x,duration,event:(x.event-x.a)/(60*x.rate),sent:false}
+ c.custom13=true;c.cycle=duration;c.enter(states[k]);if(k==='fire'||k==='pump')c.cycle=duration
+ event()
+}
+function event(){
+ let a=active;if(!a||a.sent||c.t+1e-8<a.event)return
+ a.sent=true;let k=a.k
+ if(k==='fire'&&c.weapon.commit()){combat=3;c.emit('FIRE_COMMIT')}
+ else if(k==='dry')c.emit('DRY_CLICK')
+ else if(k==='insert'||k==='reload'||k==='empty'){
+  let n=0;while(c.weapon.insert()){n++;if(k==='insert')break}
+  if(n)c.emit('SHELL_INSERTED',{count:n})
+ }else c.emit('MARKER_'+k.toUpperCase())
+}
+c.trigger=function(){
+ if(!custom())return old.trigger()
+ if(c.paused||c.reload.active)return
+ if(active){if(active.k==='up')c.buffer.put(c.clock);return}
+ if(!c.input.right){c.reload.begin();return}
+ if(!c.weapon.ammo){if(resolve('dry'))schedule(['dry']);else c.emit('DRY_CLICK');return}
+ schedule(resolve('pump')?['fire','pump']:['fire'])
+}
+c.aim=function(down){
+ if(!custom())return old.aim(down)
+ if(!down)c.buffer.clear()
+ if(active){if(c.reload.active)c.reload.interrupt=down;return}
+ if(down&&!c.lift)schedule(['up']);if(!down&&c.lift)schedule(['down'])
+}
+c.reload.begin=function(){
+ if(!custom())return oldReload()
+ if(active||c.paused||!c.weapon.canLoad)return
+ c.reload.clear();c.reload.active=true;c.emit('RELOAD_BEGIN')
+ let list=[]
+ if(c.lift)list.push('down')
+ if(!c.weapon.ammo&&get('empty'))list.push('empty')
+ else if(get('reload'))list.push('reload')
+ else if(WP)list.push(c.weapon.ammo?'reload':'empty')
+ else list.push('start','insert','end')
+ schedule(list)
+}
+c.advance=function(dt){
+ if(!custom()){c.custom13=false;return old.advance(dt)}
+ c.custom13=true;if(c.paused)return
+ combat=Math.max(0,combat-dt)
+ for(let j=0;j<40&&dt>0;j++){
+  let a=active,step=a?Math.min(dt,Math.max(0,a.duration-c.t)):dt
+  c.t+=step;c.clock+=step;c.camera.update(c,step);dt-=step
+  if(!a)break
+  if(a.k==='up'||a.k==='down')c.lift=a.k==='up'?c.t/a.duration:1-c.t/a.duration
+  event()
+  if(c.t+1e-8<a.duration)break
+  if(a.k==='up')c.lift=1
+  if(a.k==='down')c.lift=0
+  if(a.k==='insert'&&c.weapon.canLoad&&!c.reload.interrupt)queue.unshift('insert')
+  next()
+ }
+}
+function current(){
+ let k=active?.k||(c.input.right?'ads':combat>0&&get('combat')?'combat':'idle')
+ let r=active?.r||resolve(k)
+ if(!r)return null
+ let x=active?.x||tune(r),z=c.t*60*x.rate
+ return {r,x,f:x.a+Math.min(x.b-x.a,!active&&x.loop?z%(x.b-x.a+1):z),id:r.id+'/'+c.serial}
+}
+c.pose=function(){
+ if(!c.custom13)return old.pose()
+ return {id:'up',time:c.lift*.25}
+}
+function pose(dt){
+ if(!ready)return
+ if(!custom()){if(last){bank.clear();last=null;gownTest.view.lastPose=null}return}
+ let m=current();if(!m)return
+ let v=gownTest.view
+ if(last&&last.id!==m.id){fade={src:last.snap,t:0,d:Math.max(m.x.in,last.x.out)}}
+ bank.clear();bank.run(m.r,m.f)
+ if(fade&&fade.t<fade.d){
+  fade.t+=dt;let alpha=LBMotion.smooth(Math.min(1,fade.t/fade.d))
+  for(let [o,p,q] of fade.src){o.position.lerp(p,1-alpha);o.quaternion.slerp(q,1-alpha)}
+ }
+ last={...m,snap:[...bank.controls.map(a=>a[0]),bank.gun,bank.pistol].map(o=>[o,o.position.clone(),o.quaternion.clone()])}
+ v.gownPSD.update(dt,true);v.dirty=true;visible()
+ for(let h of v.head)h.base.copy(h.bone.quaternion)
+}
+return {setup,start,menu,preview,camera,equip,pose,reset,get open(){return open},get bank(){return bank},muzzle:()=>bank.muzzle()}
+}
