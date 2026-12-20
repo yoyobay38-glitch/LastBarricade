@@ -84,7 +84,7 @@ function grasp13(root,pistol,src,r,size,f){
    let target=local(.063+.017*ds,-.049+.013*ds,-.056+.043*ds)
    // Use the source contact in weapon space so recoil does not switch grips.
    const contact=pos(src.L_Arm_Hand).sub(pos(src.R_Wep)).applyQuaternion(rot(src.R_Wep).invert())
-   across=T.MathUtils.smoothstep(contact.x,.054,.076)*T.MathUtils.smoothstep(contact.z,-.04,.006)
+   across=T.MathUtils.smoothstep(contact.x,.054,.075)*T.MathUtils.smoothstep(contact.z,-.042,-.016)*T.MathUtils.smoothstep(-contact.y,.016,.038)
    target.lerp(local(.151+.014*ds,-.052+.01*ds,.001+.04*ds),across)
    // Let the wrist pivot below the palm under recoil when the elbow closes.
    fold=across*T.MathUtils.smoothstep(pos(bone(side+'Arm')).sub(here).applyQuaternion(worldQ.clone().invert()).y*-1,-.083,.108)
