@@ -114,6 +114,10 @@ function motionBank13(gl){
   let a=Math.max(0,(f-ts[lo])/(ts[hi]-ts[lo]))
   return q?x.slerp(Q().fromArray(vs[hi]).normalize(),a):x.lerp(V().fromArray(vs[hi]),a)
  }
+ function sampleLayer(layer,i,t,p,q){
+  let {values:v,idx,count}=layer,j=(t===0||idx[i]<0?i:idx.length+(t-1)*count+idx[i])*7
+  p.fromArray(v,j);q.set(v[j+4],v[j+5],v[j+6],v[j+3])
+ }
  function source(r,f){
   const {all,obj,bones}=rigs[r.w]
   if(r.w){
@@ -133,6 +137,48 @@ function motionBank13(gl){
     o.position.copy(curve(h.T,t)||V().fromArray(b.t));o.quaternion.copy(curve(h.R,t,true)||Q().fromArray(b.q).normalize())
     if(delta){let a=r.data.tracks[b.name]||{},abs=b.name==='R_Wep'&&r.id==='0510'
      if(a.T)o.position[abs?'copy':'add'](curve(a.T,f));if(a.R)o.quaternion[abs?'copy':'multiply'](curve(a.R,f,true))}
+   }
+  }
+  // Some precomposed additive clips contain the animated base twice.
+  // Infer this per channel from the entire motion, never from a single pose.
+  if(r.kind==='experiment'){
+   const b=clips.get(bank.db[r.id].base)
+   if(b&&b.kind==='absolute'&&b.end===r.end){
+    const layer=cache.get(r.id)
+    if(!layer.reference){
+     let start=all.map((o,i)=>{let p=V(),q=Q();sampleLayer(layer,i,0,p,q);return {p,q:q.normalize(),err:0,span:0,dist:0,shift:0}})
+     source(b,0)
+     const ref=cache.get(b.id),p=V(),q=Q(),u=V(),z=Q(),tmp=Q()
+     for(let k=0;k<=r.end;k+=4)for(let i=0;i<all.length;i++){
+      const a=start[i];sampleLayer(layer,i,k,p,q);sampleLayer(ref,i,k,u,z)
+      q.normalize();z.normalize()
+      a.err+=q.angleTo(tmp.copy(a.q).invert().premultiply(z).multiply(z))
+      a.span+=q.angleTo(z);a.shift+=u.distanceTo(p)
+      a.dist+=Math.hypot(p.x+a.p.x-2*u.x,p.y+a.p.y-2*u.y,p.z+a.p.z-2*u.z)
+     }
+     layer.reference=start.map(a=>({...a,turn:a.span>.01&&a.err<.45*a.span,move:a.shift>.001&&a.dist<.45*a.shift}))
+    }
+    if(!cache.has(b.id))source(b,0)
+    const ref=cache.get(b.id),p=V(),q=Q(),a=V(),z=Q(),k=Math.floor(f),t=f-k
+    all.forEach((o,i)=>{
+     const x=layer.reference[i]
+     sampleLayer(layer,i,k,o.position,o.quaternion);sampleLayer(ref,i,k,p,q)
+     if(t>0&&k<r.end){
+      sampleLayer(layer,i,k+1,a,z);o.position.lerp(a,t);o.quaternion.slerp(z,t)
+      sampleLayer(ref,i,k+1,a,z);p.lerp(a,t);q.slerp(z,t)
+     }
+     if(x.turn)o.quaternion.premultiply(z.copy(q).normalize().invert()).premultiply(x.q).normalize()
+     if(x.move)o.position.sub(p).add(x.p)
+     // The source library labels these layers experimental. Keep an ambiguous
+     // residual close to its paired action, without changing the time domain.
+     const err=q.angleTo(o.quaternion)
+     if(err>.001){
+      const limit=/Hand_/.test(o.name)?.24:.115
+      o.quaternion.slerp(q,1-Math.tanh(err/limit)*limit/err)
+     }
+     const distance=o.position.distanceTo(p)
+     if(distance>.001)o.position.lerp(p,1-Math.tanh(distance/.018)*.018/distance)
+    })
    }
   }
   all[0].updateMatrixWorld(true)
