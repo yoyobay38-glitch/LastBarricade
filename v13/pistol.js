@@ -110,6 +110,15 @@ function grasp13(root,pistol,src,r,size,f){
   for(let [name,chain] of Object.entries(dirs))chain.forEach((v,i)=>{
    if(right&&name==='Index'&&i===2&&r.cat==='fire')v[2]-=Math.abs(src.wp_Trigger.quaternion.x)*2
    let d=V(...v)
+   // Preserve clearance at the grip panels as the radius increases.
+   const wide=Math.max(0,ds)
+   if(right&&i===1&&name==='Pinky')d.z+=.23+wide*1.27
+   if(right&&i===1&&name==='Ring')d.z+=.025+wide*1.18
+   if(right&&i===1&&name==='Middle')d.z+=wide*.96
+   if(right&&i===0&&name==='Index')d.y+=.05*T.MathUtils.smoothstep(ds,-.09,-.02)
+   if(right&&i===2&&name==='Pinky')d.x+=.21+.65*wide
+   if(right&&i===2&&(name==='Ring'||name==='Middle'))d.x+=.98*wide
+   if(!right&&i===0&&name==='Index')d.y-=.118
    if(!right&&name==='Thumb')d.x-=across*.63
    if(name!=='Thumb'){
     if(i===0)d.z+=ds*.84
