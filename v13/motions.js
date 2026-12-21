@@ -496,7 +496,7 @@ function motionBank13(gl){
   pole.lerp(V(side==='Right'?-.52:.52,-1,-.2).applyQuaternion(rot(root)),weight)
   if(clearance){
    const lateral=pos(bone('LeftArm')).sub(pos(bone('RightArm'))).normalize()
-   pole.addScaledVector(lateral,clearance*(side==='Left'?2.3:-1.45))
+   pole.addScaledVector(lateral,clearance*(side==='Left'?1:-1.29))
   }
   pole.addScaledVector(dir,-pole.dot(dir)).normalize()
   aimJoint(upper,elbow,dir.clone().multiplyScalar(x).addScaledVector(pole,Math.sqrt(Math.max(0,u*u-x*x))))
@@ -517,10 +517,18 @@ function motionBank13(gl){
    a.quaternion.slerp(q,amount);a.updateWorldMatrix(false,true)
   }
  }
- // A reload lives in the moving shoulder frame. Limit yaw before placing
- // the wrists so the working volume stays in front of the sternum.
+ // Measure the approved aim once in character space. Torso yaw must not
+ // steer the reload. Re-sample if the installed weapon or scale changes.
+ let sight132
+ function sightLine132(){
+  if(sight132?.library===bank&&sight132.gun===customGun&&sight132.scale===size&&sight132.stage===diagnostic)return
+  const ads=clips.get('main-219-0160')
+  handgun(ads,0);contact132(ads,0)
+  sight132={library:bank,gun:customGun,scale:size,stage:diagnostic,point:pistol.position.clone()}
+  clear()
+ }
  function workSpace132(f,world,q,at,rh,lh,rq,lq,s){
-  const k=smooth(f,0,24),toWorld=v=>v.applyQuaternion(world)
+  const k=smooth(f,0,24)
   const shoulders=()=>pos(bone('LeftArm')).sub(pos(bone('RightArm'))).applyQuaternion(world.clone().invert())
   const line=shoulders(),yaw=Math.atan2(line.z,line.x)
   const turn=Math.max(0,yaw-.32)*.85*k
@@ -543,9 +551,13 @@ function motionBank13(gl){
   const slide=smooth(f,159,174)*(1-smooth(f,179,187))
   const origin=pos(bone('Spine2')),src=root.worldToLocal(pos(pistol))
   const pitch=.48+.095*pull-.19*rack+.21*(src.y-1.42)
-  const weapon=basis.clone().multiply(axis(0,1,0,.24-.08*pull)).multiply(axis(1,0,0,-pitch)).multiply(axis(0,0,1,-.16-.32*rack))
-  const target=V(.014+.029*pull+.12*(src.x+.15),.137+.35*(src.y-1.44)-.004*pull,.410+.18*(src.z-.11)-.026*slide).applyQuaternion(basis).add(origin)
-  at.lerp(target,k)
+  const weapon=world.clone().multiply(axis(0,1,0,-.038-.035*pull)).multiply(axis(1,0,0,-pitch)).multiply(axis(0,0,1,-.16-.32*rack))
+  const sight=sight132.point
+  const height=root.worldToLocal(origin.clone()).y+.137+.35*(src.y-1.44)-.004*pull
+  const depth=sight.z-.108+.12*(src.z-.11)-.022*slide
+  const target=V(sight.x,height,depth)
+  const local=sight.clone().lerp(target,k)
+  at.copy(root.localToWorld(local))
   const old=q.clone()
   q.slerp(weapon,k)
   const change=q.clone().multiply(old.invert())
@@ -565,6 +577,7 @@ function motionBank13(gl){
   loc.z+=.040*Math.sin(Math.PI*detach)
   loc.y-=.03*Math.sin(Math.PI*detach)
   loc.y+=.087*Math.sin(Math.PI*lift)+.095*Math.sin(Math.PI*leave)+.009*rack
+  loc.x+=.006*smooth(f,139,144)*(1-smooth(f,144,150))
   loc.y-=.084*smooth(f,142,149)*(1-smooth(f,150,156))
   loc.y+=.074*(smooth(f,154,161)*(1-smooth(f,162,165))+smooth(f,181,185)*(1-smooth(f,186,192)))
   loc.z+=.012*smooth(f,0,3)*(1-smooth(f,3,9))
@@ -613,9 +626,11 @@ function motionBank13(gl){
     const excess=v.length()-a.distanceTo(e)-e.distanceTo(b)+.005+(loading?load*(side==='Left'?.040:.022):0)
     if(excess>0)at.addScaledVector(v.normalize(),-excess*held)
    }
-   palmIK('Right',at.clone().add(rh),rq,held*.82,load)
+   // Give the right elbow room to pass the ribs as the arm folds and extends.
+   const opening=loading ? smooth(f,0,7)*(1-smooth(f,7,19))+smooth(f,188,202) : 0
+   palmIK('Right',at.clone().add(rh),rq,held*.82,load+.32*opening)
    const actual=pos(hand).sub(rh)
-   palmIK('Left',actual.clone().add(lh),lq,held*.78,load)
+   palmIK('Left',actual.clone().add(lh),lq,held*.78,load*1.05)
    place(pistol,actual,q)
   }
   if(customGun){
@@ -643,6 +658,7 @@ function motionBank13(gl){
  function adjusted132(r,f,opt){
   const load=r.cat==='empty',version=opt?.legacy
   if(version){handgun(r,f);return}
+  if(load)sightLine132()
   // Leave the magazine and slide keys intact. Replace only the redundant hold.
   const exit=load?smooth(f,188,224):0
   const enter=load&&opt?.fromIdle?1-smooth(f,0,29):0
@@ -671,7 +687,7 @@ function motionBank13(gl){
     const remaining=224-f
     aimJoint(b,c,V(.98,.04,.16+.94*(size-.9)).applyQuaternion(q),smooth(remaining,0,3.4)*(1-smooth(remaining,6,14)))
     const h=bone('LeftHand'),p=pos(h),hq=rot(h)
-    const arc=smooth(f,189,199)*(1-smooth(f,201,218))
+    const arc=smooth(f,189,199)*(1-smooth(f,201,223))
     p.addScaledVector(V(.046,.015,.073).applyQuaternion(q),arc)
     reach('Left',p);orientJoint(h,hq)
     swingRoll()
