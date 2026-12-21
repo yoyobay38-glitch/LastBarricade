@@ -7,9 +7,9 @@ const panel=document.createElement('aside')
 panel.id='lb13';panel.hidden=true;document.body.append(panel)
 panel.innerHTML=`<style>
 #lb13,#lb13 *{box-sizing:border-box;font:13px/1.35 "Segoe UI",sans-serif;letter-spacing:0;text-transform:none;cursor:auto;text-align:left}
-#lb13{position:fixed;right:12px;top:12px;width:min(370px,96vw);max-height:calc(100dvh - 24px);overflow:auto;scrollbar-width:thin;border:1px solid #45504f;background:#10191efa;color:#edf2f0;padding:15px;border-radius:13px;z-index:1100;box-shadow:0 8px 38px #0007;user-select:none}
+#lb13{position:fixed;right:12px;top:12px;width:min(370px,96vw);max-height:calc(100dvh - 24px);overflow:auto;display:block;scrollbar-width:thin;border:1px solid #45504f;background:#10191efa;color:#edf2f0;padding:15px;border-radius:13px;z-index:1100;box-shadow:0 8px 38px #0007;user-select:none}
 #lb13[hidden],#lb13 [hidden]{display:none!important}
-#lb13 h2{font-size:20px;font-weight:650;margin:0}
+#lb13:not([hidden]){display:block!important}#lb13>*{flex-shrink:0}#lb13 .row{margin:5px 0}#lb13 #l13name{height:auto;min-height:18px;padding:3px 0}#lb13 h2{font-size:20px;font-weight:650;margin:0}
 #lb13 h3,#lb13 small{display:block;color:#a9bdbd;font-size:12px;margin:5px 0}
 #lb13 h3{color:#84dac0;font-weight:600;margin-top:11px}
 #lb13 label{color:#bccbce;font-size:12px}
@@ -28,12 +28,15 @@ panel.innerHTML=`<style>
 #lab13entry{position:fixed;bottom:16px;right:16px;z-index:2001;color:#8be7c5;background:#142121;padding:11px 19px;border:1px solid #609383;border-radius:7px;cursor:pointer}
 </style>
 <div class="row"><h2>Анимации</h2><button id="l13settings">Настройки LAB</button></div>
-<small>V13.0　 /　 LAB　 ·　 60 кадров/с　 ·　 <a style="color:#8be7c5;cursor:pointer" href="./">Меню игры</a></small>
+<small>V13.1　 /　 LAB　 ·　 60 кадров/с　 ·　 <a style="color:#8be7c5;cursor:pointer" href="./">Меню игры</a></small>
 <div class="row"><button id="l13load">Анимации · HTML</button><button id="l13zip">Pistol_2 · ZIP</button></div>
 <input hidden type=file accept=".zip" id="l13file"><small id="l13model">Pistol_2 · выберите локальный ZIP</small>
 <section id="l13scale" hidden><div class="row"><label>Размер пистолета</label><strong id="l13pct"></strong><button id="l13standard">Сброс 100%</button></div><input type="range" id="l13size" min="50" max="150" step="1" value="100"><small id="l13dims"></small><small style="color:#ffc276" id="l13warn"></small></section>
 <input hidden type=file accept=".html" id="private13"><small id="l13lib">Библиотека остаётся в браузере</small>
 <div class="row"><select id="l13weapon"><option value="0">Дробовик</option><option value="1">Пистолет</option></select><select id="l13source"><option value="">Все источники</option><option value="LB">Last Barricade</option><option>RE4</option><option>RE9</option></select></div>
+<select id="l13pack"><option value="main">Основные исправленные анимации</option><option value="original">Исходная библиотека</option><option value="all">Все анимации</option></select>
+<div id="l13primary"><label id="l13stance">Ожидание с пистолетом<select id="l13idle"><option value="004">004-0000 · основной Idle</option><option value="346">346-0000 · у бедра</option></select></label>
+<button id="l13use">Применить исправленный набор</button></div>
 <select id="l13cat"></select>
 <input id="l13find" placeholder="Поиск по ID или имени">
 <select id="l13clip"></select><div id="l13name"></div>
@@ -61,17 +64,17 @@ const entry=document.createElement('button');entry.id='lab13entry';entry.textCon
 const fields={rate:['Скорость ×',.05,5,.05],a:['Старт',0,1e5,1],b:['Конец',0,1e5,1],in:['Вход, с',0,5,.01],out:['Выход, с',0,5,.01],event:['Событие, кадр',0,1e5,1]}
 for(let x of [['rate','a','b'],['in','out','event']])el('params').insertAdjacentHTML('beforeend','<div class="row">'+x.map(k=>{let [s,min,max,step]=fields[k];return '<label>'+s+'<input type=number id="l13'+k+'" min="'+min+'" max="'+max+'" step="'+step+'"></label>'}).join('')+'</div>')
 function msg(x){el('msg').textContent=x}
-function okCat(r,k){return k===r.cat||k==='empty'&&r.cat==='reload'||k==='combat'&&r.cat==='idle'||k==='idle'&&r.cat==='combat'||k==='end'&&r.cat==='end'}
+function okCat(r,k){return k===r.cat||k==='reload'&&r.main&&r.cat==='empty'||k==='empty'&&r.cat==='reload'||k==='combat'&&r.cat==='idle'||k==='idle'&&r.cat==='combat'||k==='end'&&r.cat==='end'}
 const w=()=>+el('weapon').value,clip=id=>bank?.clips.get(id)
 function get(k,i=WP){let r=clip(cfg.map[i+':'+k]);return r&&r.w===i&&okCat(r,k)?r:null}
 function tune(r){
- let u=cfg.params[r.id]||{},x={rate:1,a:0,b:r.end,in:.06,out:.06,loop:['idle','combat','ads'].includes(r.cat),event:['reload','empty'].includes(r.cat)?Math.round(.5*r.end):r.cat==='insert'?r.end:0}
+ let u=cfg.params[r.id]||{},x={rate:1,a:0,b:r.end,in:r.main?0:.06,out:r.main?0:.06,loop:['idle','combat','ads'].includes(r.cat),event:['reload','empty'].includes(r.cat)?Math.round(.5*r.end):r.cat==='insert'?r.end:0}
  for(let [k,[,min,max]] of Object.entries(fields))if(Number.isFinite(u[k]))x[k]=Math.min(max,Math.max(min,u[k]))
  x.b=Math.min(r.end,Math.round(x.b));x.a=Math.min(Math.round(x.a),x.b);x.event=Math.min(x.b,Math.max(x.a,Math.round(x.event)));if(typeof u.loop==='boolean')x.loop=u.loop
  return x
 }
 function persist(){try{localStorage.setItem(key,JSON.stringify(cfg));return true}catch{msg('Локальное хранилище недоступно. Экспортируйте JSON.');return false}}
-function restore(o){if(o?.v!==13||!o.map||!o.params||typeof o.map!=='object'||typeof o.params!=='object'||Array.isArray(o.map)||Array.isArray(o.params))throw Error('Ожидается конфигурация V13');cfg={v:13,map:{...o.map},params:{...o.params},size:Math.min(150,Math.max(50,Math.round(Number(o.size)||100))) } ;if(bank)applySize();}
+function restore(o){if(o?.v!==13||!o.map||!o.params||typeof o.map!=='object'||typeof o.params!=='object'||Array.isArray(o.map)||Array.isArray(o.params))throw Error('Ожидается конфигурация V13');cfg={v:13,map:{...o.map},params:{...o.params},idle:o.idle==='346'?'346':'004',size:Math.min(150,Math.max(50,Math.round(Number(o.size)||100))) } ;if(bank)applySize();}
 try{restore(JSON.parse(localStorage.getItem(key)))}catch{}
 function dbfile(mode,file,name="file"){return new Promise((resolve,reject)=>{
  const op=indexedDB.open('LB13.library',1);op.onupgradeneeded=()=>op.result.createObjectStore('local');op.onerror=()=>reject(op.error)
@@ -84,7 +87,7 @@ async function load(f,save){
  try{
   if(f.size>150000000)throw Error('Ожидается HTML-библиотека оружия')
   bank.read(await f.text());libReady=true
-  el('lib').textContent='Локально · RE9 + RE4 · '+(bank.clips.size-14)+' вариантов'
+  el('lib').textContent='Локально · RE9 + RE4 · '+[...bank.clips.values()].filter(r=>!r.main&&r.src!=='LB').length+' исходных · 15 исправленных';el('pack').value='main';el('idle').value=cfg.idle||'004'
   refresh();if(save){try{await dbfile('put',f);msg('Библиотека сохранена только в этом браузере.')}catch{msg('Работает до закрытия страницы. Не удалось сохранить файл.')}} 
  }catch(e){el('lib').textContent='Ошибка чтения · '+e.message;console.error(e)}
 }
@@ -93,14 +96,38 @@ function options(){
  for(let [id,label] of Object.entries(cat))if(!w()||!['pump','start','insert','end'].includes(id))el('cat').add(new Option(label,id))
  el('cat').value=[...el('cat').options].some(o=>o.value===k)?k:'all'
 }
+function sets(i=w()){
+ const alt=cfg.idle||'004'
+ return i?{idle:alt+'-0000',combat:alt+'-0000',ads:'219-0160',up:'219-0140-'+alt,down:'219-0161-'+alt,fire:'219-1100',dry:'219-1120',reload:'219-1201',empty:'219-1201'}:{idle:'LB-idle',up:'0140',ads:'0160',fire:'0500',down:'0158'}
+}
+function setMain(i=w()){
+ if(!libReady)return
+ const s=sets(i)
+ for(let [k,id] of Object.entries(s))cfg.map[i+':'+k]='main-'+id
+ if(!i)delete cfg.map['0:pump']
+ persist();binding()
+}
+function pickIdle(v){
+ cfg.idle=el('idle').value=v
+ if(!get('idle',1)?.main)setMain(1)
+ for(let k of ['idle','combat','up','down'])cfg.map['1:'+k]='main-'+sets(1)[k]
+ persist();list()
+}
+el('pack').onchange=()=>{el('source').value=el('find').value='';el('cat').value='all';list()}
+el('idle').onchange=()=>pickIdle(el('idle').value)
+el('use').onclick=()=>{setMain();binding();msg('Исправленный набор назначен для игры.')}
 function list(){
+ let pack=el('pack').value
+ el('primary').hidden=!libReady||pack!=='main';el('stance').hidden=!w()
+ el('idle').value=cfg.idle||'004'
+ if(!libReady){pack='original';el('pack').value='original'}
  let k=el('cat').value,i=w(),s=el('source').value,q=el('find').value.toLowerCase()
  const pref=i?['004-0000','346-0000','219-0140','219-0160','219-0161','219-1100','219-1120','219-1200','219-1201']:['LB-idle','LB-ads','Shotgun_Idle_To_ADS','Shotgun_ADS_Fire_A','Shotgun_Reload_D']
- let arr=[...bank.clips.values()].filter(r=>r.w===i&&(!s||r.src===s)&&(k==='all'||okCat(r,k))&&[r.name,r.id,...(r.aliases||[])].join(' ').toLowerCase().includes(q))
- let rank=r=>pref.includes(r.id)?pref.indexOf(r.id):99
+ let arr=[...bank.clips.values()].filter(r=>r.w===i&&(pack==='all'||(pack==='main'?r.main&&(!r.variant||r.variant===(cfg.idle||'004')):!r.main))&&(!s||r.src===s)&&(k==='all'||okCat(r,k))&&[r.name,r.id,...(r.aliases||[])].join(' ').toLowerCase().includes(q))
+ let rank=r=>r.main?(r.take===(cfg.idle||'004')+'-0000'?-2:-1):pref.includes(r.id)?pref.indexOf(r.id):99
  arr.sort((a,b)=>rank(a)-rank(b))
  let box=el('clip');box.replaceChildren()
- for(let r of arr)box.add(new Option(r.src+' · '+r.id+' · '+cat[r.cat],r.id))
+ for(let r of arr)box.add(new Option((r.main?'✓ ':'')+r.src+' · '+(r.take||r.id)+' · '+cat[r.cat],r.id))
  let id=get(k,i)?.id
  if(arr.some(r=>r.id===id))box.value=id
  choose()
@@ -125,9 +152,9 @@ function choose(){
  el('assign').disabled=!selected||['extra','parts'].includes(selected.cat)
  el('name').textContent=selected?selected.name+(selected.aliases?.length>1?' · '+selected.aliases.join('/'):''):'Нет клипов. Проверьте фильтр или подключите HTML.'
  el('bound').textContent='';el('list').replaceChildren()
- if(!selected){el('clock').textContent='—';return}
+ if(!selected){el('clock').textContent='—';el('name').textContent=libReady?'Нет клипов по выбранному фильтру':'Выберите «Анимации · HTML» и подключите локальную библиотеку.';return}
  tick=tune(selected).a;sync()
- msg(selected.cat==='parts'?'Детали wp0111 · поза рук статична':selected.kind==='experiment'?'Экспериментальный слой, возможны искажения':selected.w&&!get('idle',1)?'Набор пистолета внизу → «Наборы и настройки».':'')
+ msg(selected.cat==='parts'?'Детали wp0111 · поза рук статична':selected.kind==='experiment'?'Экспериментальный слой, возможны искажения':selected.main?'Смотрите клип или примените набор для игры.':selected.w&&!get('idle',1)?'Набор пистолета внизу → «Наборы и настройки».':'')
 }
 for(let k in fields)el(k).onchange=update
 el('loop').onchange=update
@@ -137,13 +164,14 @@ function update(){if(!selected)return
 }
 el('weapon').onchange=()=>{el('source').value='';el('find').value='';el('cat').value='all';refresh()}
 el('source').onchange=el('cat').onchange=list;el('find').oninput=list;el('clip').onchange=choose
-el('assign').onclick=()=>{if(!selected)return;cfg.map[w()+':'+slotKey()]=selected.id;persist();binding();msg('Назначено · '+cat[slotKey()])}
+el('assign').onclick=()=>{if(!selected)return;if(selected.main&&selected.w&&selected.cat==='idle'){pickIdle(selected.take.slice(0,3));binding();return}cfg.map[w()+':'+slotKey()]=selected.id;persist();binding();msg('Назначено · '+cat[slotKey()])}
 el('unset').onclick=()=>{if(!selected)return;delete cfg.map[w()+':'+slotKey()];binding();persist()}
 el('save').onclick=()=>{if(persist())msg('Настройки сохранены на этом устройстве')}
 el('clear').onclick=()=>{cfg={v:13,map:{},params:{}};persist();el('weapon').value=0;el('weapon').onchange();msg('Восстановлены исходные движения')}
 el('default').onclick=()=>{if(selected){delete cfg.params[selected.id];persist();choose()}}
 el('preset').onclick=()=>{
  if(!libReady)return msg('Сначала подключите библиотеку HTML')
+ if(el('pack').value==='main'){setMain();return msg('Основной набор назначен')}
  let defaults=w()?{idle:'004-0000',combat:'346-0000',up:'219-0140',ads:'219-0160',down:'219-0161',fire:'219-1100',dry:'219-1120',reload:'219-1200',empty:'219-1201',draw:'219-1301',away:'219-1311'}:{idle:'0158-idle',up:'0140',ads:'0160',down:'0158',fire:'0500',dry:'0520',pump:'0510',start:'0805',insert:'0810',end:'0815',draw:'0541',away:'0551'}
  for(let k in cat)delete cfg.map[w()+':'+k]
  for(let [k,id] of Object.entries(defaults))cfg.map[w()+':'+k]=id
@@ -222,7 +250,7 @@ function preview(dt){
  el('play').textContent=playing?'Пауза':'Пуск'
  let v=gownTest.view
  if(prv!==selected){v.hair?.reset();prv=selected}
- bank.clear();bank.run(selected,tick);v.gownPSD.update(dt,true);v.dirty=true;v.cloth();if(selected.src!=='LB')clearance();gownTest.root.updateMatrixWorld(true);v.hair?.update(dt)
+ bank.clear();bank.run(selected,tick);v.gownPSD.update(dt,true);v.dirty=true;v.cloth();if(selected.src!=='LB')clearance(selected,tick);gownTest.root.updateMatrixWorld(true);v.hair?.update(dt)
 }
 function setup(gl){
  bank=motionBank13(gl);clearance=gownClearance13(gl.scene);saved=gownTest.view.hair;ready=true
@@ -250,7 +278,7 @@ panel.addEventListener('mousedown',e=>e.stopPropagation())
 panel.addEventListener('click',e=>e.stopPropagation())
 el('resume').onclick=()=>{
  if(w()&&!libReady)return msg('Подключите HTML с пистолетными движениями')
- playing=false;show=false;open=false;panel.hidden=true;bank.clear();last=null;fade=null
+ if(selected?.main&&el('pack').value==='main'&&!get('idle',w())?.main)setMain();playing=false;show=false;open=false;panel.hidden=true;bank.clear();last=null;fade=null
  if(WP!==w())equip(w(),true)
  else if(c.custom13||custom()){queue=[];active=null;c.input.clear();c.reload.clear();c.enter('IDLE');c.lift=0;c.custom13=custom()}
  aud();if(AC?.state==='suspended')AC.resume();captureMouse()
@@ -329,7 +357,7 @@ c.reload.begin=function(){
  if(active||c.paused||!c.weapon.canLoad)return
  c.reload.clear();c.reload.active=true;c.emit('RELOAD_BEGIN')
  let list=[]
- if(c.lift)list.push('down')
+ if(c.lift&&!get('reload')?.main)list.push('down')
  if(!c.weapon.ammo&&get('empty'))list.push('empty')
  else if(get('reload'))list.push('reload')
  else if(WP)list.push(c.weapon.ammo?'reload':'empty')
@@ -347,7 +375,7 @@ c.advance=function(dt){
   if(a.k==='up'||a.k==='down')c.lift=a.k==='up'?c.t/a.duration:1-c.t/a.duration
   event()
   if(c.t+1e-8<a.duration)break
-  if(a.k==='up')c.lift=1
+  if(a.k==='up'||a.r.main&&a.r.w&&['reload','empty'].includes(a.k))c.lift=1
   if(a.k==='down'){c.lift=0;if(combat>0||!c.reload.active)combat=2.5}
   if(a.k==='insert'&&c.weapon.canLoad&&!c.reload.interrupt)queue.unshift('insert')
   next()
@@ -369,7 +397,10 @@ function pose(dt){
  if(!custom()){if(last){bank.clear();last=null;gownTest.view.lastPose=null}return}
  let m=current();if(!m)return
  let v=gownTest.view
- if(last&&last.id!==m.id){fade={src:last.snap,t:0,d:Math.max(m.x.in,last.x.out)}}
+ if(last&&last.id!==m.id){
+  const loopExit=last.r.main&&last.r.cat==='idle'&&m.r.cat==='up'&&last.f>0
+  fade={src:last.snap,t:0,d:Math.max(m.x.in,last.x.out,loopExit?.125:0)}
+ }
  bank.clear();bank.run(m.r,m.f)
  if(fade&&fade.t<fade.d){
   fade.t+=dt;let alpha=LBMotion.smooth(Math.min(1,fade.t/fade.d))
@@ -379,10 +410,10 @@ function pose(dt){
  v.gownPSD.update(dt,true);v.dirty=true;visible()
  for(let h of v.head)h.base.copy(h.bone.quaternion)
 }
-return {postCloth(){if(last&&last.r.src!=='LB')clearance()},setup,start,menu,preview,camera,equip,pose,reset,get open(){return open},get bank(){return bank},muzzle:()=>bank.muzzle()}
+return {postCloth(){if(last&&last.r.src!=='LB')clearance(last.r,last.f)},setup,start,menu,preview,camera,equip,pose,reset,get open(){return open},get bank(){return bank},muzzle:()=>bank.muzzle()}
 }
 // Pose-space clearance of the garment only. All positions below use the skin's original mesh units.
-function gownClearance13(root){
+function basicClearance13(root){
  const jacket=root.getObjectByName('Hospital_Gown'),items=[]
  jacket.traverse(o=>{
   if(!o.isSkinnedMesh)return
@@ -418,5 +449,72 @@ function gownClearance13(root){
    }
    position.needsUpdate=true
   }
+ }
+}
+
+
+// Use a gravity-aligned skirt below the belt and progressively restore
+// the shoulder PSD near the collar. Work in the skin's original units.
+function gownClearance13(root){
+ const previous=basicClearance13(root),surfaces=[]
+ root.getObjectByName('Hospital_Gown').traverse(o=>{
+  if(!o.isSkinnedMesh)return
+  const {position,skinWeight,skinIndex}=o.geometry.attributes
+  surfaces.push({o,position,origin:position.array.slice(),skinWeight,skinIndex})
+ })
+ const S=T.MathUtils.smoothstep,A=new T.Matrix4(),H=new T.Matrix4(),C=new T.Matrix4(),L=new T.Matrix4(),R=new T.Matrix4(),inv=new T.Matrix4()
+ const v=new T.Vector3(),u=v.clone(),c=v.clone(),p=v.clone(),d=v.clone(),z=v.clone()
+ return function(r,f){
+  if(!r?.main)return previous()
+  if(r.cat==='idle'&&!r.w)return
+  let influence=r.w?1:r.cat==='up'?S(f,0,r.end):r.cat==='down'?1-S(f,0,r.end):1
+  if(influence===0)return
+  root.updateMatrixWorld(true)
+  for(let {o,position,origin,skinIndex,skinWeight} of surfaces){
+   const sk=o.skeleton;sk.update()
+   const sm=sk.boneMatrices,get=(m,n)=>m.fromArray(sm,16*sk.bones.findIndex(b=>b.name==='mixamorig'+n))
+   get(H,'Hips');get(C,'Spine2');get(L,'LeftUpLeg');get(R,'RightUpLeg')
+   const up=z.set(0,1,0).transformDirection(root.matrixWorld)
+   const dir=d.set(1,0,0).transformDirection(H);dir.addScaledVector(up,-up.dot(dir)).normalize()
+   const right=c.crossVectors(up,dir).normalize()
+   const scale=u.setFromMatrixColumn(H,0).length()
+   inv.makeBasis(dir,right,up).scale(u.setScalar(scale))
+   inv.setPosition(p.set(0,0,4).applyMatrix4(H).addScaledVector(up,-4*scale))
+   for(let i=0;i<position.count;i++){
+    const x=origin[i*3],y=origin[i*3+1],h=origin[i*3+2]
+    if(h>32.5)continue
+    const width=1-S(Math.abs(y),10.6,14.6)
+    const amount=influence*(1-S(h,26.5,32.45))*(1-(1-width)*S(h,15,19))
+    if(amount<=.0001)continue
+    const e=A.elements;e.fill(0)
+    for(let a=i*4;a<i*4+4;a++){
+     let w=skinWeight.array[a];if(!w)continue
+     let off=skinIndex.array[a]*16
+     for(let j=0;j<16;j++)e[j]+=w*sm[off+j]
+    }
+    const bend=1-S(h,-19,9)
+    const leg=r.w?.15:1
+    const fx=x*(1+.075*bend+.084*leg*bend),fy=y*(1+.015*bend+.125*bend*leg)
+    v.set(fx,fy,h).applyMatrix4(inv)
+    u.set(x*1.125,y*1.085,h).applyMatrix4(C)
+    const chest=S(h,1,26)
+    v.lerp(u,chest)
+    if(h<4){
+     p.set(fx,fy,h).applyMatrix4(y>0?L:R)
+     v.lerp(p,(1-S(h,-19,4))*.52*S(Math.abs(y),0,8))
+    }
+    if(!r.w)v.addScaledVector(dir,scale*3.65*bend)
+    if(!r.w&&h<12)v.addScaledVector(dir,Math.sign(x)*scale*1.55*(1-S(h,2,12))*S(Math.abs(x),0,8))
+    const base=p.fromBufferAttribute(position,i)
+    const dx=base.x-x,dy=base.y-y,dz=base.z-h
+    v.addScaledVector(u.set(dx,dy,dz).transformDirection(A),Math.min(.56,Math.hypot(dx,dy,dz))*.22*scale)
+    if(Math.abs(A.determinant())<1e-12)continue
+    v.applyMatrix4(A.invert())
+    base.lerp(v,amount)
+    position.setXYZ(i,base.x,base.y,base.z)
+   }
+   position.needsUpdate=true
+  }
+  previous()
  }
 }

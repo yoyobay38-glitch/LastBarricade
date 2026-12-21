@@ -4,8 +4,6 @@ function motionBank13(gl){
  const root=gl.scene, bone=n=>root.getObjectByName('mixamorig'+n)
  const gun=root.getObjectByName('ShotgunC'),hand=bone('RightHand'),pistol=new T.Group(),parts={}
  root.add(pistol);pistol.visible=false
- const ink=new T.MeshStandardMaterial({color:0x26292a,roughness:.65})
- const pump=new T.Mesh(new T.BoxGeometry(.067,.059,.16),ink);gun.add(pump);pump.visible=false
  const clips=new Map, native=new Map, rigs={}, controls=[],used=new Map
  const defs={};let bank,liveGun,customGun,size=1,diagnostic=6
  function install(item){if(customGun)pistol.remove(customGun.mount);customGun=item;pistol.add(item.mount);for(let o of pistol.children)o.visible=o===item.mount}
@@ -57,7 +55,7 @@ function motionBank13(gl){
  function clear(){
   for(let [o,p,q] of controls){o.position.copy(p);o.quaternion.copy(q)}
   for(let [d,x] of used)put(d,x)
-  gun.visible=true;pistol.visible=pump.visible=false;liveGun=null
+  gun.visible=true;pistol.visible=false;liveGun=null
  }
  function decode64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
  function extract(html,start,end){
@@ -97,6 +95,7 @@ function motionBank13(gl){
   }
   add('re4-load','RE4',0,'0805 + 0810 + 0815',360,'reload')
   for(let w of [0,1])calibrate(w)
+  catalogue()
   clear()
  }
  function rig(bones){
@@ -205,7 +204,263 @@ function motionBank13(gl){
  function place(o,p,q){
   o.position.copy(o.parent.worldToLocal(p));o.quaternion.copy(rot(o.parent).invert().multiply(q));o.updateMatrixWorld(true)
  }
+ // V13.1 — corrected takes share the source sampler and the native rig.
+ const smooth=T.MathUtils.smoothstep,axis=(x,y,z,a)=>Q().setFromAxisAngle(V(x,y,z),a)
+ const links=controls.map(a=>a[0]),sides=['Left','Right']
+ function catalogue(){
+  function take(id,cat,name,variant='',end){
+   let orig=clips.get(id)
+   if(!orig)return
+   let key='main-'+id+(variant?'-'+variant:'')
+   add(key,orig.src,id==='LB-idle'?0:orig.w,name,end??orig.end,cat,{take:id,variant,main:true})
+  }
+  take('LB-idle','idle','Дробовик · штатный Idle LB')
+  take('0140','up','LB → ADS RE4');take('0160','ads','Дробовик · ADS RE4')
+  take('0500','fire','Выстрел RE4 + возврат 0510','',clips.get('0500').end+clips.get('0510').end)
+  take('0158','down','ADS RE4 → LB')
+  take('004-0000','idle','Основной · оружие опущено')
+  take('346-0000','idle','Альтернативный · у бедра')
+  for(let n of ['004','346']){
+   take('219-0140','up',n+' → ADS',n)
+   take('219-0161','down','ADS → '+n,n)
+  }
+  take('219-0160','ads','Классический ADS')
+  take('219-1100','fire','Выстрел и возврат')
+  take('219-1120','dry','Холостой выстрел')
+  take('219-1201','empty','Полная перезарядка')
+ }
+ function aimJoint(o,child,to,w=1){
+  let q=Q().setFromUnitVectors(pos(child).sub(pos(o)).normalize(),to.normalize()).multiply(rot(o))
+  orientJoint(o,q,w)
+ }
+ function orientJoint(o,q,w=1){
+  o.quaternion.slerp(rot(o.parent).invert().multiply(q),w).normalize()
+  o.updateWorldMatrix(false,true)
+ }
+ function reach(side,target,weight=1){
+  const a=bone(side+'Arm'),b=bone(side+'ForeArm'),h=bone(side+'Hand')
+  let p=pos(a),e=pos(b),d=target.clone().sub(p),l=p.distanceTo(e),m=e.distanceTo(pos(h))
+  let k=T.MathUtils.clamp(d.length(),Math.abs(l-m)+.0002,l+m-.0001),t=(k*k+l*l-m*m)/(2*k)
+  d.normalize()
+  let pole=e.sub(p);pole.addScaledVector(d,-pole.dot(d)).normalize()
+  aimJoint(a,b,pole.multiplyScalar(Math.sqrt(Math.max(0,l*l-t*t))).addScaledVector(d,t),weight)
+  aimJoint(b,h,target.clone().sub(pos(b)),weight)
+ }
+ function snapshot(extra){
+  return links.concat(extra).map(o=>[o,o.position.clone(),o.quaternion.clone(),o.scale.clone()])
+ }
+ function blend(s,w){
+  for(let [o,p,q,z] of s){
+   if(w>=1){o.position.copy(p);o.quaternion.copy(q);o.scale.copy(z)}
+   else{o.position.lerp(p,w);o.quaternion.slerp(q,w);o.scale.lerp(z,w)}
+  }
+  root.updateMatrixWorld(true)
+ }
+ function offset(o,anchor){
+  let inv=rot(anchor).invert()
+  return {p:pos(o).sub(pos(anchor)).applyQuaternion(inv),q:inv.multiply(rot(o))}
+ }
+ function stick(o,anchor,x){
+  place(o,x.p.clone().applyQuaternion(rot(anchor)).add(pos(anchor)),rot(anchor).multiply(x.q))
+  o.updateMatrixWorld(true)
+ }
+ function swingRoll(){
+  // Keep wrist and elbow locations. Transfer pronation to the shaft first,
+  // then compute helper rotations in the same angular interval.
+  for(let side of sides){
+   let h=bone(side+'Hand'),a=h.parent,wq=rot(h)
+   let d=h.quaternion.clone().multiply(anatomy.rest.get(h).clone().invert())
+   let t=Q().set(0,d.y,0,d.w).normalize()
+   a.quaternion.multiply(t);a.updateWorldMatrix(false,true)
+   orientJoint(h,wq)
+  }
+  anatomy.helpersUpdate()
+  for(let side of sides){
+   const a=bone(side+'ForeArm'),d=a.quaternion.clone().multiply(anatomy.rest.get(a).clone().invert())
+   let t=Q().set(0,d.y,0,d.w).normalize(),s=d.clone().multiply(t.clone().invert())
+   const helper=(suffix,q)=>{let o=root.getObjectByName('LB_'+side+suffix);if(o)o.quaternion.copy(q).multiply(anatomy.rest.get(o))}
+   helper('ForeArm_half50',Q().slerp(s,.5))
+   helper('ForeArm_roll0',s)
+   helper('ForeArm_roll50',s.clone().multiply(Q().slerp(t,.59)))
+   for(let k of [25,50,75,100])helper('Hand_twist'+k,Q().slerp(t.clone().invert(),1-k/100))
+  }
+  root.updateMatrixWorld(true)
+ }
+ function digits(side,curl,thumb=.2){
+  let sign=side==='Right'?1:-1
+  for(let [i,name] of ['Index','Middle','Ring','Pinky'].entries()){
+   for(let j=1;j<=3;j++){
+    let o=bone(side+'Hand'+name+j),a=Array.isArray(curl)?curl[i]:curl
+    o.quaternion.copy(anatomy.rest.get(o)).premultiply(axis(1,0,0,sign*a*[.58,1,.57][j-1]))
+    if(j===1)o.quaternion.premultiply(axis(0,0,1,sign*(i-1.5)*.028))
+   }
+  }
+  for(let i=1;i<=3;i++){let o=bone(side+'HandThumb'+i);o.quaternion.copy(anatomy.rest.get(o)).premultiply(axis(1,0,0,sign*thumb))}
+ }
+ function calmSpine(amount){
+  for(let n of ['Spine','Spine1','Spine2']){
+   let o=bone(n),q=o.quaternion.clone(),d=q.multiply(anatomy.rest.get(o).clone().invert())
+   // Preserve torso yaw. Reduce compensating lumbar extension and side bend.
+   let twist=Q().set(0,d.y,0,d.w).normalize()
+   o.quaternion.slerp(twist.multiply(anatomy.rest.get(o)),amount)
+  }
+  root.updateMatrixWorld(true)
+ }
+ function lowIdle(alt,f){
+  let lower
+  if(alt){run(clips.get('346-0000'),0);lower=snapshot([]).filter(([o])=>/Hips|Leg|Toe|Foot|Spine|Head|Neck/.test(o.name))}
+  run(clips.get('004-0000'),alt?0:f)
+  if(alt){let rel=offset(pistol,hand);blend(lower,.34);stick(pistol,hand,rel)}
+  let world=rot(root),p=offset(pistol,hand),lw=bone('LeftHand')
+  let shoulder=bone('RightArm'),lh=bone('LeftArm')
+  for(let [side,h,arm] of [['Right',hand,shoulder],['Left',lw,lh]]){
+   let sign=side==='Right'?-1:1
+   let goal=V(sign*(alt?.146:.151),alt?-.437:-.453,alt?.149:.098).applyQuaternion(world).add(pos(arm))
+   let anchor=pos(h).lerp(goal,alt?1:.81)
+   if(side==='Left'){
+    let q=rot(h)
+    reach(side,anchor)
+    orientJoint(h,q)
+    digits(side,[.32,.43,.52,.57])
+   }else{
+    let rq=rot(pistol),aim=world.clone().multiply(axis(1,0,0,alt?1.09:1.32)).multiply(axis(0,0,1,-.28))
+    let local=offset(hand,pistol).q
+    reach(side,anchor)
+    orientJoint(h,rq.slerp(aim,alt?1:.68).multiply(local))
+   }
+  }
+  swingRoll();stick(pistol,hand,p)
+ }
+ function magazine(f){
+  if(!customGun)return
+  let {mag,slide,mount}=customGun,s=smooth
+  const hold=s(f,5,24)*(1-s(f,144,161)),rack=s(f,148,166)*(1-s(f,181,201)),ret=s(f,184,207)
+  let pull=s(f,31,54)*(1-s(f,106,143)),free=s(f,44,67)*(1-s(f,88,110))
+  const h=bone('LeftHand'),world=rot(pistol),ref=rot(h)
+  let local=(x,y,z)=>mount.localToWorld(V(x,y,z)),handAt=local(.053/size,-.107-.113*pull,-.093/size-.026*pull)
+  const weight=hold*(1-free)
+  if(weight>0)reach('Left',handAt,weight)
+  let dest=world.clone().multiply(leftPalm)
+  if(rack>0)reach('Left',local(.065/size,.059+.034/size,-.057/size-.025*s(f,159,174)),rack)
+  if(ret>0)reach('Left',local((.063+.019*(size-1)+.136*Math.sin(Math.PI*ret))/size,-.049/size,(-.056+.04*(size-1))/size),ret)
+  orientJoint(h,ref.slerp(dest,Math.max(weight,rack,ret)))
+  let close=hold*.84+rack*.64+ret*.58
+  digits('Left',[.42+close,.54+close,.58+close,.6+close],.18+.16*hold)
+  mag.position.set(0,-.009-.113*pull,.017-.026*pull)
+  if(free>0){
+   let carried=pos(h).add(V(-.053,.098*size,.093+.017*size).applyQuaternion(rot(h).multiply(leftPalm.clone().invert())))
+   mag.position.lerp(mount.worldToLocal(carried),free)
+   mag.quaternion.slerp(world.clone().invert().multiply(rot(h)).multiply(leftPalm.clone().invert()),free)
+  }
+  // The palm travels with the magazine away from the grip. Curl in
+  // the moving hand frame, then release the fingertips to the slide.
+  h.updateWorldMatrix(true,true)
+  let qPalm=rot(h).multiply(leftPalm.clone().invert())
+  let poses=hold+rack+ret
+  let names=['Index','Middle','Ring','Pinky']
+  for(let i=0;i<4;i++)for(let k=0;k<3;k++){
+   const a=bone('LeftHand'+names[i]+(k+1)),b=bone('LeftHand'+names[i]+(k+2))
+   let v=[V(-.84,-.05,.40),V(-1,0,-.33),V(-.35,.08,-.90)][k]
+   if(k===0)v.z-=.23*hold
+   if(k===0&&i>1)v.y+=.23*rack
+   aimJoint(a,b,v.applyQuaternion(qPalm),Math.min(1,poses))
+  }
+  for(let i=1;i<=3;i++){
+   let a=bone('LeftHandThumb'+i),b=bone('LeftHandThumb'+(i+1))
+   const dir=[V(.34,.85,.42),V(-.36,.58,.77),V(-.26,.21,1)][i-1]
+   aimJoint(a,b,dir.applyQuaternion(qPalm),Math.min(1,poses))
+  }
+  slide.position.z-=.031*s(f,159,174)*(1-s(f,179,187))
+ }
+ let leftPalm
+ function handgun(r,f){
+  let id=r.take
+  if(id==='004-0000'||id==='346-0000'){lowIdle(id==='346-0000',f);return}
+  let up=r.cat==='up',down=r.cat==='down',load=r.cat==='empty'
+  let alt=r.variant==='346'
+  let idleWeight=up?1-smooth(f,0,r.end*.78):down?smooth(f,6,Math.min(r.end,54)):0
+  if(id==='219-0160'||r.cat==='fire'||r.cat==='dry'||!leftPalm){
+   run(clips.get('219-0160'),0)
+   leftPalm=offset(bone('LeftHand'),pistol).q
+  }
+  let adsWeight=(up?smooth(f,r.end-6,r.end):down?1-smooth(f,0,6):load?1-smooth(Math.min(f,r.end-f),0,26):r.cat==='fire'||r.cat==='dry'?1-smooth(Math.min(f,r.end-f),0,r.cat==='fire'?3.5:2):0)
+  if(id==='219-0160')adsWeight=0
+  let extra=[pistol]
+  if(customGun)extra.push(customGun.slide,customGun.mag,customGun.trigger||customGun.mount)
+  let target
+  if(idleWeight>0){lowIdle(alt,0);target=snapshot(extra)}
+  else if(adsWeight>0){handgun({take:'219-0160',cat:'ads'},0);target=snapshot(extra)}
+  if(target&&Math.max(adsWeight,idleWeight)>=1)return
+  run(clips.get(id),f)
+  let rel=offset(pistol,hand)
+  const upper=['RightShoulder','LeftShoulder','Neck'].map(n=>[bone(n),rot(bone(n))])
+  calmSpine(.48)
+  for(let [o,q] of upper)orientJoint(o,q)
+  stick(pistol,hand,rel)
+  if(load)magazine(f)
+  swingRoll();stick(pistol,hand,rel)
+  if(target){
+   blend(target,Math.max(adsWeight,idleWeight));stick(pistol,hand,rel)
+   if(idleWeight>0&&customGun){
+    let a=bone('RightHandIndex1'),b=bone('RightHandIndex2')
+    const shift=Math.sin(Math.PI*Math.pow(idleWeight,.65))
+    const direction=pos(b).sub(pos(a)).normalize().addScaledVector(V(-.55,.01,0).applyQuaternion(rot(pistol)),shift)
+    aimJoint(a,b,direction)
+    let o=root.getObjectByName('LB_RightHandIndex1_half50')
+    if(o)o.quaternion.identity().slerp(a.quaternion.clone().multiply(anatomy.rest.get(a).clone().invert()),.5).multiply(anatomy.rest.get(o))
+   }
+  }
+ }
+ function shotgun(r,f){
+  let up=r.cat==='up',down=r.cat==='down',fire=r.cat==='fire'
+  if(r.cat==='idle'||up&&f===0||down&&f>=r.end){run(clips.get('LB-idle'),0);return}
+  let progress=up?smooth(f,0,r.end):down?1-smooth(f,0,r.end):1
+  let take=fire&&f>clips.get('0500').end?'0510':r.take
+  let t=take==='0510'?f-clips.get('0500').end:f
+  let src=clips.get(take)
+  run(src,t)
+  let sourcePose=snapshot([gun]),m=offset(gun,bone('RightArm')),q=rot(gun)
+  run(clips.get('0160'),0)
+  let adsPose=snapshot([gun]),a=offset(gun,bone('RightArm')),qa=rot(gun)
+  const fade=up?smooth(f,r.end-5,r.end):down?1-smooth(f,0,7):fire?1-smooth(Math.min(f,r.end-f),0,3):0
+  blend(sourcePose,1);if(fade)blend(adsPose,fade)
+  calmSpine(.35)
+  let body=snapshot([gun]),torso=rot(bone('Spine2'))
+  clear();run(clips.get('LB-idle'),0);let idle=snapshot([gun])
+  clear();base('Shotgun_Idle_To_ADS',progress*.25)
+  let anchor=bone('RightArm'),nativePose=snapshot([gun]),nativeChest=rot(bone('Spine2'))
+  let rGrip=offset(hand,gun),lGrip=offset(bone('LeftHand'),gun)
+  let delta=q.multiply(qa.invert()),relQ=rot(gun)
+  let drive=(1-fade)*(fire?.78:.36)*progress
+  let motion=m.p.sub(a.p).applyQuaternion(rot(anchor)).multiplyScalar(drive)
+  if(motion.length()>.034)motion.setLength(.034)
+  let rest=pos(gun).sub(pos(anchor))
+  blend(body,1);blend(idle,1-progress)
+  const arms=n=>/Arm|Shoulder|Hand/.test(n)
+  blend(nativePose.filter(([o])=>arms(o.name)),1)
+  let qHead=rot(bone('Head'))
+  let chestGoal=nativeChest.slerp(torso,.22*progress)
+  let mid=bone('Spine1')
+  orientJoint(mid,rot(mid).slerp(chestGoal,.17*progress))
+  orientJoint(bone('Spine2'),chestGoal)
+  orientJoint(bone('Head'),qHead,.6*progress)
+  let adjusted=relQ.clone().premultiply(Q().slerp(delta,drive))
+  place(gun,pos(anchor).add(rest).add(motion),adjusted);gun.updateMatrixWorld(true)
+  for(let [side,g] of [['Right',rGrip],['Left',lGrip]]){
+   let target=g.p.clone().applyQuaternion(adjusted).add(pos(gun))
+   reach(side,target)
+   orientJoint(bone(side+'Hand'),adjusted.clone().multiply(g.q))
+  }
+  if(progress>0){let limbs=snapshot([]).filter(([o])=>o.name.startsWith('LB_')&&arms(o.name));anatomy.helpersUpdate();blend(limbs,1-progress)}
+  gun.visible=true;pistol.visible=false;liveGun=gun;root.updateMatrixWorld(true)
+ }
+ function corrected(r,f){
+  f=T.MathUtils.clamp(f,0,r.end)
+  if(r.w)handgun(r,f);else shotgun(r,f)
+ }
+
  function run(r,f){
+  if(r.main)return corrected(r,f)
   if(r.id==='re4-load'){let i=f<80?'0805':f<273?'0810':'0815';return run(clips.get(i),f-(i==='0805'?0:i==='0810'?80:273))}
   f=r.fixed??Math.max(0,Math.min(r.end,f))
   if(r.src==='LB'){base(r.base||r.id,(f+(r.offset||0))/60);return}
@@ -253,10 +508,6 @@ function motionBank13(gl){
    let contact=pos(bone('RightHandMiddle1')).lerp(p,.43)
    let off=V(-.014,-.036,-.035).applyQuaternion(q)
    place(gun,contact.sub(off),q)
-   let wi=({'0500':'0512','0510':'0513','0158':'0500','0541':'0543'})[r.id]||r.id
-   let c=Object.entries(bank.shot.weapon.clips).find(([n])=>n.includes('_'+wi+'_'))?.[1]
-   let shift=curve(c?.tracks._01?.T,f)?.z??.425
-   pump.visible=true;pump.position.set(0,-.01,.28+shift-.425)
    liveGun=gun
   }
   if(diagnostic===0)pistol.visible=gun.visible=false
