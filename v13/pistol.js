@@ -75,9 +75,9 @@ function grasp13(root,pistol,src,r,size,f){
  for(let side of ['Right','Left']){
   let right=side==='Right',h=bone(side+'Hand'),digit=(n,i)=>bone(side+'Hand'+n+i)
   let gap=pos(src.L_Arm_Hand).distanceTo(pos(src.R_Wep))
-  let w=right?1:T.MathUtils.smoothstep(.124-gap,0,.032)
+  let w=right?1:T.MathUtils.smoothstep(.208-gap,0,.116)
   if(!right&&['reload','empty','extra','draw','away'].includes(r.cat))w*=1-T.MathUtils.smoothstep(Math.min(f,r.end-f),0,18)
-  if(w<=0)continue
+  if(w<=0||(!right&&r.kind==='experiment'))continue
   const ds=T.MathUtils.clamp(size-.999,-.25,.25)
   let across=0,fold=0
   if(!right){

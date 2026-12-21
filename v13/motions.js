@@ -177,6 +177,12 @@ function motionBank13(gl){
     if(next&&child){
      const local=pos(next).sub(pos(s)).applyQuaternion(rot(o.parent).invert()).normalize()
      const delta=Q().setFromUnitVectors(child.position.clone().normalize().applyQuaternion(rest),local)
+     // The shortest arc changes sign when the target passes the antipode.
+     // Near that singularity retain flexion about the anatomical hinge.
+     if(w&&digit[2]==='2'&&digit[1]!=='Thumb'){
+      let angle=Q().angleTo(delta)
+      if(angle>1.62)delta.slerp(Q().setFromAxisAngle(V(o.name.includes('Left')?-1:1,0,0),1.51),T.MathUtils.smoothstep(angle,1.62,2.52))
+     }
      o.quaternion.identity().slerp(delta,Math.min(1,1.52/Math.max(.001,Q().angleTo(delta)))).multiply(rest)
     }else o.quaternion.copy(rest).premultiply(Q().setFromAxisAngle(V(1,0,0),0))
    }else o.quaternion.copy(rot(o.parent).invert().multiply(goals.get(o)||world.clone().multiply(rot(s)).multiply(c)).normalize())
