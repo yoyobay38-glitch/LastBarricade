@@ -337,7 +337,7 @@ function motionBank13(gl){
   const hold=s(f,5,24)*(1-s(f,144,161)),rack=s(f,148,166)*(1-s(f,181,201)),ret=s(f,184,207)
   let pull=s(f,31,54)*(1-s(f,106,143)),free=s(f,44,67)*(1-s(f,88,110))
   const h=bone('LeftHand'),world=rot(pistol),ref=rot(h)
-  let local=(x,y,z)=>mount.localToWorld(V(x,y,z)),handAt=local(.053/size,-.107-.113*pull,-.093/size-.026*pull)
+  let local=(x,y,z)=>mount.localToWorld(V(x,y,z)),handAt=local(.053/size,-.107-.006*(1-pull)-.113*pull,-.093/size-.026*pull)
   const weight=hold*(1-free)
   if(weight>0)reach('Left',handAt,weight)
   let dest=world.clone().multiply(leftPalm)
@@ -407,6 +407,35 @@ function motionBank13(gl){
     const direction=pos(b).sub(pos(a)).normalize().addScaledVector(V(-.55,.01,0).applyQuaternion(rot(pistol)),shift)
     aimJoint(a,b,direction)
     let o=root.getObjectByName('LB_RightHandIndex1_half50')
+    if(o)o.quaternion.identity().slerp(a.quaternion.clone().multiply(anatomy.rest.get(a).clone().invert()),.5).multiply(anatomy.rest.get(o))
+   }
+  }
+  // Route the supporting palm around the receiver in the final blended weapon frame.
+  if(load&&customGun){
+   const rise=(a,b,c,d)=>smooth(f,a,b)*(1-smooth(f,c,d))
+   const release=rise(2,11,17,25),lift=rise(143,149,156,164),leave=rise(180,188,193,201)
+   const tuck=rise(14,21,23,29),open=rise(0,6,9,16),high=rise(154,161,162,169)+rise(177,183,185,190),finish=rise(271,278,295,301)+rise(195,201,204,212)
+   if(release+lift+leave+tuck+open+high+finish>0){
+    const palm=bone('LeftHand'),q=rot(palm),mount=customGun.mount
+    const point=mount.worldToLocal(pos(palm))
+    point.x+=(.071*release+.123*lift+.085*leave)/size
+    point.y+=(.025*high-.052*tuck)/size
+    point.z+=(.054*open+.05*finish)/size
+    reach('Left',mount.localToWorld(point));orientJoint(palm,q)
+    swingRoll()
+   }
+   if(adsWeight>0&&adsWeight<1){
+    const a=bone('RightHandIndex1'),b=bone('RightHandIndex2')
+    const shift=Math.sin(Math.PI*Math.sqrt(1-adsWeight))
+    aimJoint(a,b,pos(b).sub(pos(a)).normalize().addScaledVector(V(-.86,-.02,0).applyQuaternion(rot(pistol)),shift))
+    const c=bone('RightHandIndex3')
+    const clear=Math.min(f,r.end-f)
+    const flex=smooth(clear,0,2.45)*(1-smooth(clear,4.6,10))
+    const path=V(.98,.04,.16+.94*(size-.9)).applyQuaternion(rot(pistol))
+    aimJoint(b,c,path,flex)
+    const mid=root.getObjectByName('LB_RightHandIndex2_half50')
+    if(mid)mid.quaternion.identity().slerp(b.quaternion.clone().multiply(anatomy.rest.get(b).clone().invert()),.5).multiply(anatomy.rest.get(mid))
+    const o=root.getObjectByName('LB_RightHandIndex1_half50')
     if(o)o.quaternion.identity().slerp(a.quaternion.clone().multiply(anatomy.rest.get(a).clone().invert()),.5).multiply(anatomy.rest.get(o))
    }
   }
