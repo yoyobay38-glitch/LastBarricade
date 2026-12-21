@@ -217,6 +217,7 @@ function motionBank13(gl){
   take('LB-idle','idle','Дробовик · штатный Idle LB')
   take('0140','up','LB → ADS RE4');take('0160','ads','Дробовик · ADS RE4')
   take('0500','fire','Выстрел RE4 + возврат 0510','',clips.get('0500').end+clips.get('0510').end)
+  if(clips.get('0520')?.cat==='dry')take('0520','dry','Shotgun_DryFire · без патронов')
   take('0158','down','ADS RE4 → LB')
   take('004-0000','idle','Основной · оружие опущено')
   take('346-0000','idle','Альтернативный · у бедра')
@@ -372,7 +373,7 @@ function motionBank13(gl){
   }
   slide.position.z-=.031*s(f,159,174)*(1-s(f,179,187))
  }
- let leftPalm
+ let leftPalm,rightPalm
  function handgun(r,f){
   let id=r.take
   if(id==='004-0000'||id==='346-0000'){lowIdle(id==='346-0000',f);return}
@@ -381,6 +382,7 @@ function motionBank13(gl){
   let idleWeight=up?1-smooth(f,0,r.end*.78):down?smooth(f,6,Math.min(r.end,54)):0
   if(id==='219-0160'||r.cat==='fire'||r.cat==='dry'||!leftPalm){
    run(clips.get('219-0160'),0)
+   rightPalm=offset(hand,pistol).q
    leftPalm=offset(bone('LeftHand'),pistol).q
   }
   let adsWeight=(up?smooth(f,r.end-6,r.end):down?1-smooth(f,0,6):load?1-smooth(Math.min(f,r.end-f),0,26):r.cat==='fire'||r.cat==='dry'?1-smooth(Math.min(f,r.end-f),0,r.cat==='fire'?3.5:2):0)
@@ -483,13 +485,229 @@ function motionBank13(gl){
   if(progress>0){let limbs=snapshot([]).filter(([o])=>o.name.startsWith('LB_')&&arms(o.name));anatomy.helpersUpdate();blend(limbs,1-progress)}
   gun.visible=true;pistol.visible=false;liveGun=gun;root.updateMatrixWorld(true)
  }
- function corrected(r,f){
-  f=T.MathUtils.clamp(f,0,r.end)
-  if(r.w)handgun(r,f);else shotgun(r,f)
+ // V13.2. Solve after the source layers have been mixed, in the final weapon frame.
+ function palmIK(side,target,orientation,weight,clearance=0){
+  const upper=bone(side+'Arm'),elbow=bone(side+'ForeArm'),wrist=bone(side+'Hand')
+  const s=pos(upper),dir=target.clone().sub(s),u=s.distanceTo(pos(elbow)),l=pos(elbow).distanceTo(pos(wrist))
+  const len=T.MathUtils.clamp(dir.length(),Math.abs(u-l)+.001,u+l-.0015)
+  dir.normalize()
+  const x=(u*u-l*l+len*len)/(2*len)
+  let pole=pos(elbow).sub(s).normalize()
+  pole.lerp(V(side==='Right'?-.52:.52,-1,-.2).applyQuaternion(rot(root)),weight)
+  if(clearance){
+   const lateral=pos(bone('LeftArm')).sub(pos(bone('RightArm'))).normalize()
+   pole.addScaledVector(lateral,clearance*(side==='Left'?2.3:-1.45))
+  }
+  pole.addScaledVector(dir,-pole.dot(dir)).normalize()
+  aimJoint(upper,elbow,dir.clone().multiplyScalar(x).addScaledVector(pole,Math.sqrt(Math.max(0,u*u-x*x))))
+  aimJoint(elbow,wrist,s.addScaledVector(dir,len).sub(pos(elbow)))
+  orientJoint(wrist,orientation)
+ }
+ function fingers132(side,dirs,amount){
+  if(amount<=0)return
+  const frame=rot(pistol)
+  for(const [name,chain] of Object.entries(dirs))for(let i=0;i<3;i++){
+   const k=side+'Hand'+name,a=bone(k+(i+1)),b=bone(k+(i+2))
+   // Construct a shortest swing from the target bind axis. Don't inherit
+   // the roll of the old edge-on thumb when its direction changes.
+   const rest=anatomy.rest.get(a)
+   const d=V(...chain[i]).applyQuaternion(frame).applyQuaternion(rot(a.parent).invert()).normalize()
+   const from=b.position.clone().normalize().applyQuaternion(rest)
+   const q=Q().setFromUnitVectors(from,d).multiply(rest)
+   a.quaternion.slerp(q,amount);a.updateWorldMatrix(false,true)
+  }
+ }
+ // A reload lives in the moving shoulder frame. Limit yaw before placing
+ // the wrists so the working volume stays in front of the sternum.
+ function workSpace132(f,world,q,at,rh,lh,rq,lq,s){
+  const k=smooth(f,0,24),toWorld=v=>v.applyQuaternion(world)
+  const shoulders=()=>pos(bone('LeftArm')).sub(pos(bone('RightArm'))).applyQuaternion(world.clone().invert())
+  const line=shoulders(),yaw=Math.atan2(line.z,line.x)
+  const turn=Math.max(0,yaw-.32)*.85*k
+  const head=rot(bone('Head'))
+  for(let n of ['Spine1','Spine2']){
+   const o=bone(n),d=axis(0,1,0,turn*(n==='Spine1'?.45:.55))
+   orientJoint(o,world.clone().multiply(d).multiply(world.clone().invert()).multiply(rot(o)))
+  }
+  orientJoint(bone('Head'),head,.54*k)
+  const dir=shoulders(),basis=world.clone().multiply(axis(0,1,0,-Math.atan2(dir.z,dir.x)))
+  const front=V(0,0,1).applyQuaternion(basis)
+  for(const side of sides){
+   const joint=bone(side+'Shoulder'),arm=bone(side+'Arm')
+   const path=pos(arm).sub(pos(joint))
+   aimJoint(joint,arm,path.addScaledVector(front,.051*k))
+  }
+  const pull=smooth(f,31,54)*(1-smooth(f,106,143))
+  const free=smooth(f,44,67)*(1-smooth(f,88,110))
+  const lift=smooth(f,145,165),leave=smooth(f,182,205),rack=lift*(1-leave)
+  const slide=smooth(f,159,174)*(1-smooth(f,179,187))
+  const origin=pos(bone('Spine2')),src=root.worldToLocal(pos(pistol))
+  const pitch=.48+.095*pull-.19*rack+.21*(src.y-1.42)
+  const weapon=basis.clone().multiply(axis(0,1,0,.24-.08*pull)).multiply(axis(1,0,0,-pitch)).multiply(axis(0,0,1,-.16-.32*rack))
+  const target=V(.014+.029*pull+.12*(src.x+.15),.137+.35*(src.y-1.44)-.004*pull,.410+.18*(src.z-.11)-.026*slide).applyQuaternion(basis).add(origin)
+  at.lerp(target,k)
+  const old=q.clone()
+  q.slerp(weapon,k)
+  const change=q.clone().multiply(old.invert())
+  rq.premultiply(change);lq.premultiply(change);rh.applyQuaternion(change);lh.applyQuaternion(change)
+  if(!customGun)return
+  const sz=size
+  const right=V(-.038-.016*s,-.031-.021*s,-.086-.016*s)
+  rh.lerp(right.applyQuaternion(q),k)
+  rq.slerp(q.clone().multiply(rightPalm),k)
+  const grip=V(.0625+.012*s,-.053+.008*s,-.052+.017*s)
+  const mag=V(.053,-(.113+.107*pull)*sz,-.093-.026*pull*sz)
+  const top=V(.106,.059*sz+.047,.030*sz-.031*sz*slide)
+  const detach=smooth(f,1,25)
+  const loc=grip.clone().lerp(mag,detach).lerp(top,lift).lerp(grip,leave)
+  // Route the hand past the outside of the frame on the way to and from the slide.
+  loc.x+=.083*Math.sin(Math.PI*detach)+.127*Math.sin(Math.PI*lift)+.106*Math.sin(Math.PI*leave)
+  loc.z+=.040*Math.sin(Math.PI*detach)
+  loc.y-=.03*Math.sin(Math.PI*detach)
+  loc.y+=.087*Math.sin(Math.PI*lift)+.095*Math.sin(Math.PI*leave)+.009*rack
+  loc.y-=.084*smooth(f,142,149)*(1-smooth(f,150,156))
+  loc.y+=.074*(smooth(f,154,161)*(1-smooth(f,162,165))+smooth(f,181,185)*(1-smooth(f,186,192)))
+  loc.z+=.012*smooth(f,0,3)*(1-smooth(f,3,9))
+  loc.applyQuaternion(q)
+  const belt=V(.21,-.202,.19).applyQuaternion(basis).add(origin).sub(at)
+  loc.lerp(belt,free)
+  lh.copy(loc)
+  const pose=q.clone().multiply(axis(0,1,0,-1.05*rack)).multiply(axis(0,0,1,rack*1.56)).multiply(leftPalm)
+  pose.slerp(basis.clone().multiply(axis(1,0,0,.66)).multiply(leftPalm),free)
+  lq.copy(pose)
+  const magazine=customGun.mag
+  if(free>0){
+   const carried=V(-.053,.104*sz,.093+.017*sz).applyQuaternion(lq.clone().multiply(leftPalm.clone().invert())).add(lh)
+   magazine.position.copy(carried.applyQuaternion(q.clone().invert()).divideScalar(sz))
+   magazine.quaternion.copy(q.clone().invert().multiply(lq).multiply(leftPalm.clone().invert()))
+  }
+ }
+ function contact132(r,f){
+  const up=r.cat==='up',down=r.cat==='down',loading=r.cat==='empty',idle=r.cat==='idle'
+  const held=idle?0:up?smooth(f,2,r.end-4):down?1-smooth(f,6,54):1
+  const support=loading?1-smooth(f,0,9):idle?0:up?smooth(f,12,r.end-3):down?1-smooth(f,4,30):1
+  const load=loading?smooth(f,0,24):0
+  const world=rot(root),q=rot(pistol),start=pos(pistol),at=start.clone()
+  const h=bone('LeftHand'),rq=rot(hand),lq=rot(h)
+  const rh=pos(hand).sub(start),lh=pos(h).sub(start)
+  const s=T.MathUtils.clamp(size-1,-.20,.20)
+  if(held>0){
+   // Relax the clavicles before solving both elbows. The weapon's sight axis stays fixed.
+   for(const side of sides){
+    const c=bone(side+'Shoulder'),a=bone(side+'Arm')
+    const arm=pos(a).sub(pos(c)).applyQuaternion(world.clone().invert())
+    arm.y=side==='Right'?-.014:-.021
+    arm.z+=.028
+    aimJoint(c,a,arm.applyQuaternion(world),held*.91)
+   }
+   at.add(V(0,-.021,-.044).applyQuaternion(world).multiplyScalar(held*(1-load)))
+   if(loading)workSpace132(f,world,q,at,rh,lh,rq,lq,s)
+   if(support&&customGun&&!loading){
+    const socket=V(.0625+.012*s,-.053+.008*s,-.052+.017*s).applyQuaternion(q)
+    lh.lerp(socket,support)
+    lq.slerp(q.clone().multiply(leftPalm),support)
+   }
+   for(let j=0;j<3;j++)for(const [side,off] of [['Right',rh],['Left',lh]]){
+    const a=pos(bone(side+'Arm')),e=pos(bone(side+'ForeArm')),b=pos(bone(side+'Hand'))
+    const v=at.clone().add(off).sub(a)
+    const excess=v.length()-a.distanceTo(e)-e.distanceTo(b)+.005+(loading?load*(side==='Left'?.040:.022):0)
+    if(excess>0)at.addScaledVector(v.normalize(),-excess*held)
+   }
+   palmIK('Right',at.clone().add(rh),rq,held*.82,load)
+   const actual=pos(hand).sub(rh)
+   palmIK('Left',actual.clone().add(lh),lq,held*.78,load)
+   place(pistol,actual,q)
+  }
+  if(customGun){
+   fingers132('Right',{Thumb:[[.94,.31,.06],[.49+.37*s,.25,.89],[-.17,.085,1]]},1)
+   fingers132('Left',{
+    Thumb:[[-.06,.82,.59],[-.26,.39,.9],[-.15,.05,1]],
+    Index:[[-.9,-.15,.42],[-1,0,.002+.45*s],[-.9,.05,-.58]],
+    Middle:[[-.88,-.04,.47],[-1,.04,-.205+.5*s],[-.83,.1,-.81]],
+    Ring:[[-.89,-.03,.44],[-1,.05,-.25+s],[-.67,.08,-.78]],
+    Pinky:[[-.9,.05,.38],[-1,.05,-.36+s],[-.25,.04,-1]]
+   },support)
+  }
+  if(loading&&customGun){
+   const curl=smooth(f,157,164)*(1-smooth(f,183,190))
+   fingers132('Left',{
+    Thumb:[[-.66,-.41,.56],[.03,-.94,.34],[.24,-.80,.43]],
+    Index:[[-.34,-.94,-.09],[.04,-.99,.01],[-.06,-.43,.93]],
+    Middle:[[-.51,-.82,-.04],[-.03,-.98,0],[-.12,-.40,.91]],
+    Ring:[[-.81,-.61,.04],[-.26,-.98,.05],[-.16,-.48,.93]],
+    Pinky:[[-.98,-.25,.04],[-.74,-.70,.04],[-.12,-.96,-.12]]
+   },curl)
+  }
+  swingRoll()
+ }
+ function adjusted132(r,f,opt){
+  const load=r.cat==='empty',version=opt?.legacy
+  if(version){handgun(r,f);return}
+  // Leave the magazine and slide keys intact. Replace only the redundant hold.
+  const exit=load?smooth(f,188,224):0
+  const enter=load&&opt?.fromIdle?1-smooth(f,0,29):0
+  const end=opt?.exit||'ads'
+  const dest=enter?opt.fromIdle:end
+  if(!exit&&!enter){handgun(r,f);contact132(r,f);return}
+  const extra=[pistol]
+  if(customGun)extra.push(customGun.mag,customGun.slide,customGun.trigger||customGun.mount)
+  const weight=enter||exit
+  if(weight<1){handgun(r,Math.min(f,202));contact132(r,Math.min(f,202))}
+  let sourcePose=weight<1?snapshot(extra):null
+  clear()
+  const ref=clips.get('main-'+(dest==='ads'?'219-0160':dest+'-0000'))
+  handgun(ref,0);contact132(ref,0)
+  if(sourcePose){
+   const grip=offset(pistol,hand)
+   blend(sourcePose,1-weight)
+   stick(pistol,hand,grip)
+   if(customGun&&dest==='ads'){
+    // Keep the index outside the guard until the last part of the closing arc.
+    const close=smooth(f,188,224)
+    const a=bone('RightHandIndex1'),b=bone('RightHandIndex2'),c=bone('RightHandIndex3')
+    const q=rot(pistol)
+    const shift=Math.sin(Math.PI*Math.sqrt(1-close))
+    aimJoint(a,b,pos(b).sub(pos(a)).normalize().addScaledVector(V(-.86,-.02,0).applyQuaternion(q),shift))
+    const remaining=224-f
+    aimJoint(b,c,V(.98,.04,.16+.94*(size-.9)).applyQuaternion(q),smooth(remaining,0,3.4)*(1-smooth(remaining,6,14)))
+    const h=bone('LeftHand'),p=pos(h),hq=rot(h)
+    const arc=smooth(f,189,199)*(1-smooth(f,201,218))
+    p.addScaledVector(V(.046,.015,.073).applyQuaternion(q),arc)
+    reach('Left',p);orientJoint(h,hq)
+    swingRoll()
+   }
+  }
+ }
+ function dry132(r,f){
+  const ads=clips.get('main-0160')
+  shotgun(ads,0)
+  if(f<=0||f>=r.end)return
+  const ref=clips.get('0520')
+  const origin=source(ref,0),p=pos(origin.R_Wep),q=rot(origin.R_Wep)
+  const src=source(ref,f)
+  const scale=smooth(Math.min(f,r.end-f),0,3)
+  const delta=pos(src.R_Wep).sub(p).applyQuaternion(rot(root)).multiplyScalar(.28*scale)
+  const turn=rot(root).multiply(rot(src.R_Wep)).multiply(q.invert()).multiply(rot(root).invert())
+  const joints=sides.map(s=>offset(bone(s+'Hand'),gun))
+  const pivot=pos(bone('RightArm')),swing=Q().slerp(turn,scale)
+  const g=pos(gun).sub(pivot).applyQuaternion(swing).add(pivot).add(delta)
+  const aim=swing.multiply(rot(gun))
+  place(gun,g,aim)
+  sides.forEach((s,i)=>{
+   reach(s,joints[i].p.applyQuaternion(aim).add(g))
+   orientJoint(bone(s+'Hand'),aim.clone().multiply(joints[i].q))
+  })
+  // Source index channels are static. Only the hands and weapon travel.
+  root.updateMatrixWorld(true)
  }
 
- function run(r,f){
-  if(r.main)return corrected(r,f)
+ function corrected(r,f,opt){
+  f=T.MathUtils.clamp(f,0,r.end)
+  if(r.w)adjusted132(r,f,opt);else if(r.cat==='dry')dry132(r,f);else shotgun(r,f)
+ }
+
+ function run(r,f,opt){
+  if(r.main)return corrected(r,f,opt)
   if(r.id==='re4-load'){let i=f<80?'0805':f<273?'0810':'0815';return run(clips.get(i),f-(i==='0805'?0:i==='0810'?80:273))}
   f=r.fixed??Math.max(0,Math.min(r.end,f))
   if(r.src==='LB'){base(r.base||r.id,(f+(r.offset||0))/60);return}

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>Last Barricade · V13.1</title>
+<html lang="ru"><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>Last Barricade · V13.2</title>
 <meta name="claude:search" content="Last Barricade — браузерный 3D-тир с зомби от третьего лица в тёмном больничном коридоре. Игрок неподвижно стоит с дробовиком, целится мышью, стреляет, перезаряжается и отбивает волны зомби. Похож на survival horror в духе Resident Evil.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -371,7 +371,7 @@ const GIRL_TEX={body_d:"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
 <script src="HairDeformationController.js"></script>
 <script src="HairDynamics.js"></script>
 <script src="AnimationController.js"></script>
-<script src="DebugLab.js"></script><script src="pistol.js?v=1311"></script><script src="motions.js?v=1312"></script><script src="lab.js?v=1311"></script>
+<script src="DebugLab.js"></script><script src="pistol.js?v=1311"></script><script src="motions.js?v=1320"></script><script src="lab.js?v=1320"></script>
 <script>
 const $=id=>document.getElementById(id),R=Math.random,rr=(a,b)=>a+R()*(b-a);
 const T=THREE,UP=new T.Vector3(0,1,0);
@@ -792,7 +792,7 @@ function gownUpdate(dt){
  view.sample(dt);v13.pose(dt);view.cloth();v13.postCloth()
  view.headLayer(dt,Math.atan2(Math.sin(orbit-P.rotation.y),Math.cos(orbit-P.rotation.y)),blend)
  const now=performance.now();gownFrames++
- if(now-gownLast>500){gownFPS.textContent='V13.1 · '+Math.round(gownFrames*1000/(now-gownLast))+' FPS · '+player.state;gownFrames=0;gownLast=now}
+ if(now-gownLast>500){gownFPS.textContent='V13.2 · '+Math.round(gownFrames*1000/(now-gownLast))+' FPS · '+player.state;gownFrames=0;gownLast=now}
  if(debugUI)debugUI.draw()
 }
 function canInput(){
@@ -817,7 +817,7 @@ function enableInput(){
 }
 
 window.unpackRecovery=async function(f){if(!f.name.endsWith('.lbgz'))return f.arrayBuffer();const a=new Uint8Array(await new Response(f.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());const d=new DataView(a.buffer);const n=d.getUint32(0,true);const m=JSON.parse(new TextDecoder().decode(a.subarray(4,4+n)));const out=new Uint8Array(m.length);const v=new DataView(out.buffer);let src=4+n,pos=0;for(const [off,count,step] of m.ranges){let gap=off-pos;out.set(a.subarray(src,src+gap),pos);src+=gap;for(let i=0;i<count;i++)v.setFloat32(off+i*4,d.getInt16(src+i*2,true)*step,true);src+=count*2;pos=off+count*4;}out.set(a.subarray(src),pos);return out.buffer;};
-const gownOverlay=document.createElement('div');gownOverlay.style.cssText='position:fixed;inset:0;z-index:9999;background:#101719;display:grid;place-content:center;gap:15px;text-align:center;color:white;cursor:auto;font:16px Arial';gownOverlay.innerHTML='<h2>V13.1 · Last Barricade</h2><p>Героиня · одежда · волосы</p><input type="file" accept=".lbgz,.glb"><div id="gownStatus">Загрузка…</div>';document.body.appendChild(gownOverlay);
+const gownOverlay=document.createElement('div');gownOverlay.style.cssText='position:fixed;inset:0;z-index:9999;background:#101719;display:grid;place-content:center;gap:15px;text-align:center;color:white;cursor:auto;font:16px Arial';gownOverlay.innerHTML='<h2>V13.2 · Last Barricade</h2><p>Героиня · одежда · волосы</p><input type="file" accept=".lbgz,.glb"><div id="gownStatus">Загрузка…</div>';document.body.appendChild(gownOverlay);
 const gownFPS=document.createElement('div');gownFPS.style.cssText='position:fixed;left:12px;top:12px;z-index:100;color:white;background:#0009;padding:6px;font:12px monospace;pointer-events:none';document.body.appendChild(gownFPS);
 let gownFrames=0,gownLast=performance.now();
 const picker=gownOverlay.querySelector('input')
